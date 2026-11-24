@@ -1,0 +1,405 @@
+Punto Didot
+
+1. Descripción del proyecto
+
+Punto Didot es una aplicación web orientada al sector editorial, desarrollada como proyecto final del Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Multiplataforma (DAM).
+
+La aplicación combina una plataforma de información sobre servicios editoriales con una librería en línea y un sistema de administración que permite gestionar los recursos de la plataforma.
+
+2. Objetivos
+
+Desarrollar una aplicación web funcional con arquitectura cliente-servidor.
+
+Implementar una API REST conectada a una base de datos relacional.
+
+Facilitar la consulta y adquisición de libros.
+
+Gestionar usuarios, autores, categorías, libros y pedidos.
+
+Implementar mecanismos de autenticación y autorización.
+
+Garantizar la integridad de los pedidos y las existencias.
+
+Aplicar buenas prácticas de desarrollo, seguridad y mantenimiento.
+
+3. Tecnologías utilizadas
+
+Frontend
+
+HTML5.
+
+CSS3.
+
+JavaScript.
+
+Diseño responsive.
+
+Backend
+
+Node.js.
+
+Express.js.
+
+MySQL.
+
+mysql2.
+
+JSON Web Token (JWT).
+
+bcrypt.
+
+dotenv.
+
+CORS.
+
+Helmet.
+
+Express Rate Limit.
+
+Multer.
+
+Sharp.
+
+Herramientas de desarrollo
+
+Visual Studio Code.
+
+phpMyAdmin.
+
+Git.
+
+npm.
+
+Live Server.
+
+4. Funcionalidades
+
+Área pública
+
+Página de inicio.
+
+Información sobre servicios editoriales.
+
+Catálogo de libros.
+
+Búsqueda y filtrado de libros.
+
+Fichas individuales de libros.
+
+Blog editorial.
+
+Preguntas frecuentes.
+
+Página de contacto.
+
+Información legal.
+
+Área de clientes
+
+Registro de usuarios.
+
+Inicio de sesión.
+
+Gestión del perfil.
+
+Carrito de compra.
+
+Tramitación de pedidos.
+
+Confirmación de pedidos.
+
+Consulta del historial de pedidos.
+
+Consulta del detalle de cada pedido.
+
+Panel de administración
+
+Panel principal de administración.
+
+Gestión de libros.
+
+Gestión de autores.
+
+Gestión de categorías.
+
+Gestión de usuarios.
+
+Gestión de pedidos.
+
+Gestión de portadas de libros.
+
+5. Arquitectura
+
+El proyecto utiliza una arquitectura cliente-servidor organizada en tres capas:
+
+Presentación: interfaz web desarrollada con HTML, CSS y JavaScript.
+
+Lógica de negocio: API REST desarrollada con Node.js y Express.
+
+Persistencia: base de datos relacional MySQL.
+
+El frontend se comunica con el backend mediante peticiones HTTP y el intercambio de información en formato JSON.
+
+6. Estructura del proyecto
+
+Ruta
+
+Descripción
+
+admin/
+
+Panel de administración
+
+assets/
+
+Imágenes, logotipos y animaciones
+
+backend/
+
+Backend principal
+
+backend-test/
+
+Backend de pruebas
+
+blog/
+
+Artículos del blog
+
+css/
+
+Hojas de estilo
+
+js/
+
+Lógica del frontend
+
+index.html
+
+Página principal
+
+.gitignore
+
+Exclusiones del control de versiones
+
+README.md
+
+Documentación del proyecto
+
+Los dos backends disponen de rutas, middleware de autenticación, configuración de conexión a MySQL y almacenamiento de portadas.
+
+7. Entornos de trabajo
+
+Configuración
+
+Principal
+
+Pruebas
+
+Directorio
+
+backend
+
+backend-test
+
+Puerto HTTP
+
+3000
+
+3001
+
+Base de datos
+
+puntodidot
+
+puntodidot_test
+
+Puerto MySQL
+
+3306
+
+3306
+
+La separación de entornos permite realizar pruebas sin alterar los datos de la base de datos principal.
+
+8. Requisitos previos
+
+Para ejecutar el proyecto es necesario disponer de:
+
+Node.js y npm.
+
+Servidor MySQL.
+
+Las bases de datos correspondientes.
+
+Variables de entorno correctamente configuradas.
+
+Un navegador web.
+
+Visual Studio Code con Live Server, o un servidor web equivalente correctamente configurado.
+
+9. Instalación y ejecución
+
+Backend principal
+
+Desde la raíz del proyecto:
+
+cd backend
+npm install
+npm start
+
+El servidor principal estará disponible en:
+
+http://localhost:3000
+
+Backend de pruebas
+
+Desde la raíz del proyecto, en una terminal independiente:
+
+cd backend-test
+npm install
+npm start
+
+El servidor de pruebas estará disponible en:
+
+http://localhost:3001
+
+Frontend
+
+Abrir el archivo index.html mediante Live Server.
+
+Dirección utilizada durante el desarrollo:
+
+http://127.0.0.1:5500
+
+10. Configuración de la base de datos
+
+El proyecto utiliza MySQL como sistema gestor de bases de datos.
+
+Se dispone de dos bases de datos independientes:
+
+puntodidot: entorno principal.
+
+puntodidot_test: entorno de pruebas.
+
+Cada backend utiliza su propio archivo .env para establecer los parámetros de conexión y las variables privadas necesarias.
+
+Los archivos .env no se incluyen en el repositorio Git por motivos de seguridad.
+
+11. Seguridad
+
+La aplicación incorpora los siguientes mecanismos de seguridad:
+
+Autenticación mediante JWT.
+
+Cifrado irreversible de contraseñas mediante bcrypt.
+
+Autorización basada en roles.
+
+Protección de rutas privadas.
+
+Validación de datos en el servidor.
+
+Consultas parametrizadas a la base de datos.
+
+Configuración de CORS.
+
+Gestión de cabeceras de seguridad mediante Helmet.
+
+Limitación de peticiones mediante Express Rate Limit.
+
+Uso de variables de entorno para información privada.
+
+Seguridad de los pedidos
+
+El proceso de creación de pedidos incorpora:
+
+Verificación de la identidad del usuario.
+
+Comprobación del rol de cliente.
+
+Validación de los productos y cantidades.
+
+Comprobación de existencias.
+
+Obtención de los precios desde la base de datos.
+
+Cálculo del importe en el servidor.
+
+Transacciones MySQL.
+
+Bloqueo de registros durante operaciones críticas.
+
+Actualización controlada de existencias.
+
+Reversión de operaciones ante errores.
+
+Estas medidas contribuyen a mantener la integridad de los datos y evitar inconsistencias durante la creación de pedidos.
+
+12. Pruebas realizadas
+
+Durante el desarrollo se han realizado pruebas de:
+
+Conexión con MySQL.
+
+Funcionamiento de la API REST.
+
+Autenticación y autorización.
+
+Visualización del catálogo.
+
+Gestión del carrito.
+
+Creación y consulta de pedidos.
+
+Validación de cantidades y precios.
+
+Control de existencias.
+
+Prevención de ventas por encima del stock disponible.
+
+Integridad de los datos.
+
+Funcionamiento del panel de administración.
+
+Las pruebas de seguridad de pedidos se han realizado principalmente en el entorno de pruebas antes de incorporar los cambios validados al backend principal.
+
+13. Control de versiones
+
+El proyecto utiliza Git para gestionar el historial de cambios.
+
+Rama principal: main.
+
+Primera versión estable: 24 de noviembre de 2026.
+
+Identificador del primer commit: 0e5ef3f.
+
+Se excluyen del repositorio:
+
+Archivos .env.
+
+Directorios node_modules.
+
+Directorios de copias de seguridad.
+
+14. Copias de seguridad
+
+Se mantienen copias de seguridad del código y exportaciones SQL de ambas bases de datos.
+
+Las exportaciones de MySQL se almacenan fuera del repositorio Git para proteger la información privada.
+
+15. Estado del proyecto
+
+La aplicación dispone de un frontend funcional, un backend principal, un entorno independiente de pruebas, una base de datos relacional y un panel de administración.
+
+El proyecto se encuentra en la fase final de documentación y preparación para su entrega.
+
+16. Contexto académico
+
+Proyecto: Punto Didot.
+
+Titulación: Desarrollo de Aplicaciones Multiplataforma (DAM).
+
+Tipo: Proyecto final de ciclo.
+
+Año: 2026.
