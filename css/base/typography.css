@@ -1,0 +1,67 @@
+/* ==========================================================================
+   TIPOGRAFÍA BASE
+   ========================================================================== */
+
+
+body{
+  font-family:"Inter",sans-serif;
+  color:var(--texto);
+  background:var(--blanco);
+
+  line-height:1.6;
+  font-size:16px;
+  font-weight:400;
+
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+
+  overflow-x:hidden;
+}
+
+
+/* ==========================================================================
+   ENCABEZADOS
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+  font-weight:700;
+  line-height:1.2;
+  color:var(--texto);
+}
+
+h1,
+h2{
+  font-family:"Playfair Display",serif;
+}
+
+
+/* ==========================================================================
+   TEXTO
+   ========================================================================== */
+
+p{
+  line-height:1.7;
+}
+
+strong{
+  font-weight:600;
+}
+
+em{
+  font-style:italic;
+}
+
+
+/* ==========================================================================
+   ENLACES
+   ========================================================================== */
+
+a{
+  color:inherit;
+}

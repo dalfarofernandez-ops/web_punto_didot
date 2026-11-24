@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F1B2D">
+  <title>Blog para escritores | PuntoDidot Editorial</title>
+  <meta name="description" content="Consejos sobre escritura, autoedición, diseño editorial y marketing para escritores que quieren publicar su libro con criterio y confianza.">
+  <meta name="author" content="PuntoDidot Editorial">
+  <meta name="robots" content="index, follow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PuntoDidot Editorial">
+  <meta property="og:title" content="Blog | PuntoDidot Editorial">
+  <meta property="og:description" content="Consejos, recursos e inspiración para escritores y autores que quieren publicar su libro.">
+  <meta property="og:image" content="https://www.puntodidot.com/assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.puntodidot.com/blog.html">
+  <link rel="canonical" href="https://www.puntodidot.com/blog.html">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog | PuntoDidot Editorial">
+  <meta name="twitter:description" content="Consejos, recursos e inspiración para escritores y autores que quieren publicar su libro.">
+  <meta name="twitter:image" content="https://www.puntodidot.com/assets/img/og-image.jpg">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages/blog.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"PuntoDidot Editorial",
+    "url":"https://www.puntodidot.com",
+    "logo":"https://www.puntodidot.com/assets/img/logos/logo_didot_navy_crema.webp",
+    "description":"Editorial especializada en autoedición profesional.",
+    "sameAs":["https://www.facebook.com/EdicionesPuntoDidot/","https://x.com/puntodidot_edi"]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Blog para escritores | PuntoDidot Editorial",
+    "url": "https://www.puntodidot.com/blog.html",
+    "description": "Consejos sobre escritura, autoedición, diseño editorial y marketing para escritores que quieren publicar su libro con criterio y confianza."
+  }
+  </script>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav id="navbar" role="navigation" aria-label="Navegación principal">
+  <a href="index.html" class="nav-logo" aria-label="PuntoDidot - Inicio">
+    <img src="assets/img/logos/logo_didot_navy_crema.webp" alt="PuntoDidot Editorial">
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="publica.html" class="cta-nav">Publica con nosotros</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="funcionamiento.html">Funcionamiento</a></li>
+    <li><a href="tarifas.html">Tarifas</a></li>
+    <li><a href="libreria.html">Librería</a></li>
+    <li><a href="blog.html" class="active" aria-current="page">Blog</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+    <li id="userNav"></li>
+  </ul>
+  <button class="hamburger" id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+  <a href="index.html">Inicio</a>
+  <a href="publica.html">Publica con nosotros</a>
+  <a href="servicios.html">Servicios</a>
+  <a href="funcionamiento.html">Funcionamiento</a>
+  <a href="tarifas.html">Tarifas</a>
+  <a href="libreria.html">Librería</a>
+  <a href="blog.html" aria-current="page">Blog</a>
+  <a href="faq.html">FAQ</a>
+  <a href="contacto.html">Contacto</a>
+  <div id="mobileUserNav"></div>
+</nav>
+
+<main>
+  
+  <!-- HERO DE PÁGINA -->
+
+  <section class="page-hero" aria-label="Blog">
+
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+
+    <div class="hero-grid">
+
+      <!-- CONTENIDO DEL HERO -->
+      <div class="page-hero-content reveal">
+
+        <div class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span>/</span>
+          <span>Blog</span>
+        </div>
+
+        <p class="hero-eyebrow">
+          Blog
+        </p>
+
+        <h1 class="hero-title">
+          Ideas y consejos<br>
+          para <em>autores</em>
+        </h1>
+
+        <p class="hero-subtitle">
+          Artículos sobre escritura, autoedición, marketing literario y todo lo que necesitas saber para publicar tu libro con confianza.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="contacto.html" class="btn-primary">
+            Cuéntanos tu proyecto
+          </a>
+
+          <a href="tarifas.html" class="btn-secondary">
+            Ver tarifas
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- ANIMACIÓN DEL BLOG -->
+      <div
+        id="heroAnim"
+        class="hero-anim reveal"
+        data-animation="loop"
+        role="img"
+        aria-label="Escena editorial con un ordenador, libros, hojas y papeles flotando alrededor">
+
+        <img src="assets/img/frames/blog/frame_00.webp" class="frame is-active" alt="" loading="eager">
+        <img src="assets/img/frames/blog/frame_01.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_02.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_03.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_04.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_05.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_06.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_07.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_08.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_09.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_10.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_11.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_12.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_13.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_14.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_15.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_16.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_17.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_18.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_19.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_20.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_21.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_22.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_23.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_24.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_25.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_26.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_27.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_28.webp" class="frame" alt="" loading="lazy">
+        <img src="assets/img/frames/blog/frame_29.webp" class="frame" alt="" loading="lazy">
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="featured-section" aria-labelledby="featured-title">
+    <div class="container">
+      <p class="section-eyebrow">Destacado</p>
+      <h2 class="section-title" id="featured-title">El artículo de esta semana</h2>
+      <article class="featured-post reveal">
+        <div class="featured-visual" aria-hidden="true"></div>
+        <div class="featured-text">
+          <span class="featured-category">Autoedición</span>
+          <h2>7 errores que cometen los autores noveles al autopublicar su primer libro</h2>
+          <p>Desde subestimar la corrección hasta lanzar un libro sin estrategia de difusión: repasamos los fallos más habituales y cómo evitarlos para que tu primera publicación sea un proyecto editorial sólido.</p>
+          <div class="post-meta">
+            <time datetime="2026-06-12">12 de junio de 2026</time>
+            <span class="dot" aria-hidden="true"></span>
+            <span>8 min de lectura</span>
+          </div>
+          <a href="blog/errores-autopublicar-primer-libro.html" class="btn-secondary">Leer artículo completo</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="blog-posts-section" aria-labelledby="all-posts-title">
+    <div class="container">
+
+      <p class="section-eyebrow">Explora el blog</p>
+
+      <h2 class="section-title" id="all-posts-title">
+        Todos los artículos
+      </h2>
+
+      <div
+        class="filters-wrap"
+        role="list"
+        aria-label="Categorías del blog"
+      >
+
+        <button
+          class="filter-pill active"
+          type="button"
+          aria-pressed="true"
+        >
+          Todos
+        </button>
+
+        <button
+          class="filter-pill"
+          type="button"
+          aria-pressed="false"
+        >
+          Escritura
+        </button>
+
+        <button
+          class="filter-pill"
+          type="button"
+          aria-pressed="false"
+        >
+          Autoedición
+        </button>
+
+        <button
+          class="filter-pill"
+          type="button"
+          aria-pressed="false"
+        >
+          Marketing
+        </button>
+
+        <button
+          class="filter-pill"
+          type="button"
+          aria-pressed="false"
+        >
+          Diseño editorial
+        </button>
+
+        <button
+          class="filter-pill"
+          type="button"
+          aria-pressed="false"
+        >
+          Casos reales
+        </button>
+
+      </div>
+
+
+      <div class="posts-grid">
+
+
+        <!-- ==========================================================
+            ARTÍCULO 1
+            ========================================================== -->
+
+        <a
+          href="blog/estructurar-novela.html"
+          class="post-card reveal"
+          data-category="escritura"
+        >
+
+          <div
+            class="post-visual pv-1"
+            aria-hidden="true"
+          ></div>
+
+          <span class="featured-category">
+            Escritura
+          </span>
+
+          <h2>
+            Cómo estructurar tu novela antes de empezar a escribir
+          </h2>
+
+          <p class="excerpt">
+            Aprende a planificar tu historia antes de escribir para
+            construir una novela sólida, mantener el ritmo narrativo
+            y evitar bloqueos durante el proceso creativo.
+          </p>
+
+          <div class="post-meta">
+            <time datetime="2026-06-08">
+              8 de junio de 2026
+            </time>
+
+            <span class="dot"></span>
+
+            <span>6 min</span>
+          </div>
+
+        </a>
+
+
+        <!-- ==========================================================
+            ARTÍCULO 2
+            ========================================================== -->
+
+        <a
+          href="blog/portada-libro-que-vende.html"
+          class="post-card reveal"
+          data-category="diseno"
+        >
+
+          <div
+            class="post-visual pv-2"
+            aria-hidden="true"
+          ></div>
+
+          <span class="featured-category">
+            Diseño editorial
+          </span>
+
+          <h2>
+            Qué hace que una portada de libro funcione (y venda)
+          </h2>
+
+          <p class="excerpt">
+            Descubre qué elementos influyen realmente en una portada
+            profesional y cómo mejorar la primera impresión de tu libro.
+          </p>
+
+          <div class="post-meta">
+            <time datetime="2026-06-03">
+              3 de junio de 2026
+            </time>
+
+            <span class="dot"></span>
+
+            <span>5 min</span>
+          </div>
+
+        </a>
+
+
+        <!-- ==========================================================
+            ARTÍCULO 3
+            ========================================================== -->
+
+        <a
+          href="blog/marketing-para-autores.html"
+          class="post-card reveal"
+          data-category="marketing"
+        >
+
+          <div
+            class="post-visual pv-3"
+            aria-hidden="true"
+          ></div>
+
+          <span class="featured-category">
+            Marketing editorial
+          </span>
+
+          <h2>
+            Cómo presentar tu libro en redes sociales sin sentirte un vendedor
+          </h2>
+
+          <p class="excerpt">
+            Estrategias naturales para promocionar tu libro y conectar
+            con lectores sin recurrir a técnicas agresivas de venta.
+          </p>
+
+          <div class="post-meta">
+            <time datetime="2026-05-28">
+              28 de mayo de 2026
+            </time>
+
+            <span class="dot"></span>
+
+            <span>7 min</span>
+          </div>
+
+        </a>
+
+
+        <!-- ==========================================================
+            ARTÍCULO 4
+            ========================================================== -->
+
+        <a
+          href="blog/irene-castano.html"
+          class="post-card reveal"
+          data-category="casos"
+        >
+
+          <div
+            class="post-visual pv-4"
+            aria-hidden="true"
+          ></div>
+
+          <span class="featured-category">
+            Caso real
+          </span>
+
+          <h2>
+            De manuscrito a libro publicado: el caso de Irene Castaño
+          </h2>
+
+          <p class="excerpt">
+            Conoce el proceso de una autora que transformó su manuscrito
+            en un proyecto editorial preparado para llegar a sus lectores.
+          </p>
+
+          <div class="post-meta">
+            <time datetime="2026-05-21">
+              21 de mayo de 2026
+            </time>
+
+            <span class="dot"></span>
+
+            <span>9 min</span>
+          </div>
+
+        </a>
+
+
+        <!-- ==========================================================
+            ARTÍCULO 5
+            ========================================================== -->
+
+        <a
+          href="blog/isbn-deposito-legal.html"
+          class="post-card reveal"
+          data-category="autoedicion"
+        >
+
+          <div
+            class="post-visual pv-5"
+            aria-hidden="true"
+          ></div>
+
+          <span class="featured-category">
+            Autoedición
+          </span>
+
+          <h2>
+            ISBN, depósito legal y otros trámites para publicar un libro
+          </h2>
+
+          <p class="excerpt">
+            Una guía clara para entender los principales trámites editoriales
+            y saber qué debes revisar antes de publicar tu obra.
+          </p>
+
+          <div class="post-meta">
+            <time datetime="2026-05-15">
+              15 de mayo de 2026
+            </time>
+
+            <span class="dot"></span>
+
+            <span>6 min</span>
+          </div>
+
+        </a>
+
+
+        <!-- ==========================================================
+            ARTÍCULO 6
+            ========================================================== -->
+
+        <a
+          href="blog/sindrome-manuscrito-perfecto.html"
+          class="post-card reveal"
+          data-category="escritura"
+        >
+
+          <div
+            class="post-visual pv-6"
+            aria-hidden="true"
+          ></div>
+
+          <span class="featured-category">
+            Escritura
+          </span>
+
+          <h2>
+            Cuándo dejar de corregir un manuscrito y empezar a publicarlo
+          </h2>
+
+          <p class="excerpt">
+            Descubre cuándo la búsqueda de la perfección puede impedir
+            que tu libro llegue finalmente a los lectores.
+          </p>
+
+          <div class="post-meta">
+            <time datetime="2026-05-09">
+              9 de mayo de 2026
+            </time>
+
+            <span class="dot"></span>
+
+            <span>5 min</span>
+          </div>
+
+        </a>
+
+
+      </div>
+
+    </div>
+  </section>
+
+  <section class="blog-links" aria-label="Recursos relacionados">
+    <div class="container">
+      <p class="blog-links-text">
+        Si estás preparando tu primer libro, también pueden interesarte nuestros
+        <a href="servicios.html">servicios editoriales</a>,
+        conocer <a href="funcionamiento.html">cómo funciona el proceso de publicación</a>,
+        consultar las <a href="tarifas.html">tarifas de publicación</a>
+        o revisar las <a href="faq.html">preguntas frecuentes</a>
+        antes de enviar tu manuscrito.
+      </p>
+    </div>
+  </section>
+
+<section class="newsletter-section" aria-labelledby="newsletter-title">
+
+    <div class="newsletter-content reveal">
+
+        <p class="section-eyebrow">No te pierdas nada</p>
+
+        <h2 id="newsletter-title">
+            Recibe nuestros artículos en tu correo
+        </h2>
+
+        <p>
+            Una vez al mes compartimos consejos sobre escritura,
+            publicación, autoedición y marketing editorial.
+            Sin spam, solo contenido útil para escritores.
+        </p>
+
+        <form
+            class="newsletter-form"
+            id="newsletterForm"
+        >
+
+            <label
+                class="sr-only"
+                for="newsletter-email"
+            >
+                Correo electrónico
+            </label>
+
+            <input
+                id="newsletter-email"
+                type="email"
+                name="email"
+                placeholder="Tu correo electrónico"
+                autocomplete="email"
+                required
+            >
+
+            <button type="submit">
+                Suscribirme
+            </button>
+
+        </form>
+
+        <div
+            class="newsletter-success"
+            id="newsletterSuccess"
+            role="status"
+            aria-live="polite"
+            hidden
+        >
+            <strong>¡Te has suscrito correctamente!</strong>
+
+            <p>
+                Gracias por unirte a PuntoDidot.
+                Recibirás nuestros próximos artículos en tu correo.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+</main>
+
+<footer role="contentinfo">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo"><img src="assets/img/logos/logo_didot_footer_transparente.webp" alt="Logo de PuntoDidot Editorial"></a>
+      <p>Editorial especializada en autoedición profesional. Acompañamos a escritores durante todo el proceso de publicación respetando siempre sus derechos de autor.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Editorial</h5>
+      <ul>
+        <li><a href="publica.html">Publica con nosotros</a></li>
+        <li><a href="servicios.html">Servicios editoriales</a></li>
+        <li><a href="funcionamiento.html">Cómo funciona</a></li>
+        <li><a href="tarifas.html">Tarifas</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Recursos</h5>
+      <ul>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="libreria.html">Librería</a></li>
+        <li><a href="faq.html">Preguntas frecuentes</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Síguenos</h5>
+      <ul>
+        <li><a href="https://www.facebook.com/EdicionesPuntoDidot" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="https://x.com/puntodidot_edi" target="_blank" rel="noopener noreferrer">X (Twitter)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 PuntoDidot Editorial. Todos los derechos reservados.</p>
+    <div class="footer-legal">
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.html">Política de privacidad</a>
+      <a href="cookies.html">Política de cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+<script src="js/filters.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Metadatos -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F1B2D">
+
+  <!-- SEO -->
+  <title>Cómo funciona la publicación | PuntoDidot Editorial</title>
+
+  <meta name="description" content="Descubre paso a paso cómo funciona el proceso editorial de PuntoDidot: valoración del manuscrito, corrección, diseño, publicación y distribución de tu libro." />
+  <meta name="author" content="PuntoDidot Editorial" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PuntoDidot Editorial">
+  <meta property="og:title" content="Cómo funciona | PuntoDidot Editorial">
+  <meta property="og:description" content="Conoce paso a paso el proceso de publicación en PuntoDidot, desde el envío del manuscrito hasta la distribución de tu libro.">
+  <meta property="og:image" content="https://www.puntodidot.com/assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.puntodidot.com/funcionamiento.html">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://www.puntodidot.com/funcionamiento.html">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cómo funciona | PuntoDidot Editorial">
+  <meta name="twitter:description" content="Conoce paso a paso cómo trabajamos contigo para convertir tu manuscrito en un libro profesional, desde la primera valoración hasta la publicación.">
+  <meta name="twitter:image" content="https://www.puntodidot.com/assets/img/og-image.jpg">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+    
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"PuntoDidot Editorial",
+    "url":"https://www.puntodidot.com",
+    "logo":"https://www.puntodidot.com/assets/img/logos/logo_didot_navy_crema.webp",
+    "description":"Editorial de autoedición que acompaña a escritores durante todo el proceso de publicación sin cesión de derechos.",
+    "sameAs":[
+      "https://www.facebook.com/EdicionesPuntoDidot/",
+      "https://x.com/puntodidot_edi"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Cómo funciona",
+    "url":"https://www.puntodidot.com/funcionamiento.html",
+    "description":"Descubre paso a paso cómo trabajamos contigo durante todo el proceso editorial."
+  }
+  </script>
+  
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" role="navigation" aria-label="Navegación principal">
+    <a href="index.html" class="nav-logo" aria-label="PuntoDidot - Inicio">
+      <img src="assets/img/logos/logo_didot_navy_crema.webp" alt="PuntoDidot logo">
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="publica.html" class="cta-nav">Publica con nosotros</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="funcionamiento.html" class="active">Funcionamiento</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="libreria.html">Librería</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li id="userNav"></li>
+    </ul>
+    <button class="hamburger" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    <a href="index.html" onclick="closeMobile()">Inicio</a>
+    <a href="publica.html" onclick="closeMobile()">Publica con nosotros</a>
+    <a href="servicios.html" onclick="closeMobile()">Servicios</a>
+    <a href="funcionamiento.html" onclick="closeMobile()">Funcionamiento</a>
+    <a href="tarifas.html" onclick="closeMobile()">Tarifas</a>
+    <a href="libreria.html" onclick="closeMobile()">Librería</a>
+    <a href="blog.html" onclick="closeMobile()">Blog</a>
+    <a href="faq.html" onclick="closeMobile()">FAQ</a>
+    <a href="contacto.html" onclick="closeMobile()">Contacto</a>
+    <div id="mobileUserNav"></div>
+  </nav>
+
+  <main>
+
+<!-- HERO DE PÁGINA -->
+<section class="page-hero" aria-labelledby="funcionamiento-title">
+
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+
+  <div class="hero-grid hero-grid-tight">
+
+    <div class="page-hero-content reveal">
+
+      <div class="breadcrumb">
+        <a href="index.html">Inicio</a>
+        <span>/</span>
+        <span>Funcionamiento</span>
+      </div>
+
+      <p class="hero-eyebrow">Cómo funciona</p>
+
+      <h1 id="funcionamiento-title" class="hero-title">
+        Un proceso claro,<br>
+        <em>paso a paso</em>
+      </h1>
+
+      <p class="hero-subtitle">
+        Trabajamos contigo de forma cercana y transparente: analizamos tu
+        proyecto, definimos las necesidades de tu obra y coordinamos cada
+        etapa hasta que tu libro está preparado para llegar a sus lectores.
+      </p>
+
+      <div class="hero-actions">
+
+        <a href="contacto.html" class="btn-primary">
+          Cuéntanos tu proyecto
+        </a>
+
+        <a href="tarifas.html" class="btn-secondary">
+          Ver tarifas
+        </a>
+
+      </div>
+
+    </div>
+
+    <div
+      class="hero-anim-logo reveal"
+      id="logoAnim"
+      data-animation="loop"
+      role="img"
+      aria-label="Animación de engranajes que representa el proceso editorial"
+    >
+
+      <img src="assets/img/frames/engranaje/frame_01.png" class="frame is-active" alt="" loading="eager">
+
+      <img src="assets/img/frames/engranaje/frame_02.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_03.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_04.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_05.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_06.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_07.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_08.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_09.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_10.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_11.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_12.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_13.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_14.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_15.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_16.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_17.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_18.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_19.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_20.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_21.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_22.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_23.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_24.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_25.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_26.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_27.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_28.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_29.png" class="frame" alt="" loading="lazy">
+      <img src="assets/img/frames/engranaje/frame_30.png" class="frame" alt="" loading="lazy">
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- TIMELINE -->
+  <section class="process-section" aria-labelledby="proceso">
+
+    <div class="section-heading reveal">
+      <p class="section-eyebrow">Nuestro método</p>
+      <h2 id="proceso" class="section-title">
+        Un proceso editorial claro,<br>
+        transparente y pensado para ti
+      </h2>
+      <p class="section-subtitle">
+        Desde el primer contacto hasta la publicación, siempre sabes qué ocurre,
+        quién está trabajando en tu libro y cuál es el siguiente paso.
+      </p>
+    </div>
+
+    <div class="process-grid">
+
+      <article class="process-card reveal">
+        <span class="process-number">01</span>
+        <h3>Valoración inicial</h3>
+        <p>
+          Leemos tu manuscrito, conocemos tu proyecto y te orientamos sin compromiso.
+          Nuestro objetivo es entender qué necesita realmente tu obra.
+        </p>
+      </article>
+
+      <article class="process-card reveal">
+        <span class="process-number">02</span>
+        <h3>Propuesta personalizada</h3>
+        <p>
+          Diseñamos un plan editorial adaptado a tu libro con presupuesto claro,
+          plazos realistas y los servicios que realmente necesitas.
+        </p>
+      </article>
+
+      <article class="process-card reveal">
+        <span class="process-number">03</span>
+        <h3>Corrección profesional</h3>
+        <p>
+          Revisamos ortografía, gramática y estilo para que el texto gane calidad
+          sin perder tu voz como autor.
+        </p>
+      </article>
+
+      <article class="process-card reveal">
+        <span class="process-number">04</span>
+        <h3>Diseño y maquetación</h3>
+        <p>
+          Creamos una portada profesional y maquetamos el interior cuidando cada
+          detalle para ofrecer una experiencia de lectura impecable.
+        </p>
+      </article>
+
+      <article class="process-card reveal">
+        <span class="process-number">05</span>
+        <h3>Tu aprobación</h3>
+        <p>
+          Nada se publica sin tu visto bueno. Revisas cada fase y decides cuándo
+          continuar.
+        </p>
+      </article>
+
+      <article class="process-card reveal">
+        <span class="process-number">06</span>
+        <h3>Publicación</h3>
+        <p>
+          Gestionamos ISBN, depósito legal, formatos digitales e impresión bajo
+          demanda para que tu libro llegue a los lectores.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- COMPARATIVA -->
+  <section class="advantages-section" aria-labelledby="ventajas">
+
+    <div class="section-heading reveal">
+      <p class="section-eyebrow">Nuestra filosofía</p>
+      <h2 id="ventajas" class="section-title">
+        Publicar con confianza,<br>
+        sin renunciar al control de tu obra
+      </h2>
+      <p class="section-subtitle">
+        Creemos que publicar un libro no debería implicar perder tus derechos ni
+        dejar de participar en las decisiones importantes.
+      </p>
+    </div>
+
+    <div class="advantages-grid">
+
+      <article class="advantage-card reveal">
+        <div class="advantage-icon">✍️</div>
+        <h3>Tú tomas las decisiones</h3>
+        <p>
+          Cada portada, cada corrección y cada detalle pasan por tu aprobación.
+          Tu libro siempre sigue siendo tuyo.
+        </p>
+      </article>
+
+      <article class="advantage-card reveal">
+        <div class="advantage-icon">📚</div>
+        <h3>Calidad profesional</h3>
+        <p>
+          Correctores, maquetadores y diseñadores especializados trabajan en cada
+          proyecto con criterios editoriales profesionales.
+        </p>
+      </article>
+
+      <article class="advantage-card reveal">
+        <div class="advantage-icon">🛡️</div>
+        <h3>Conservas todos tus derechos</h3>
+        <p>
+          No cedemos la propiedad intelectual de tu obra. Tú decides siempre el
+          futuro de tu libro.
+        </p>
+      </article>
+
+      <article class="advantage-card reveal">
+        <div class="advantage-icon">🤝</div>
+        <h3>Acompañamiento real</h3>
+        <p>
+          No desaparecemos cuando termina la publicación. Seguimos contigo para
+          ayudarte con cualquier duda o necesidad futura.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- PREGUNTAS RÁPIDAS -->
+  <section class="guarantees-section" aria-labelledby="garantias">
+
+      <div class="section-heading reveal">
+          <p class="section-eyebrow">Nuestro compromiso</p>
+          <h2 id="garantias" class="section-title">
+              Lo que puedes esperar<br>
+              en todo momento
+          </h2>
+          <p class="section-subtitle">
+              Más que un proceso editorial, queremos ofrecerte una experiencia de
+              publicación transparente, cercana y profesional.
+          </p>
+      </div>
+
+      <div class="guarantees-grid">
+
+          <article class="guarantee-card reveal">
+              <span class="guarantee-number">01</span>
+              <h3>Comunicación constante</h3>
+              <p>
+                  Siempre sabrás en qué fase está tu libro y cuál será el siguiente
+                  paso. Sin incertidumbre ni silencios.
+              </p>
+          </article>
+
+          <article class="guarantee-card reveal">
+              <span class="guarantee-number">02</span>
+              <h3>Sin sorpresas</h3>
+              <p>
+                  Antes de empezar conocerás el presupuesto, los plazos y el alcance
+                  del trabajo. Todo queda claro desde el principio.
+              </p>
+          </article>
+
+          <article class="guarantee-card reveal">
+              <span class="guarantee-number">03</span>
+              <h3>Tú tienes la última palabra</h3>
+              <p>
+                  Ningún cambio se realiza sin tu aprobación. Cada decisión importante
+                  pasa por ti.
+              </p>
+          </article>
+
+          <article class="guarantee-card reveal">
+              <span class="guarantee-number">04</span>
+              <h3>Seguimos contigo</h3>
+              <p>
+                  Una vez publicado tu libro seguimos disponibles para ayudarte con
+                  nuevas ediciones, dudas o futuras publicaciones.
+              </p>
+          </article>
+
+      </div>
+
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final editorial-cta" aria-labelledby="cta-final">
+
+      <div class="cta-final-content reveal">
+
+          <p class="section-eyebrow">
+              El siguiente capítulo empieza aquí
+          </p>
+
+          <h2 id="cta-final">
+              Tu historia merece<br>
+              llegar a sus lectores
+          </h2>
+
+          <p>
+              Nosotros ponemos la experiencia editorial.
+              Tú solo tienes que dar el primer paso.
+              Estudiaremos tu manuscrito y te prepararemos una propuesta
+              personalizada, sin compromiso y con total transparencia.
+          </p>
+
+          <div class="hero-actions">
+
+              <a href="contacto.html" class="btn-primary">
+                  Cuéntanos tu proyecto
+              </a>
+
+              <a href="contacto.html" class="btn-secondary">
+                  Hablar con nosotros
+              </a>
+
+          </div>
+
+      </div>
+
+  </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer role="contentinfo">
+      <div class="footer-grid">
+          <div class="footer-brand">
+              <a href="index.html" class="footer-logo">
+                  <img
+                      src="assets/img/logos/logo_didot_footer_transparente.webp"
+                      alt="Logo de PuntoDidot Editorial">
+              </a>
+              <p>
+                  Editorial especializada en autoedición profesional.
+                  Acompañamos a escritores durante todo el proceso de publicación respetando siempre sus derechos de autor.
+              </p>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Editorial
+              </h5>
+              <ul>
+                  <li><a href="publica.html">Publica con nosotros</a></li>
+                  <li><a href="servicios.html">Servicios editoriales</a></li>
+                  <li><a href="funcionamiento.html">Cómo funciona</a></li>
+                  <li><a href="tarifas.html">Tarifas</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Recursos
+              </h5>
+              <ul>
+                  <li><a href="blog.html">Blog</a></li>
+                  <li><a href="libreria.html">Librería</a></li>
+                  <li><a href="faq.html">Preguntas frecuentes</a></li>
+                  <li><a href="contacto.html">Contacto</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Síguenos
+              </h5>
+              <ul>
+                  <li>
+                      <a
+                          href="https://www.facebook.com/EdicionesPuntoDidot"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          Facebook
+                      </a>
+                  </li>
+                  <li>
+                      <a
+                          href="https://x.com/puntodidot_edi"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          X (Twitter)
+                      </a>
+                  </li>
+              </ul>
+          </div>
+      </div>
+      <div class="footer-bottom">
+          <p>
+              © 2026 PuntoDidot Editorial. Todos los derechos reservados.
+          </p>
+          <div class="footer-legal">
+              <a href="aviso-legal.html">
+                  Aviso legal
+              </a>
+              <a href="privacidad.html">
+                  Política de privacidad
+              </a>
+              <a href="cookies.html">
+                  Política de cookies
+              </a>
+          </div>
+      </div>
+  </footer>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

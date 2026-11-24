@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detalle del libro | Punto Didot</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+
+    <main>
+
+        <a href="libreria.html" class="book-detail-back">
+            ← Volver a la librería
+        </a>
+
+        <section class="book-detail">
+
+            <div class="book-detail-cover">
+                <img id="bookCover" src="" alt="">
+            </div>
+
+            <div class="book-detail-info">
+
+                <p id="bookCategory" class="book-tag"></p>
+
+                <h1 id="bookTitle"></h1>
+
+                <p id="bookAuthor" class="book-detail-author"></p>
+
+                <p id="bookDescription" class="book-detail-description"></p>
+
+                <p id="bookIsbn"></p>
+
+                <p id="bookPrice" class="book-detail-price"></p>
+
+                <p id="bookStock" class="book-detail-stock"></p>
+
+                <div class="book-detail-cart-actions">
+
+                    <button
+                        id="addToCart"
+                        class="book-detail-button"
+                        type="button"
+                    >
+                        Añadir al carrito
+                    </button>
+
+                    <a
+                        id="goToCart"
+                        href="carrito.html"
+                        class="book-detail-cart-link"
+                        hidden
+                    >
+                        Ir al carrito
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/book-detail.js"></script>
+
+</body>
+
+</html>

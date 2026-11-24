@@ -1,0 +1,16 @@
+.env
+**/.env
+node_modules/
+**/node_modules/
+# Archivos privados
+.env
+**/.env
+
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Copias de seguridad
+backup/
+backend/backups/
+backend-test/backups/

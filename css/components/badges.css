@@ -1,0 +1,77 @@
+/* ============================================================
+   BADGES / PILLS / ETIQUETAS
+   Usados en varias páginas: filtros de blog y catálogo,
+   categorías de FAQ, géneros, tags de servicios/tarifas/libros...
+   ============================================================ */
+
+/* ── PILL DE FILTRO (blog + catálogo) ── */
+.filter-pill {
+  background: var(--blanco); border: 1px solid var(--perla);
+  border-radius: 100px; padding: 10px 22px;
+  font-size: 0.85rem; font-weight: 500; color: var(--texto);
+  cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s;
+  font-family: 'Inter', sans-serif;
+}
+.filter-pill:hover { border-color: var(--dorado); color: var(--dorado); }
+.filter-pill.active { background: var(--noche); border-color: var(--noche); color: var(--crema); }
+
+/* ── PILL DE CATEGORÍA FAQ ── */
+.faq-cat-pill {
+  background: var(--blanco); border: 1px solid var(--perla);
+  border-radius: 100px; padding: 10px 22px;
+  font-size: 0.85rem; font-weight: 500; color: var(--texto);
+  cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s;
+  font-family: 'Inter', sans-serif; text-decoration: none; display: inline-block;
+}
+.faq-cat-pill:hover, .faq-cat-pill.active { background: var(--noche); border-color: var(--noche); color: var(--crema); }
+
+/* ── PILL DE GÉNERO (publica) ── */
+.genre-pill {
+  background: var(--blanco); border: 1px solid var(--perla);
+  border-radius: 100px; padding: 12px 24px;
+  font-size: 0.88rem; font-weight: 500; color: var(--texto);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.genre-pill:hover { border-color: var(--dorado); color: var(--dorado); background: rgba(201,168,76,0.06); }
+
+/* ── ETIQUETA DE SERVICIO ── */
+.service-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--dorado);
+  margin-bottom: 16px;
+}
+
+/* ── ETIQUETA DE CATEGORÍA (blog) ── */
+.featured-category {
+  display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--dorado);
+  background: rgba(201,168,76,0.1); padding: 5px 14px; border-radius: 100px;
+  margin-bottom: 18px;
+}
+.post-card .featured-category { margin-bottom: 12px; }
+
+/* ── ETIQUETA DE LIBRO (catálogo) ── */
+.book-tag {
+  display: inline-block; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--dorado); background: rgba(201,168,76,0.1);
+  padding: 4px 10px; border-radius: 100px;
+}
+
+/* ── BADGE DE PLAN DESTACADO (tarifas) ── */
+.plan-badge {
+  position: absolute; top: -14px; left: 32px;
+  background: var(--dorado); color: var(--noche);
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 6px 14px; border-radius: 100px;
+}
+.plan-name { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dorado); margin-bottom: 10px; }
+.plan-card.featured .plan-name { color: var(--dorado2); }
+
+/* ── ETIQUETA DE COMPARATIVA (funcionamiento) ── */
+.compare-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gris); margin-bottom: 6px;
+}
+.compare-card.highlight .compare-label { color: var(--dorado); }

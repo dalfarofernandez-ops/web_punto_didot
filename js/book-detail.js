@@ -1,0 +1,87 @@
+import { addToCart } from './cart.js';
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    const params = new URLSearchParams(window.location.search);
+    const libroId = params.get('id');
+
+    if (!libroId) {
+        console.error('No se ha indicado ningún libro.');
+        return;
+    }
+
+    cargarLibro(libroId);
+
+});
+
+
+async function cargarLibro(id) {
+
+    try {
+
+        const response = await fetch(
+            `http://localhost:3000/api/libros/${id}`
+        );
+
+        if (!response.ok) {
+            throw new Error('No se ha podido obtener el libro');
+        }
+
+        const libro = await response.json();
+
+        document.getElementById('bookCover').src =
+            `http://localhost:3000${libro.portada}`;
+
+        document.getElementById('bookCover').alt =
+            `Portada de ${libro.titulo}`;
+
+        document.getElementById('bookCategory').textContent =
+            libro.categoria;
+
+        document.getElementById('bookTitle').textContent =
+            libro.titulo;
+
+        document.getElementById('bookAuthor').textContent =
+            libro.autor;
+
+        document.getElementById('bookDescription').textContent =
+            libro.descripcion;
+
+        document.getElementById('bookIsbn').textContent =
+            `ISBN: ${libro.isbn}`;
+
+        document.getElementById('bookPrice').textContent =
+            `${libro.precio} €`;
+
+        document.getElementById('bookStock').textContent =
+            libro.stock > 0
+                ? `En stock (${libro.stock} unidades)`
+                : 'Agotado';
+        
+        const addButton = document.getElementById('addToCart');
+
+        addButton.addEventListener('click', () => {
+
+            if (libro.stock <= 0) {
+                return;
+            }
+
+            addToCart(libro);
+
+            const goToCart =
+                document.getElementById('goToCart');
+
+            goToCart.hidden = false;
+
+            addButton.textContent =
+                'Añadido al carrito';
+
+        });
+
+    } catch (error) {
+
+        console.error('Error al cargar el libro:', error);
+
+    }
+
+}

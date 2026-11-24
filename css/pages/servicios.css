@@ -1,0 +1,252 @@
+/* ==========================================================================
+   SERVICIOS
+   Página: servicios.html
+   ========================================================================== */
+
+
+/* ==========================================================
+   SERVICIOS DETALLADOS
+   ========================================================== */
+
+.services-section{
+  background:var(--crema);
+}
+
+.service-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+
+  gap:var(--space-5xl);
+  padding:var(--space-4xl) 0;
+
+  border-bottom:1px solid rgba(15,27,45,.08);
+}
+
+.service-row:last-child{
+  border-bottom:none;
+}
+
+.service-row.reverse .service-visual{
+  order:2;
+}
+
+.service-row h3{
+  margin-bottom:var(--space-md);
+
+  font-family:"Playfair Display",serif;
+  font-size:clamp(1.5rem,2.6vw,2rem);
+  font-weight:700;
+  line-height:1.25;
+}
+
+.service-row > div > .service-desc{
+  margin-bottom:var(--space-lg);
+
+  color:var(--gris);
+
+  font-size:1rem;
+  line-height:1.75;
+}
+
+.service-list{
+  display:flex;
+  flex-direction:column;
+
+  gap:var(--space-sm);
+
+  list-style:none;
+}
+
+.service-list li{
+  display:flex;
+  align-items:flex-start;
+
+  gap:10px;
+
+  color:var(--texto);
+
+  font-size:.92rem;
+}
+
+.service-list li svg{
+  width:18px;
+  height:18px;
+  flex-shrink:0;
+
+  margin-top:2px;
+
+  stroke:var(--dorado);
+}
+
+.service-visual{
+  position:relative;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  aspect-ratio:4 / 3;
+
+  overflow:hidden;
+
+  background:var(--blanco);
+
+  border-radius:var(--radius);
+
+  box-shadow:var(--shadow-md);
+}
+
+.service-visual::before{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(201,168,76,.08),
+      transparent 60%
+    );
+}
+
+.service-visual svg{
+  position:relative;
+  z-index:1;
+
+  width:96px;
+  height:96px;
+
+  stroke:var(--dorado);
+  stroke-width:1.2;
+
+  opacity:.85;
+}
+
+
+/* ==========================================================
+   SERVICIOS ADICIONALES
+   (Las tarjetas viven en components/cards.css)
+   ========================================================== */
+
+.extras-section{
+  background:var(--blanco);
+}
+
+.extras-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+
+  gap:var(--space-lg);
+  margin-top:var(--space-4xl);
+}
+
+
+/* ==========================================================
+   FORMATOS EDITORIALES
+   ========================================================== */
+
+.formats-section{
+  position:relative;
+
+  overflow:hidden;
+
+  background:var(--noche2);
+}
+
+.formats-section::before{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+    radial-gradient(
+      ellipse 60% 60% at 80% 20%,
+      rgba(201,168,76,.06) 0%,
+      transparent 70%
+    );
+}
+
+.formats-section .section-eyebrow,
+.formats-section .section-title{
+  position:relative;
+  z-index:1;
+
+  color:var(--crema);
+}
+
+.formats-section .section-subtitle{
+  position:relative;
+  z-index:1;
+
+  color:rgba(245,240,232,.6);
+}
+
+.formats-grid{
+  position:relative;
+  z-index:1;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  gap:var(--space-lg);
+  margin-top:var(--space-4xl);
+}
+
+.format-card{
+  padding:36px var(--space-lg);
+
+  background:rgba(245,240,232,.04);
+
+  border:1px solid rgba(245,240,232,.1);
+  border-radius:var(--radius);
+}
+
+.format-card h3{
+  margin-bottom:var(--space-sm);
+
+  color:var(--crema);
+
+  font-family:"Playfair Display",serif;
+  font-size:1.3rem;
+  font-weight:700;
+}
+
+.format-card p{
+  margin-bottom:18px;
+
+  color:rgba(245,240,232,.55);
+
+  font-size:.9rem;
+  line-height:1.7;
+}
+
+.format-list{
+  display:flex;
+  flex-direction:column;
+
+  gap:10px;
+
+  list-style:none;
+}
+
+.format-list li{
+  display:flex;
+  align-items:flex-start;
+
+  gap:8px;
+
+  color:rgba(245,240,232,.75);
+
+  font-size:.85rem;
+}
+
+.format-list li::before{
+  content:"—";
+
+  flex-shrink:0;
+
+  color:var(--dorado);
+}

@@ -1,0 +1,30 @@
+{
+  "name": "puntodidot-backend",
+  "version": "1.0.0",
+  "description": "Backend de la aplicación web Punto Didot Editorial",
+  "keywords": [
+    "puntodidot",
+    "editorial",
+    "backend",
+    "nodejs",
+    "express",
+    "mysql",
+    "api",
+    "rest"
+  ],
+  "license": "ISC",
+  "author": "David Alfaro Fernández",
+  "type": "commonjs",
+  "main": "backend/server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.24.4"
+  }
+}

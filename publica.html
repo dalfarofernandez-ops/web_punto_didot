@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Metadatos -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F1B2D">
+
+  <!-- SEO -->
+  <title>PuntoDidot Editorial | Publica tu libro con acompañamiento profesional</title>
+
+  <meta name="description" content="Publica tu libro con PuntoDidot Editorial. Conserva el 100% de tus derechos de autor y recibe acompañamiento profesional en corrección, diseño, maquetación, ISBN, distribución y lanzamiento editorial." />
+  <meta name="author" content="PuntoDidot Editorial" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PuntoDidot Editorial">
+  <meta property="og:title" content="Publica con nosotros | PuntoDidot Editorial">
+  <meta property="og:description" content="Descubre cómo publicar tu libro con un equipo editorial que te acompaña en cada etapa, manteniendo siempre el 100% de tus derechos de autor.">
+  <meta property="og:image" content="https://www.puntodidot.com/assets/img/og-image.jpg">
+  <meta property="og:url" content="https://www.puntodidot.com/publica.html">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://www.puntodidot.com/publica.html">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Publica con nosotros | PuntoDidot Editorial">
+  <meta name="twitter:description" content="Descubre cómo publicar tu libro con PuntoDidot. Conserva el 100% de tus derechos y recibe acompañamiento editorial profesional durante todo el proceso.">
+  <meta name="twitter:image" content="https://www.puntodidot.com/assets/img/og-image.jpg">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+    
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"PuntoDidot Editorial",
+    "url":"https://www.puntodidot.com",
+    "logo":"https://www.puntodidot.com/assets/img/logos/logo_didot_navy_crema.webp",
+    "description":"Editorial especializada en autoedición profesional.",
+        "sameAs":[
+      "https://www.facebook.com/EdicionesPuntoDidot/",
+      "https://x.com/puntodidot_edi"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebPage",
+    "name":"Publica con nosotros",
+    "url":"https://www.puntodidot.com/publica.html",
+    "description":"Descubre cómo publicar tu libro con PuntoDidot Editorial."
+  }
+  </script>
+  
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" role="navigation" aria-label="Navegación principal">
+    <a href="index.html" class="nav-logo" aria-label="PuntoDidot - Inicio">
+      <img src="assets/img/logos/logo_didot_navy_crema.webp" alt="PuntoDidot logo">
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="publica.html" class="cta-nav active">Publica con nosotros</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="funcionamiento.html">Funcionamiento</a></li>
+      <li><a href="tarifas.html">Tarifas</a></li>
+      <li><a href="libreria.html">Librería</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+      <li id="userNav"></li>
+    </ul>
+    <button class="hamburger" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    <a href="index.html" onclick="closeMobile()">Inicio</a>
+    <a href="publica.html" class="active" onclick="closeMobile()">Publica con nosotros</a>
+    <a href="servicios.html" onclick="closeMobile()">Servicios</a>
+    <a href="funcionamiento.html" onclick="closeMobile()">Funcionamiento</a>
+    <a href="tarifas.html" onclick="closeMobile()">Tarifas</a>
+    <a href="libreria.html" onclick="closeMobile()">Librería</a>
+    <a href="blog.html" onclick="closeMobile()">Blog</a>
+    <a href="faq.html" onclick="closeMobile()">FAQ</a>
+    <a href="contacto.html" onclick="closeMobile()">Contacto</a>
+    <div id="mobileUserNav"></div>
+  </nav>
+
+  <main>
+
+  <!-- HERO DE PÁGINA -->
+  <section class="page-hero" aria-labelledby="publica-title">
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-grid hero-grid-tight">
+      <div class="page-hero-content reveal">
+        <div class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span>/</span>
+          <span>Publica con nosotros</span>
+        </div>
+        <p class="hero-eyebrow">Publica con nosotros</p>
+        <h1 id="publica-title" class="hero-title">De manuscrito a <em>libro</em>,<br/>sin ceder tus derechos</h1>
+        <p class="hero-subtitle">
+          Desde la evaluación inicial del manuscrito hasta la distribución, te acompañamos en cada etapa del proceso editorial para que publiques con la calidad de una editorial profesional y conserves siempre el control de tu obra.
+        </p>
+        <div class="hero-actions">
+          <a href="contacto.html" class="btn-primary">Cuéntanos tu proyecto</a>
+          <a href="tarifas.html" class="btn-secondary">Ver tarifas</a>
+        </div>
+      </div>
+      <div class="hero-anim-logo hero-anim-rectangular reveal" id="logoAnim" role="img" aria-label="Animación del logotipo de PuntoDidot formándose">
+        <img src="assets/img/frames/didot_rueda/frame_01.png" class="frame is-active" alt="" loading="eager" />
+        <img src="assets/img/frames/didot_rueda/frame_02.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_03.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_04.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_05.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_06.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_07.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_08.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_09.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_10.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_11.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_12.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_13.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_14.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_15.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_16.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_17.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_18.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_19.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_20.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_21.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_22.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_23.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_24.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_25.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_26.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_27.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_28.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_29.png" class="frame" alt="" loading="lazy" />
+        <img src="assets/img/frames/didot_rueda/frame_30.png" class="frame" alt="" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="process-section" aria-label="Cómo publicar tu libro">
+    <p class="section-eyebrow">El proceso</p>
+    <h2 class="section-title">Cómo trabajaremos juntos</h2>
+    <p class="section-subtitle">Un acompañamiento claro y transparente, desde que nos envías tu manuscrito hasta que tu libro está disponible para tus lectores.</p>
+    <div class="process-grid">
+      <div class="process-card reveal">
+        <div class="process-num">01</div>
+        <h3>Envía tu manuscrito</h3>
+        <p>Nos cuentas tu proyecto y nos envías el texto. Lo leemos y te damos una valoración honesta y un plan de trabajo a medida.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="process-num">02</div>
+        <h3>Edición y diseño</h3>
+        <p>Corrección profesional, maquetación interior y diseño de portada. Revisas y apruebas cada etapa, sin sorpresas.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="process-num">03</div>
+        <h3>ISBN y registro</h3>
+        <p>Gestionamos el ISBN, el depósito legal y todos los trámites necesarios para que tu libro sea oficial y esté protegido.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="process-num">04</div>
+        <h3>Publicación y distribución</h3>
+        <p>Tu libro sale a la venta en formato digital y/o impreso, en las principales librerías online y bajo demanda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="includes-section" aria-label="Qué incluye el servicio">
+    <p class="section-eyebrow">Qué incluye</p>
+    <h2 class="section-title">Servicios editoriales incluidos</h2>
+    <p class="section-subtitle">Cada plan de publicación incluye un conjunto de servicios profesionales pensados para que tu obra llegue al lector con la mejor calidad posible.</p>
+    <div class="includes-grid">
+      <div class="includes-card reveal">
+        <div class="includes-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </div>
+        <h3>Corrección profesional</h3>
+        <p>Corrección ortotipográfica, de estilo y, si lo necesitas, una revisión más profunda de estructura y narrativa.</p>
+      </div>
+      <div class="includes-card reveal">
+        <div class="includes-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <h3>Maquetación interior</h3>
+        <p>Diseño editorial cuidado para formato digital e impreso, adaptado al género y al estilo de tu obra.</p>
+      </div>
+      <div class="includes-card reveal">
+        <div class="includes-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l5-5 4 4 5-6 4 4"/><path d="M3 21h18"/></svg>
+        </div>
+        <h3>Diseño de portada</h3>
+        <p>Una cubierta original creada por nuestro equipo de diseño, con varias propuestas y rondas de revisión.</p>
+      </div>
+      <div class="includes-card reveal">
+        <div class="includes-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 7h6"/><path d="M9 11h6"/></svg>
+        </div>
+        <h3>ISBN y depósito legal</h3>
+        <p>Gestión completa de los trámites legales y de registro para que tu libro tenga identidad editorial propia.</p>
+      </div>
+      <div class="includes-card reveal">
+        <div class="includes-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg>
+        </div>
+        <h3>Distribución</h3>
+        <p>Presencia en las principales plataformas digitales y librerías online, en España y a nivel internacional.</p>
+      </div>
+      <div class="includes-card reveal">
+        <div class="includes-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-7 18-2-8-9-3Z"/></svg>
+        </div>
+        <h3>Marketing y lanzamiento</h3>
+        <p>Estrategia de difusión, materiales promocionales y acompañamiento en el lanzamiento de tu libro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPROMISOS -->
+  <section class="commit-section" aria-label="Nuestros compromisos contigo">
+    <p class="section-eyebrow">Nuestro compromiso</p>
+    <h2 class="section-title">Publicar con nosotros significa</h2>
+    <p class="section-subtitle">Tres principios que no negociamos, sea cual sea tu proyecto.</p>
+    <div class="commit-grid">
+      <div class="commit-card reveal">
+        <div class="commit-num">Tus derechos</div>
+        <h3>Siempre conservas la propiedad intelectual de tu obra.</h3>
+        <p>No cedes ningún derecho de autor. La obra es y será siempre tuya, en cualquier formato y para siempre.</p>
+      </div>
+      <div class="commit-card reveal">
+        <div class="commit-num">Presupuesto transparente</div>
+        <h3>Sin costes ocultos ni cambios inesperados.</h3>
+        <p>Presupuesto cerrado desde el primer momento. Sabes exactamente qué incluye tu plan antes de empezar.</p>
+      </div>
+      <div class="commit-card reveal">
+        <div class="commit-num">Decisión compartida</div>
+        <h3>Cada fase se aprueba contigo antes de continuar.</h3>
+        <p>Apruebas cada fase: edición, portada, maquetación. Nada se publica sin tu visto bueno final.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GÉNEROS -->
+  <section class="genres-section" aria-label="Géneros que publicamos">
+    <p class="section-eyebrow">Géneros</p>
+    <h2 class="section-title">
+        Publicamos todo tipo de obras
+    </h2>
+
+    <p class="section-subtitle">
+        Trabajamos con autores de muy distintos perfiles y géneros literarios.
+        Cada proyecto recibe un tratamiento editorial adaptado a sus necesidades.
+        Novela, poesía, ensayo, infantil y mucho más. Sea cual sea tu género,
+        tenemos un equipo preparado para acompañarte.
+    </p>
+    <div class="genres-wrap">
+      <span class="genre-pill">Novela</span>
+      <span class="genre-pill">Poesía</span>
+      <span class="genre-pill">Ensayo</span>
+      <span class="genre-pill">Relato corto</span>
+      <span class="genre-pill">Infantil y juvenil</span>
+      <span class="genre-pill">Biografía y memorias</span>
+      <span class="genre-pill">Autoayuda</span>
+      <span class="genre-pill">Divulgación</span>
+      <span class="genre-pill">Ciencia ficción y fantasía</span>
+      <span class="genre-pill">Académico y técnico</span>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final" aria-label="Empieza tu publicación">
+    <div class="cta-final-content reveal">
+      <p class="section-eyebrow">¿Listo para dar el paso?</p>
+      <h2>Cuéntanos tu proyecto editorial</h2>
+      <p>Escríbenos y cuéntanos sobre tu manuscrito. Te respondemos con una valoración personalizada, sin compromiso y sin coste.</p>
+      <div class="hero-actions">
+        <a href="contacto.html" class="btn-primary">Empieza a publicar</a>
+        <a href="faq.html" class="btn-secondary">Preguntas frecuentes</a>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer role="contentinfo">
+      <div class="footer-grid">
+          <div class="footer-brand">
+              <a href="index.html" class="footer-logo">
+                  <img
+                      src="assets/img/logos/logo_didot_footer_transparente.webp"
+                      alt="Logo de PuntoDidot Editorial">
+              </a>
+              <p>
+                  Editorial especializada en autoedición profesional.
+                  Acompañamos a escritores durante todo el proceso de publicación respetando siempre sus derechos de autor.
+              </p>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Editorial
+              </h5>
+              <ul>
+                  <li><a href="publica.html">Publica con nosotros</a></li>
+                  <li><a href="servicios.html">Servicios editoriales</a></li>
+                  <li><a href="funcionamiento.html">Cómo funciona</a></li>
+                  <li><a href="tarifas.html">Tarifas</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Recursos
+              </h5>
+              <ul>
+                  <li><a href="blog.html">Blog</a></li>
+                  <li><a href="libreria.html">Librería</a></li>
+                  <li><a href="faq.html">Preguntas frecuentes</a></li>
+                  <li><a href="contacto.html">Contacto</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Síguenos
+              </h5>
+              <ul>
+                  <li>
+                      <a
+                          href="https://www.facebook.com/EdicionesPuntoDidot"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          Facebook
+                      </a>
+                  </li>
+                  <li>
+                      <a
+                          href="https://x.com/puntodidot_edi"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          X (Twitter)
+                      </a>
+                  </li>
+              </ul>
+          </div>
+      </div>
+      <div class="footer-bottom">
+          <p>
+              © 2026 PuntoDidot Editorial. Todos los derechos reservados.
+          </p>
+          <div class="footer-legal">
+              <a href="aviso-legal.html">
+                  Aviso legal
+              </a>
+              <a href="privacidad.html">
+                  Política de privacidad
+              </a>
+              <a href="cookies.html">
+                  Política de cookies
+              </a>
+          </div>
+      </div>
+  </footer>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

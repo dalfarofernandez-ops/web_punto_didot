@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+  <!-- ==========================================================
+       METADATOS
+       ========================================================== -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color"
+        content="#0F1B2D">
+
+
+  <!-- ==========================================================
+       SEO
+       ========================================================== -->
+
+  <title>
+    PuntoDidot Editorial | Publica tu libro con acompañamiento profesional
+  </title>
+
+  <meta
+    name="description"
+    content="Editorial especializada en autoedición profesional. Corrección, diseño, maquetación, ISBN, distribución y acompañamiento personalizado para publicar tu libro sin renunciar a tus derechos de autor."
+  >
+
+  <meta
+    name="author"
+    content="PuntoDidot Editorial"
+  >
+
+  <meta
+    name="robots"
+    content="index,follow"
+  >
+
+  <link
+    rel="canonical"
+    href="https://www.puntodidot.com/"
+  >
+
+
+  <!-- ==========================================================
+       FONTS
+       ========================================================== -->
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+
+  <!-- ==========================================================
+       FAVICONS
+       ========================================================== -->
+
+  <link rel="icon"
+        href="assets/favicon-32x32.png"
+        sizes="32x32">
+
+  <link rel="icon"
+        href="assets/favicon-16x16.png"
+        sizes="16x16">
+
+  <link rel="apple-touch-icon"
+        href="assets/apple-touch-icon.png">
+
+
+  <!-- ==========================================================
+       OPEN GRAPH
+       ========================================================== -->
+
+  <meta property="og:type"
+        content="website">
+
+  <meta property="og:site_name"
+        content="PuntoDidot Editorial">
+
+  <meta property="og:title"
+        content="PuntoDidot Editorial · Autoedición profesional">
+
+  <meta property="og:description"
+        content="Te ayudamos a convertir tu manuscrito en un libro profesional sin perder tus derechos de autor.">
+
+  <meta property="og:image"
+        content="https://www.puntodidot.com/assets/img/og-image.jpg">
+
+  <meta property="og:url"
+        content="https://www.puntodidot.com/">
+
+
+  <!-- ==========================================================
+       TWITTER
+       ========================================================== -->
+
+  <meta name="twitter:card"
+        content="summary_large_image">
+
+  <meta name="twitter:title"
+        content="PuntoDidot Editorial">
+
+  <meta name="twitter:description"
+        content="Editorial de autoedición especializada en escritores independientes.">
+
+  <meta name="twitter:image"
+        content="https://www.puntodidot.com/assets/img/og-image.jpg">
+
+
+  <!-- ==========================================================
+       CSS
+       ========================================================== -->
+
+  <link rel="stylesheet"
+        href="css/styles.css">
+
+
+  <!-- ==========================================================
+       SCHEMA
+       ========================================================== -->
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"PuntoDidot Editorial",
+    "url":"https://www.puntodidot.com",
+    "logo":"https://www.puntodidot.com/assets/img/logos/logo_didot_navy_crema.webp",
+    "description":"Editorial especializada en autoedición profesional.",
+        "sameAs":[
+      "https://www.facebook.com/EdicionesPuntoDidot/",
+      "https://x.com/puntodidot_edi"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"PuntoDidot Editorial",
+    "url":"https://www.puntodidot.com"
+  }
+  </script>
+
+</head>
+
+<body>
+
+
+<!-- ==========================================================
+     NAVEGACIÓN
+     ========================================================== -->
+
+<header role="banner">
+
+<nav
+    id="navbar"
+    role="navigation"
+    aria-label="Navegación principal">
+
+    <a
+        href="index.html"
+        class="nav-logo"
+        aria-label="PuntoDidot Editorial - Página de inicio">
+
+        <img
+            src="assets/img/logos/logo_didot_navy_crema.webp"
+            alt="Logotipo de PuntoDidot Editorial"
+            width="220"
+            height="70">
+
+    </a>
+
+    <ul
+        class="nav-links"
+        role="list">
+        <li><a class="active" href="index.html">Inicio</a></li>
+        <li><a class="cta-nav" href="publica.html">Publica con nosotros</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="funcionamiento.html">Funcionamiento</a></li>
+        <li><a href="tarifas.html">Tarifas</a></li>
+        <li><a href="libreria.html">Librería</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li id="userNav"></li>
+
+    </ul>
+
+    <button
+        id="menuBtn"
+        class="hamburger"
+        aria-label="Abrir menú"
+        aria-expanded="false">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</nav>
+
+<!-- MOBILE MENU -->
+<nav
+    id="mobileMenu"
+    class="mobile-menu"
+    aria-label="Menú móvil">
+    <a href="index.html" onclick="closeMobile()">Inicio</a>
+    <a href="publica.html" onclick="closeMobile()">Publica con nosotros</a>
+    <a href="servicios.html" onclick="closeMobile()">Servicios</a>
+    <a href="funcionamiento.html" onclick="closeMobile()">Funcionamiento</a>
+    <a href="tarifas.html" onclick="closeMobile()">Tarifas</a>
+    <a href="libreria.html" onclick="closeMobile()">Librería</a>
+    <a href="blog.html" onclick="closeMobile()">Blog</a>
+    <a href="faq.html" onclick="closeMobile()">FAQ</a>
+    <a href="contacto.html" onclick="closeMobile()">Contacto</a>
+    <div id="mobileUserNav"></div>
+</nav>
+
+<!-- ==========================================================
+     HERO
+     ========================================================== -->
+
+<section
+    id="inicio"
+    aria-labelledby="hero-title">
+
+    <div class="hero-bg"></div>
+    <div class="hero-lines"></div>
+
+    <div class="hero-grid">
+
+        <div class="hero-content reveal">
+
+            <p class="hero-eyebrow">
+
+                Editorial independiente · Autoedición profesional · Conserva el 100 % de tus derechos
+
+            </p>
+
+            <h1
+                id="hero-title"
+                class="hero-title">
+
+                Tu historia merece<br>
+
+                convertirse en un
+
+                <em>gran libro.</em>
+
+            </h1>
+
+            <p class="hero-subtitle">
+
+                En PuntoDidot acompañamos a escritores que desean publicar con la calidad de una editorial tradicional y la libertad de conservar el control absoluto sobre su obra.
+
+                Desde la evaluación del manuscrito hasta la distribución y la promoción de la obra, te acompañamos en cada etapa del proceso editorial.
+
+            </p>
+
+            <div class="hero-actions">
+
+                <a
+                    href="publica.html"
+                    class="btn-primary">
+
+                    Publicar mi libro
+
+                </a>
+
+                <a
+                    href="funcionamiento.html"
+                    class="btn-secondary">
+
+                    Descubre cómo trabajamos
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Animación -->
+
+        <div
+            id="heroAnim"
+            class="hero-anim reveal"
+            role="img"
+            aria-label="Libro que se abre del que emergen pájaros simbolizando historias que cobran vida">
+
+            <img src="assets/img/frames/libro_pajaros/frame_00.jpg" class="frame is-active" alt="" loading="eager">
+            <img src="assets/img/frames/libro_pajaros/frame_01.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_02.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_03.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_04.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_05.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_06.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_07.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_08.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_09.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_10.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_11.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_12.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_13.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_14.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_15.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_16.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_17.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_18.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_19.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_20.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_21.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_22.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_23.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_24.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_25.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_26.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_27.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_28.jpg" class="frame" alt="" loading="lazy">
+            <img src="assets/img/frames/libro_pajaros/frame_29.jpg" class="frame" alt="" loading="lazy">            
+
+        </div>
+
+    </div>
+
+
+    <!-- Métricas -->
+
+    <div class="hero-stats">
+
+        <div class="stat">
+
+            <div class="stat-num">
+
+                100 %
+
+            </div>
+
+            <div class="stat-label">
+
+                Todos tus derechos
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-num">
+
+                Calidad
+
+            </div>
+
+            <div class="stat-label">
+
+                Servicios editoriales
+
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-num">
+
+                1:1
+
+            </div>
+
+            <div class="stat-label">
+
+                Acompañamiento personal
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+  <!-- FOOTER -->
+
+  <footer role="contentinfo">
+      <div class="footer-grid">
+          <div class="footer-brand">
+              <a href="index.html" class="footer-logo">
+                  <img
+                      src="assets/img/logos/logo_didot_footer_transparente.webp"
+                      alt="Logo de PuntoDidot Editorial">
+              </a>
+              <p>
+                  Editorial especializada en autoedición profesional.
+                  Acompañamos a escritores durante todo el proceso de publicación respetando siempre sus derechos de autor.
+              </p>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Editorial
+              </h5>
+              <ul>
+                  <li><a href="publica.html">Publica con nosotros</a></li>
+                  <li><a href="servicios.html">Servicios editoriales</a></li>
+                  <li><a href="funcionamiento.html">Cómo funciona</a></li>
+                  <li><a href="tarifas.html">Tarifas</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Recursos
+              </h5>
+              <ul>
+                  <li><a href="blog.html">Blog</a></li>
+                  <li><a href="libreria.html">Librería</a></li>
+                  <li><a href="faq.html">Preguntas frecuentes</a></li>
+                  <li><a href="contacto.html">Contacto</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Síguenos
+              </h5>
+              <ul>
+                  <li>
+                      <a
+                          href="https://www.facebook.com/EdicionesPuntoDidot"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          Facebook
+                      </a>
+                  </li>
+                  <li>
+                      <a
+                          href="https://x.com/puntodidot_edi"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          X (Twitter)
+                      </a>
+                  </li>
+              </ul>
+          </div>
+      </div>
+      <div class="footer-bottom">
+          <p>
+              © 2026 PuntoDidot Editorial. Todos los derechos reservados.
+          </p>
+          <div class="footer-legal">
+              <a href="aviso-legal.html">
+                  Aviso legal
+              </a>
+              <a href="privacidad.html">
+                  Política de privacidad
+              </a>
+              <a href="cookies.html">
+                  Política de cookies
+              </a>
+          </div>
+      </div>
+  </footer>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>

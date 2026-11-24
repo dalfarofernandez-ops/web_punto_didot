@@ -1,0 +1,357 @@
+/* ==========================================================================
+   TARIFAS
+   Página: tarifas.html
+   ========================================================================== */
+
+
+/* ==========================================================================
+   PLANES EDITORIALES
+   ========================================================================== */
+
+.plans-section{
+  background:var(--crema);
+}
+
+
+.plans-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  gap:var(--space-xl);
+
+  margin-top:var(--space-4xl);
+}
+
+
+.plan-card{
+  display:flex;
+  flex-direction:column;
+
+  padding:var(--space-2xl);
+
+  background:var(--blanco);
+
+  border:1px solid rgba(15,27,45,.08);
+  border-radius:var(--radius-lg);
+
+  box-shadow:var(--shadow-sm);
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+
+.plan-card:hover{
+  transform:translateY(-4px);
+
+  border-color:rgba(201,168,76,.25);
+
+  box-shadow:var(--shadow-md);
+}
+
+
+.plan-card.featured{
+  background:var(--noche2);
+
+  border-color:var(--dorado);
+
+  box-shadow:var(--shadow-lg);
+}
+
+
+.plan-price{
+  margin-bottom:6px;
+
+  color:var(--texto);
+
+  font-family:"Playfair Display",serif;
+  font-size:clamp(2.3rem,4vw,2.8rem);
+  font-weight:700;
+  line-height:1;
+}
+
+
+.plan-card.featured .plan-price{
+  color:var(--crema);
+}
+
+
+.plan-price span{
+  color:var(--gris);
+
+  font-family:"Inter",sans-serif;
+  font-size:.95rem;
+  font-weight:400;
+}
+
+
+.plan-card.featured .plan-price span{
+  color:rgba(245,240,232,.55);
+}
+
+
+.plan-desc{
+  margin-bottom:var(--space-xl);
+
+  color:var(--gris);
+
+  font-size:.92rem;
+  line-height:1.7;
+}
+
+
+.plan-card.featured .plan-desc{
+  color:rgba(245,240,232,.65);
+}
+
+
+.plan-features{
+  display:flex;
+  flex-direction:column;
+  flex-grow:1;
+
+  gap:14px;
+
+  margin-bottom:var(--space-2xl);
+
+  list-style:none;
+}
+
+
+.plan-features li{
+  display:flex;
+  align-items:flex-start;
+
+  gap:10px;
+
+  color:var(--texto);
+
+  font-size:.9rem;
+  line-height:1.6;
+}
+
+
+.plan-card.featured .plan-features li{
+  color:rgba(245,240,232,.86);
+}
+
+
+.plan-features li svg{
+  flex-shrink:0;
+
+  width:18px;
+  height:18px;
+
+  margin-top:2px;
+
+  stroke:var(--dorado);
+}
+
+
+.plan-features li.disabled{
+  opacity:.5;
+}
+
+
+.plan-card.featured .plan-features li.disabled{
+  color:rgba(245,240,232,.35);
+}
+
+
+.plan-features li.disabled svg{
+  opacity:.45;
+}
+
+
+.plan-cta{
+  display:block;
+
+  padding:14px 0;
+
+  border:1px solid var(--noche);
+  border-radius:var(--radius);
+
+  color:var(--noche);
+
+  text-align:center;
+  text-decoration:none;
+
+  font-size:.9rem;
+  font-weight:600;
+
+  transition:
+    background .25s ease,
+    color .25s ease,
+    border-color .25s ease;
+}
+
+
+.plan-cta:hover{
+  background:var(--noche);
+
+  color:var(--crema);
+}
+
+
+.plan-card.featured .plan-cta{
+  background:var(--dorado);
+
+  border-color:var(--dorado);
+
+  color:var(--noche);
+}
+
+
+.plan-card.featured .plan-cta:hover{
+  background:var(--dorado2);
+
+  border-color:var(--dorado2);
+}
+
+
+
+/* ==========================================================================
+   SERVICIOS A LA CARTA
+   ========================================================================== */
+
+.alacarte-section{
+  background:var(--blanco);
+}
+
+
+.alacarte-table{
+  width:100%;
+
+  margin-top:var(--space-4xl);
+
+  border-collapse:collapse;
+}
+
+
+.alacarte-table th,
+.alacarte-table td{
+  padding:18px var(--space-md);
+
+  border-bottom:1px solid rgba(15,27,45,.08);
+
+  text-align:left;
+}
+
+
+.alacarte-table th{
+  color:var(--gris);
+
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+
+.alacarte-table td:first-child{
+  font-weight:500;
+}
+
+
+.alacarte-table td:last-child,
+.alacarte-table th:last-child{
+  text-align:right;
+  white-space:nowrap;
+}
+
+
+.alacarte-table tbody tr{
+  transition:background .2s ease;
+}
+
+
+.alacarte-table tbody tr:hover{
+  background:rgba(201,168,76,.05);
+}
+
+
+.alacarte-price{
+  color:var(--dorado);
+
+  font-family:"Playfair Display",serif;
+  font-weight:700;
+}
+
+
+
+/* ==========================================================================
+   GARANTÍA EDITORIAL
+   ========================================================================== */
+
+.guarantee-section{
+  position:relative;
+
+  overflow:hidden;
+
+  background:var(--noche2);
+}
+
+
+.guarantee-section::before{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+    radial-gradient(
+      ellipse 60% 60% at 80% 20%,
+      rgba(201,168,76,.06) 0%,
+      transparent 70%
+    );
+
+  pointer-events:none;
+}
+
+
+.guarantee-section .section-eyebrow,
+.guarantee-section .section-title{
+  position:relative;
+  z-index:1;
+
+  color:var(--crema);
+}
+
+
+.guarantee-section .section-subtitle{
+  position:relative;
+  z-index:1;
+
+  color:rgba(245,240,232,.6);
+}
+
+
+.guarantee-grid{
+  position:relative;
+  z-index:1;
+
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+
+  gap:var(--space-xl);
+
+  margin-top:var(--space-4xl);
+}
+
+/* ==========================================================
+   GARANTÍAS · TARIFAS
+   ========================================================== */
+
+.guarantee-section .guarantee-card {
+  background: var(--noche);
+}
+
+.guarantee-section .guarantee-card h3 {
+  color: var(--crema);
+}
+
+.guarantee-section .guarantee-card p {
+  color: rgba(245, 240, 232, 0.72);
+}

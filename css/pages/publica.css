@@ -1,0 +1,204 @@
+/* ==========================================================================
+   PUBLICA CON NOSOTROS
+   Página: publica.html
+   ========================================================================== */
+
+
+/* ==========================================================================
+   PROCESO EDITORIAL
+   ========================================================================== */
+
+.process-section {
+  background: var(--crema);
+}
+
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: var(--space-lg);
+
+  margin-top: var(--space-4xl);
+}
+
+
+.process-card {
+  position: relative;
+
+  padding: 36px var(--space-lg);
+
+  background: var(--blanco);
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow-md);
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+
+.process-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow: var(--shadow-lg);
+}
+
+
+.process-num {
+  margin-bottom: 18px;
+
+  color: var(--dorado);
+
+  font-family: "Playfair Display", serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+
+  opacity: 0.85;
+}
+
+
+.process-card h3 {
+  margin-bottom: 10px;
+
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+
+.process-card p {
+  color: var(--gris);
+
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+
+/* ==========================================================================
+   QUÉ INCLUYE
+   Las tarjetas reutilizables viven en components/cards.css
+   ========================================================================== */
+
+.includes-section {
+  background: var(--blanco);
+}
+
+
+.includes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: var(--space-lg);
+
+  margin-top: var(--space-4xl);
+}
+
+
+/* ==========================================================================
+   COMPROMISOS EDITORIALES
+   ========================================================================== */
+
+.commit-section {
+  position: relative;
+
+  overflow: hidden;
+
+  background: var(--noche2);
+}
+
+
+.commit-section::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse 60% 60% at 80% 20%,
+      rgba(201, 168, 76, 0.06) 0%,
+      transparent 70%
+    );
+
+  pointer-events: none;
+}
+
+
+.commit-grid {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: var(--space-xl);
+
+  margin-top: var(--space-4xl);
+}
+
+
+.commit-card {
+  text-align: left;
+}
+
+
+.commit-num {
+  margin-bottom: 14px;
+
+  color: var(--dorado);
+
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+
+.commit-card h3 {
+  margin-bottom: 10px;
+
+  color: var(--crema);
+
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+
+.commit-card p {
+  color: rgba(245, 240, 232, 0.55);
+
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+
+.commit-section .section-title {
+  color: var(--crema);
+}
+
+
+.commit-section .section-subtitle {
+  color: rgba(245, 240, 232, 0.6);
+}
+
+
+/* ==========================================================================
+   GÉNEROS EDITORIALES
+   Los pills reutilizables viven en components/badges.css
+   ========================================================================== */
+
+.genres-section {
+  background: var(--crema);
+}
+
+
+.genres-wrap {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 14px;
+
+  margin-top: var(--space-3xl);
+}

@@ -1,0 +1,79 @@
+/* ==========================================================================
+   BUTTONS
+   Botones reutilizables en todo el proyecto.
+   ========================================================================== */
+
+
+/* ==========================================================
+   BOTÓN PRINCIPAL
+   ========================================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px 32px;
+
+  background: var(--dorado);
+  color: var(--noche);
+
+  border: none;
+  border-radius: var(--radius);
+
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  box-shadow: var(--shadow-md);
+
+  transition:
+    background .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--dorado2);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+
+/* ==========================================================
+   BOTÓN SECUNDARIO
+   ========================================================== */
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px 32px;
+
+  background: transparent;
+  color: var(--crema);
+
+  border: 1px solid rgba(245,240,232,.30);
+  border-radius: var(--radius);
+
+  font-size: .9rem;
+  font-weight: 500;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    border-color .2s ease,
+    color .2s ease,
+    background .2s ease;
+}
+
+.btn-secondary:hover {
+  color: var(--dorado);
+  border-color: var(--dorado);
+  background: rgba(201,168,76,.05);
+}

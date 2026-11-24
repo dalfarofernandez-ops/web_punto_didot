@@ -1,0 +1,311 @@
+/* ==========================================================================
+   FAQ
+   Página: faq.html
+   --------------------------------------------------------------------------
+   Este archivo contiene únicamente estilos propios de la página FAQ.
+
+   Componentes reutilizables:
+   • Acordeón FAQ → components/faq.css
+   • CTA de contacto → components/banners.css
+   • Pills de categoría → components/badges.css
+   ========================================================================== */
+
+
+/* ==========================================================
+   BUSCADOR
+   ========================================================== */
+
+.faq-search-section {
+    background: var(--crema);
+    padding-bottom: 72px;
+}
+
+.faq-search-section .section-title {
+    margin-bottom: 20px;
+}
+
+.faq-search-wrap {
+    position: relative;
+
+    max-width: 760px;
+    margin: 48px auto 0;
+}
+
+.faq-search-wrap svg {
+    position: absolute;
+    top: 50%;
+    left: 22px;
+
+    width: 20px;
+    height: 20px;
+
+    stroke: var(--gris);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+.faq-search-wrap input {
+    width: 100%;
+
+    padding: 18px 24px 18px 60px;
+
+    background: var(--blanco);
+
+    border: 1px solid rgba(15, 27, 45, 0.10);
+    border-radius: var(--radius-lg);
+
+    color: var(--texto);
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.faq-search-wrap input::placeholder {
+    color: rgba(15, 27, 45, 0.45);
+}
+
+.faq-search-wrap input:focus {
+    outline: none;
+
+    border-color: var(--dorado);
+
+    box-shadow:
+        0 0 0 4px rgba(201, 168, 76, 0.12);
+}
+
+
+/* ==========================================================
+   CATEGORÍAS
+   --------------------------------------------------------------------------
+   El estilo visual de .faq-cat-pill vive en components/badges.css.
+   Aquí solo controlamos su distribución dentro de esta página.
+   ========================================================== */
+
+.faq-cats-wrap {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    margin-top: 40px;
+}
+
+
+/* ==========================================================
+   GRUPOS DE PREGUNTAS
+   ========================================================== */
+
+.faq-section {
+    background: var(--blanco);
+    padding-top: 40px;
+}
+
+.faq-group {
+    max-width: 900px;
+
+    margin: 0 auto 72px;
+}
+
+.faq-group:last-child {
+    margin-bottom: 0;
+}
+
+.faq-group-title {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+    margin-bottom: 28px;
+
+    color: var(--noche);
+
+    font-family: "Playfair Display", serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.faq-group-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    background: rgba(201, 168, 76, 0.10);
+
+    border-radius: 50%;
+
+    color: var(--dorado);
+}
+
+.faq-group-icon svg {
+    width: 24px;
+    height: 24px;
+
+    stroke: currentColor;
+}
+
+
+/* ==========================================================
+   ÍNDICE FAQ
+   --------------------------------------------------------------------------
+   Bloque específico de esta página.
+   ========================================================== */
+
+.faq-index {
+    max-width: 1100px;
+
+    margin: 0 auto 5rem;
+
+    padding: 0 2rem;
+}
+
+.faq-index-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 1.25rem;
+
+    margin-top: 2.5rem;
+}
+
+.faq-index-card {
+    display: block;
+
+    padding: 1.75rem;
+
+    background: var(--blanco);
+
+    border: 1px solid rgba(15, 27, 45, 0.08);
+    border-radius: var(--radius);
+
+    color: var(--texto);
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.faq-index-card:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(201, 168, 76, 0.25);
+
+    box-shadow: var(--shadow-md);
+}
+
+.faq-index-card span {
+    display: block;
+
+    margin-bottom: 0.8rem;
+
+    color: var(--dorado);
+
+    font-size: 2rem;
+}
+
+.faq-index-card h3 {
+    margin: 0;
+
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 1024px) {
+
+    .faq-group-title {
+        font-size: 1.5rem;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .faq-search-wrap {
+        margin-top: 36px;
+    }
+
+    .faq-search-wrap input {
+        padding: 16px 18px 16px 54px;
+    }
+
+    .faq-group {
+        margin-bottom: 56px;
+    }
+
+    .faq-group-title {
+        gap: 14px;
+
+        font-size: 1.35rem;
+    }
+
+    .faq-group-icon {
+        width: 46px;
+        height: 46px;
+    }
+
+    .faq-group-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+}
+
+
+@media (max-width: 640px) {
+
+    .faq-cats-wrap {
+        justify-content: flex-start;
+        gap: var(--space-xs);
+    }
+
+    .faq-group-title {
+        font-size: 1.2rem;
+    }
+
+    .faq-group-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .faq-group-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .faq-index {
+        padding: 0;
+    }
+
+}
+
+/* ==========================================================
+   ÍNDICE DE PREGUNTAS
+   Separación respecto al hero
+   ========================================================== */
+
+.faq-index {
+    padding-top: 80px;
+}

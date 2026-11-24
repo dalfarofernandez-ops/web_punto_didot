@@ -1,0 +1,75 @@
+/* ==========================================================================
+   PUNTO DIDOT EDITORIAL
+   ==========================================================================
+   Hoja principal de estilos.
+
+   Este archivo únicamente organiza e importa los distintos módulos CSS del
+   proyecto respetando el orden de la cascada.
+
+   No deben escribirse reglas CSS aquí.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01 · BASE
+   ========================================================================== */
+
+@import url("base/variables.css");
+@import url("base/reset.css");
+@import url("base/typography.css");
+
+
+/* ==========================================================================
+   02 · LAYOUT
+   ========================================================================== */
+
+@import url("layout/header.css");
+@import url("layout/hero.css");
+@import url("layout/sections.css");
+@import url("layout/footer.css");
+
+
+/* ==========================================================================
+   03 · COMPONENTES
+   ========================================================================== */
+
+@import url("components/buttons.css");
+@import url("components/badges.css");
+@import url("components/cards.css");
+@import url("components/forms.css");
+@import url("components/banner.css");
+@import url("components/faq.css");
+
+
+/* ==========================================================================
+   04 · PÁGINAS
+   ========================================================================== */
+
+@import url("pages/home.css");
+@import url("pages/publica.css");
+@import url("pages/servicios.css");
+@import url("pages/funcionamiento.css");
+@import url("pages/tarifas.css");
+@import url("pages/libreria.css");
+@import url("pages/detalle-libro.css");
+@import url("pages/blog.css");
+@import url("pages/faq.css");
+@import url("pages/contacto.css");
+@import url("pages/legal.css");
+@import url("pages/carrito.css");
+@import url("pages/checkout.css");
+@import url("pages/login.css");
+@import url("pages/mis-pedidos.css");
+@import url("pages/detalle-pedido.css");
+
+
+/* ==========================================================================
+   05 · RESPONSIVE
+   (Siempre el último para poder sobrescribir cualquier regla anterior)
+   ========================================================================== */
+
+@import url("responsive.css");
+
+[hidden] {
+    display: none !important;
+}

@@ -1,0 +1,582 @@
+/* ==========================================================================
+   RESPONSIVE
+   Adaptaciones responsive de todo el proyecto.
+   Este archivo se carga el último para poder sobrescribir los módulos
+   anteriores cuando cambia el tamaño de pantalla.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   COMPARTIDO · PÁGINAS INTERIORES
+   ========================================================================== */
+
+@media (max-width: 640px) {
+
+  .page-hero {
+    padding: 120px 5% 60px;
+  }
+
+  .filters-wrap {
+    gap: var(--space-xs);
+  }
+
+  .filter-pill {
+    padding: var(--space-xs) var(--space-md);
+
+    font-size: 0.8rem;
+  }
+
+}
+
+
+/* ==========================================================================
+   LAYOUT · HEADER
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .nav-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+}
+
+
+/* ==========================================================================
+   LAYOUT · HERO
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  #inicio {
+    flex-direction: column;
+    justify-content: center;
+
+    padding-bottom: 60px;
+  }
+
+  .hero-grid {
+    flex-direction: column;
+
+    gap: var(--space-2xl);
+  }
+
+  .hero-grid .hero-content {
+    max-width: 100%;
+
+    text-align: left;
+  }
+
+  .hero-anim {
+    order: -1;
+
+    max-width: 280px;
+
+    margin: 0 auto;
+  }
+
+  .hero-anim-logo {
+    order: -1;
+
+    max-width: 320px;
+
+    margin: 0 auto;
+  }
+
+  .hero-stats {
+    position: static;
+
+    display: flex;
+
+    gap: var(--space-xl);
+
+    margin-top: var(--space-3xl);
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .hero-stats {
+    gap: var(--space-lg);
+  }
+
+  .stat-num {
+    font-size: 1.8rem;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+  }
+
+  .hero-anim {
+    max-width: 220px;
+  }
+
+}
+
+
+/* ==========================================================================
+   LAYOUT · SECCIONES
+   ========================================================================== */
+
+@media (max-width: 640px) {
+
+  section {
+    padding: 70px 5%;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+}
+
+
+/* ==========================================================================
+   LAYOUT · FOOTER
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+
+    gap: var(--space-2xl);
+  }
+
+  .footer-brand p {
+    max-width: 100%;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .footer-legal {
+    flex-wrap: wrap;
+
+    gap: var(--space-sm) var(--space-lg);
+  }
+
+}
+
+
+/* ==========================================================================
+   COMPONENTES · FAQ
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .faq-cta {
+    flex-direction: column;
+
+    padding: var(--space-2xl) var(--space-xl);
+
+    text-align: center;
+  }
+
+  .faq-cta-text {
+    max-width: 100%;
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .faq-cats-wrap {
+    gap: var(--space-xs);
+  }
+
+  .faq-cat-pill {
+    padding: var(--space-xs) var(--space-md);
+
+    font-size: 0.8rem;
+  }
+
+  .faq-group-title {
+    font-size: 1.2rem;
+  }
+
+  .faq-question {
+    font-size: 0.92rem;
+  }
+
+}
+
+
+/* ==========================================================================
+   COMPONENTES · BANNERS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .authors-banner,
+  .faq-cta {
+    flex-direction: column;
+
+    text-align: center;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .authors-banner,
+  .faq-cta {
+    padding: var(--space-2xl) var(--space-xl);
+
+    margin-top: var(--space-3xl);
+  }
+
+}
+
+
+/* ==========================================================================
+   PÁGINA · PUBLICA
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .includes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .commit-grid {
+    grid-template-columns: 1fr;
+
+    gap: var(--space-2xl);
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .process-grid,
+  .includes-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ==========================================================================
+   PÁGINA · SERVICIOS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .service-row {
+    grid-template-columns: 1fr;
+
+    gap: var(--space-xl);
+  }
+
+  .service-row.reverse .service-visual {
+    order: 0;
+  }
+
+  .service-visual {
+    aspect-ratio: 16 / 9;
+  }
+
+  .extras-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .formats-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .extras-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ==========================================================================
+   PÁGINA · FUNCIONAMIENTO
+   ========================================================================== */
+
+@media (max-width: 640px) {
+
+  .timeline::before {
+    left: 21px;
+  }
+
+  .timeline-item {
+    padding-left: 60px;
+
+    padding-bottom: var(--space-2xl);
+  }
+
+  .timeline-marker {
+    width: 44px;
+    height: 44px;
+
+    font-size: 1rem;
+  }
+
+}
+
+
+/* ==========================================================================
+   PÁGINA · TARIFAS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+
+    max-width: 460px;
+
+    margin-inline: auto;
+  }
+
+  .guarantee-grid {
+    grid-template-columns: 1fr;
+
+    gap: var(--space-2xl);
+  }
+
+  .alacarte-table {
+    font-size: 0.88rem;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .alacarte-table th:nth-child(2),
+  .alacarte-table td:nth-child(2) {
+    display: none;
+  }
+
+}
+
+
+/* ==========================================================================
+   PÁGINA · LIBRERÍA
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .catalog-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .catalog-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: var(--space-2xl);
+  }
+
+  .authors-banner {
+    flex-direction: column;
+
+    padding: var(--space-2xl) var(--space-xl);
+
+    text-align: center;
+  }
+
+  .authors-banner-text {
+    max-width: 100%;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: var(--space-lg) var(--space-md);
+  }
+
+  .catalog-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ==========================================================================
+   PÁGINA · BLOG
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .featured-post {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-text {
+    padding: var(--space-2xl);
+  }
+
+  .posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .featured-text {
+    padding: var(--space-xl) var(--space-lg);
+  }
+
+}
+
+
+/* ==========================================================================
+   PÁGINA · CONTACTO
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form {
+    padding: var(--space-2xl) var(--space-xl);
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .form-row {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+  }
+
+  .contact-form {
+    padding: 30px 22px;
+  }
+
+  .map-visual {
+    aspect-ratio: 4 / 3;
+  }
+
+}
+
+
+/* ==========================================================================
+   PÁGINAS LEGALES
+   ========================================================================== */
+
+@media (max-width: 640px) {
+
+  .legal-content {
+    font-size: 0.92rem;
+  }
+
+}
+
+/* =========================
+   CARRITO
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .cart-section {
+        padding: 90px 20px;
+    }
+
+    .cart-section h1 {
+        margin-bottom: 35px;
+        font-size: 2.5rem;
+    }
+
+    .cart-item {
+        grid-template-columns: 90px 1fr;
+        gap: 25px;
+        padding: 30px 0;
+    }
+
+    .cart-item-cover {
+        width: 90px;
+        height: 135px;
+    }
+
+    .cart-item-cover img {
+        width: 90px;
+        height: 135px;
+    }
+
+    .cart-item-info {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .cart-item-info h2 {
+        font-size: 1.15rem;
+    }
+
+    .cart-item-info .cart-quantity {
+        justify-self: start;
+    }
+
+    .cart-item-info .remove-button {
+        justify-self: start;
+    }
+
+    .cart-total {
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+}

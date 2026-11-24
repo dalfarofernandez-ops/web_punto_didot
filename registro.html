@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crear cuenta | Punto Didot</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <main>
+
+        <section class="register-section">
+
+            <div class="register-container">
+
+                <p class="section-eyebrow">
+                    Punto Didot
+                </p>
+
+                <h1>
+                    Crear cuenta
+                </h1>
+
+                <p class="register-intro">
+                    Crea tu cuenta para gestionar tus pedidos
+                    y disfrutar de una experiencia personalizada.
+                </p>
+
+                <form id="registerForm">
+
+                    <div class="register-field">
+
+                        <label for="nombre">
+                            Nombre
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="register-field">
+
+                        <label for="apellidos">
+                            Apellidos
+                        </label>
+
+                        <input
+                            type="text"
+                            id="apellidos"
+                            name="apellidos"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="register-field">
+
+                        <label for="email">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="register-field">
+
+                        <label for="password">
+                            Contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                        >
+
+                    </div>
+
+                    <p
+                        id="registerMessage"
+                        class="register-message"
+                        hidden
+                    ></p>
+
+                    <button
+                        type="submit"
+                        class="register-submit"
+                    >
+                        Crear cuenta
+                    </button>
+
+                </form>
+
+                <p class="register-login">
+                    ¿Ya tienes una cuenta?
+                    <a href="login.html">
+                        Iniciar sesión
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script
+        type="module"
+        src="js/register.js"
+    ></script>
+
+</body>
+
+</html>

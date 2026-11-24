@@ -1,0 +1,127 @@
+/* ==========================================================
+   PÁGINAS LEGALES
+   aviso-legal.html
+   privacidad.html
+   cookies.html
+========================================================== */
+
+.legal-section{
+    padding:90px 8%;
+    background:#F8F6F2;
+}
+
+.legal-content{
+    max-width:900px;
+    margin:0 auto;
+}
+
+.legal-content h2{
+    margin-top:3rem;
+    margin-bottom:1rem;
+
+    font-family:"Playfair Display",serif;
+    font-size:2rem;
+    font-weight:600;
+    color:#0F1B2D;
+}
+
+.legal-content p{
+    margin-bottom:1.25rem;
+
+    font-family:"Inter",sans-serif;
+    font-size:1.05rem;
+    line-height:1.9;
+    color:#4B5563;
+}
+
+.legal-content strong{
+    color:#0F1B2D;
+    font-weight:600;
+}
+
+.legal-content a{
+    color:#B88A44;
+    text-decoration:none;
+    transition:.25s;
+}
+
+.legal-content a:hover{
+    color:#0F1B2D;
+}
+
+.legal-content hr{
+    margin:3.5rem 0;
+    border:none;
+    border-top:1px solid rgba(15,27,45,.12);
+}
+
+.legal-list{
+    margin:2rem 0;
+    padding-left:1.4rem;
+}
+
+.legal-list li{
+    margin-bottom:.9rem;
+
+    font-family:"Inter",sans-serif;
+    font-size:1.05rem;
+    line-height:1.8;
+    color:#4B5563;
+}
+
+.legal-content ul{
+    margin-bottom:2rem;
+}
+
+.legal-content li::marker{
+    color:#B88A44;
+}
+
+/* Último bloque */
+
+.legal-content p:last-child{
+    margin-bottom:0;
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+
+    .legal-section{
+        padding:70px 7%;
+    }
+
+    .legal-content h2{
+        font-size:1.7rem;
+    }
+
+    .legal-content p,
+    .legal-list li{
+        font-size:1rem;
+        line-height:1.8;
+    }
+
+}
+
+.legal-main-title{
+    margin:0 0 2rem;
+
+    font-family:"Playfair Display", serif;
+    font-size:2.8rem;
+    font-weight:600;
+    color:#0F1B2D;
+}
+
+@media (max-width:768px){
+    .legal-main-title{
+        font-size:2.2rem;
+    }
+}
+
+.legal-update{
+    margin-top:3rem;
+    text-align:right;
+    font-size:.95rem;
+    color:#6b7280;
+    font-style:italic;
+}

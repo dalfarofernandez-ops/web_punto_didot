@@ -1,0 +1,87 @@
+/* ==========================================================================
+   SECTIONS
+   Layout común para todas las secciones del sitio
+   ========================================================================== */
+
+
+/* ==========================================================================
+   SECCIONES
+   ========================================================================== */
+
+section{
+  padding:var(--space-7xl) 5%;
+}
+
+
+/* ==========================================================================
+   CABECERA DE SECCIÓN
+   ========================================================================== */
+
+.section-eyebrow{
+  display:flex;
+  align-items:center;
+  gap:var(--space-sm);
+
+  margin-bottom:var(--space-md);
+
+  color:var(--dorado);
+
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+
+.section-eyebrow::before{
+  content:"";
+
+  display:block;
+
+  width:24px;
+  height:1px;
+
+  background:currentColor;
+}
+
+.section-title{
+  margin-bottom:var(--space-lg);
+
+  font-size:clamp(2rem,4vw,3rem);
+}
+
+.section-subtitle{
+  max-width:560px;
+
+  color:var(--gris);
+
+  font-size:1.05rem;
+}
+
+
+/* ==========================================================================
+   CONTENEDOR CENTRADO
+   ========================================================================== */
+
+.container{
+  width:min(100%,var(--container));
+  margin-inline:auto;
+}
+
+
+/* ==========================================================================
+   ANIMACIÓN SCROLL REVEAL
+   ========================================================================== */
+
+.reveal{
+  opacity:0;
+  transform:translateY(28px);
+
+  transition:
+    opacity .7s ease,
+    transform .7s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:none;
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi perfil | Punto Didot</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <main>
+
+        <section class="login-section">
+
+            <div class="login-container">
+
+                <p class="section-eyebrow">
+                    Punto Didot
+                </p>
+
+                <h1>
+                    Mi perfil
+                </h1>
+
+                <p class="login-intro">
+                    Consulta y actualiza tus datos personales.
+                </p>
+
+                <form id="profileForm">
+
+                    <div class="login-field">
+
+                        <label for="profileName">
+                            Nombre
+                        </label>
+
+                        <input
+                            type="text"
+                            id="profileName"
+                            name="nombre"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="login-field">
+
+                        <label for="profileSurname">
+                            Apellidos
+                        </label>
+
+                        <input
+                            type="text"
+                            id="profileSurname"
+                            name="apellidos"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="login-field">
+
+                        <label for="profileEmail">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            id="profileEmail"
+                            name="email"
+                            required
+                        >
+
+                    </div>
+
+                    <p
+                        id="profileMessage"
+                        class="login-message"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></p>
+
+                    <button
+                        type="submit"
+                        class="login-submit"
+                        id="saveProfileButton"
+                    >
+                        Guardar cambios
+                    </button>
+
+                </form>
+
+                <p class="login-register">
+                    <a href="libreria.html">
+                        Volver a la librería
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script
+        type="module"
+        src="js/perfil.js"
+    ></script>
+
+</body>
+
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Categorías | Panel de administración | Punto Didot</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <p>Punto Didot</p>
+                <span>Administración</span>
+            </div>
+
+            <nav class="admin-nav" aria-label="Navegación de administración">
+
+                <a href="index.html">
+                    Dashboard
+                </a>
+
+                <a href="libros.html">
+                    Libros
+                </a>
+
+                <a href="autores.html">
+                    Autores
+                </a>
+
+                <a href="categorias.html" class="active">
+                    Categorías
+                </a>
+
+                <a href="usuarios.html">
+                    Usuarios
+                </a>
+
+                <a href="pedidos.html">
+                    Pedidos
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+
+                <a href="../index.html">
+                    Volver a la web
+                </a>
+
+                <button type="button" id="adminLogout">
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div>
+
+                    <p class="admin-eyebrow">
+                        Catálogo
+                    </p>
+
+                    <h1>
+                        Categorías
+                    </h1>
+
+                </div>
+
+            </header>
+
+
+            <section class="admin-content">
+
+                <div class="admin-page-intro">
+
+                    <div>
+
+                        <h2>
+                            Categorías registradas
+                        </h2>
+
+                        <p>
+                            Consulta y gestiona las categorías registradas
+                            actualmente en la base de datos de Punto Didot.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="newCategoryButton"
+                        class="admin-save-button"
+                    >
+                        Nueva categoría
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="categoryFormContainer"
+                    class="admin-edit-form"
+                    hidden
+                >
+
+                    <h2 id="categoryFormTitle">
+                        Nueva categoría
+                    </h2>
+
+
+                    <form id="categoryForm">
+
+                        <input
+                            type="hidden"
+                            id="categoryId"
+                        >
+
+
+                        <div class="admin-form-group">
+
+                            <label for="categoryName">
+                                Nombre
+                            </label>
+
+                            <input
+                                type="text"
+                                id="categoryName"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="admin-form-group">
+
+                            <label for="categoryDescription">
+                                Descripción
+                            </label>
+
+                            <textarea
+                                id="categoryDescription"
+                                rows="5"
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="admin-edit-actions">
+
+                            <button
+                                type="submit"
+                                class="admin-save-button"
+                            >
+                                Guardar categoría
+                            </button>
+
+                            <button
+                                type="button"
+                                id="cancelCategoryButton"
+                                class="admin-cancel-button"
+                            >
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div id="adminCategories">
+                    <!-- Las categorías se cargarán desde JavaScript -->
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script
+        type="module"
+        src="js/admin-categorias.js"
+    ></script>
+
+</body>
+
+</html>

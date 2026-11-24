@@ -1,0 +1,162 @@
+/* ==========================================================================
+   FOOTER
+   Pie de página global
+   ========================================================================== */
+
+
+/* ==========================================================================
+   CONTENEDOR
+   ========================================================================== */
+
+footer{
+  padding:var(--space-5xl) 5% var(--space-xl);
+
+  background:#080F18;
+
+  border-top:1px solid rgba(201,168,76,.10);
+}
+
+
+/* ==========================================================================
+   GRID
+   ========================================================================== */
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:var(--space-3xl);
+
+  margin-bottom:var(--space-3xl);
+}
+
+
+/* ==========================================================================
+   MARCA
+   ========================================================================== */
+
+.footer-brand{
+  display:flex;
+  flex-direction:column;
+}
+
+.footer-logo{
+  display:flex;
+  align-items:center;
+  gap:var(--space-sm);
+
+  margin-bottom:var(--space-md);
+
+  text-decoration:none;
+}
+
+.footer-logo img{
+  width:auto;
+  height:25px;
+
+  opacity:.85;
+
+  transition:opacity .25s ease;
+}
+
+.footer-logo:hover img{
+  opacity:1;
+}
+
+.footer-logo-text{
+  color:var(--crema);
+
+  font-size:1.2rem;
+}
+
+.footer-logo-text span{
+  color:var(--dorado);
+}
+
+.footer-brand p{
+  max-width:280px;
+
+  color:rgba(245,240,232,.35);
+
+  font-size:.85rem;
+  line-height:1.75;
+}
+
+
+/* ==========================================================================
+   COLUMNAS
+   ========================================================================== */
+
+.footer-col h5{
+  margin-bottom:var(--space-md);
+
+  color:var(--dorado);
+
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.footer-col ul{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+
+  list-style:none;
+}
+
+.footer-col a{
+  color:rgba(245,240,232,.40);
+
+  font-size:.85rem;
+
+  text-decoration:none;
+
+  transition:color .25s ease;
+}
+
+.footer-col a:hover{
+  color:var(--crema);
+}
+
+
+/* ==========================================================================
+   PIE LEGAL
+   ========================================================================== */
+
+.footer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:var(--space-sm);
+
+  padding-top:var(--space-lg);
+
+  border-top:1px solid rgba(245,240,232,.06);
+}
+
+.footer-bottom p{
+  color:rgba(245,240,232,.25);
+
+  font-size:.78rem;
+}
+
+.footer-legal{
+  display:flex;
+  gap:20px;
+}
+
+.footer-legal a{
+  color:rgba(245,240,232,.25);
+
+  font-size:.78rem;
+
+  text-decoration:none;
+
+  transition:color .25s ease;
+}
+
+.footer-legal a:hover{
+  color:rgba(245,240,232,.50);
+}

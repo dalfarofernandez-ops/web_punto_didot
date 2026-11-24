@@ -1,0 +1,823 @@
+:root {
+    --admin-navy: #0f1b2d;
+    --admin-navy-dark: #080f18;
+    --admin-cream: #f5f0e8;
+    --admin-gold: #c9a84c;
+    --admin-text: #263244;
+    --admin-muted: #7b8491;
+    --admin-border: rgba(15, 27, 45, .1);
+    --admin-white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #f4f5f7;
+    color: var(--admin-text);
+    font-family: "Inter", Arial, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* ========================================
+   ESTRUCTURA PRINCIPAL
+======================================== */
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+}
+
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.admin-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 35px 22px 25px;
+    background: var(--admin-navy-dark);
+    color: var(--admin-cream);
+}
+
+.admin-brand {
+    padding: 0 14px 40px;
+    border-bottom: 1px solid rgba(245, 240, 232, .1);
+}
+
+.admin-brand p {
+    margin: 0 0 5px;
+    color: var(--admin-gold);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.7rem;
+}
+
+.admin-brand span {
+    color: rgba(245, 240, 232, .55);
+    font-size: .7rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+
+/* ========================================
+   NAVEGACIÓN
+======================================== */
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 30px;
+}
+
+.admin-nav a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 4px;
+    color: rgba(245, 240, 232, .65);
+    font-size: .8rem;
+    font-weight: 600;
+    transition:
+        color .2s ease,
+        background .2s ease;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    background: rgba(201, 168, 76, .1);
+    color: var(--admin-gold);
+}
+
+
+/* ========================================
+   PARTE INFERIOR SIDEBAR
+======================================== */
+
+.admin-sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 25px;
+    border-top: 1px solid rgba(245, 240, 232, .1);
+}
+
+.admin-sidebar-footer a,
+.admin-sidebar-footer button {
+    padding: 10px 14px;
+    border: none;
+    background: transparent;
+    color: rgba(245, 240, 232, .55);
+    text-align: left;
+    font-size: .75rem;
+    cursor: pointer;
+    transition: color .2s ease;
+}
+
+.admin-sidebar-footer a:hover,
+.admin-sidebar-footer button:hover {
+    color: var(--admin-gold);
+}
+
+
+/* ========================================
+   CONTENIDO PRINCIPAL
+======================================== */
+
+.admin-main {
+    min-width: 0;
+}
+
+.admin-header {
+    padding: 45px 55px;
+    border-bottom: 1px solid var(--admin-border);
+    background: var(--admin-white);
+}
+
+.admin-eyebrow {
+    margin: 0 0 8px;
+    color: var(--admin-gold);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.admin-header h1 {
+    margin: 0;
+    color: var(--admin-navy);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(2.3rem, 4vw, 3.5rem);
+    line-height: 1.1;
+}
+
+
+/* ========================================
+   CONTENIDO
+======================================== */
+
+.admin-content {
+    padding: 50px 55px;
+}
+
+.admin-welcome {
+    margin-bottom: 40px;
+}
+
+.admin-welcome h2 {
+    margin: 0 0 10px;
+    color: var(--admin-navy);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.7rem;
+}
+
+.admin-welcome p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   ESTADÍSTICAS
+======================================== */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.admin-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px;
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    background: var(--admin-white);
+    box-shadow: 0 5px 20px rgba(15, 27, 45, .04);
+}
+
+.admin-stat-card span {
+    color: var(--admin-muted);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.admin-stat-card strong {
+    color: var(--admin-navy);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 2.5rem;
+}
+
+.admin-page-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 35px;
+}
+
+.admin-page-intro h2 {
+    margin: 0 0 8px;
+    color: var(--admin-navy);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.7rem;
+}
+
+.admin-page-intro p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--admin-muted);
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+#adminBooks {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.admin-book-card {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 30px;
+    padding: 25px;
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    background: var(--admin-white);
+    box-shadow: 0 5px 20px rgba(15, 27, 45, .04);
+}
+
+.admin-book-cover {
+    width: 120px;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 5px 15px rgba(15, 27, 45, .12);
+}
+
+.admin-book-cover img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.admin-book-info {
+    min-width: 0;
+}
+
+.admin-book-category {
+    margin: 0 0 8px;
+    color: var(--admin-gold);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.admin-book-info h2 {
+    margin: 0 0 6px;
+    color: var(--admin-navy);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.5rem;
+}
+
+.admin-book-author {
+    margin: 0 0 18px;
+    color: var(--admin-muted);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.admin-book-description {
+    max-width: 700px;
+    margin: 0 0 20px;
+    color: var(--admin-text);
+    font-size: .85rem;
+    line-height: 1.7;
+}
+
+.admin-book-data {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 25px;
+    padding-top: 18px;
+    border-top: 1px solid var(--admin-border);
+    color: var(--admin-muted);
+    font-size: .75rem;
+}
+
+.admin-empty,
+.admin-error {
+    padding: 30px;
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    background: var(--admin-white);
+    color: var(--admin-muted);
+}
+
+.admin-book-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.admin-book-actions button {
+    padding: 9px 18px;
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--admin-navy);
+    font-family: inherit;
+    font-size: .75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        color .2s ease;
+}
+
+.admin-book-actions button:hover {
+    background: var(--admin-gold);
+    color: var(--admin-navy);
+}
+
+.admin-book-actions .admin-delete-button {
+    border-color: #a84a4a;
+    color: #a84a4a;
+}
+
+.admin-book-actions .admin-delete-button:hover {
+    background: #a84a4a;
+    color: #fff;
+}
+
+.admin-edit-form {
+    margin-bottom: 35px;
+    padding: 30px;
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    background: var(--admin-white);
+    box-shadow: 0 5px 20px rgba(15, 27, 45, .04);
+}
+
+.admin-edit-form h2 {
+    margin: 0 0 25px;
+    color: var(--admin-navy);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.7rem;
+}
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.admin-form-group label {
+    color: var(--admin-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.admin-form-group input,
+.admin-form-group textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid var(--admin-border);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--admin-text);
+    font-family: inherit;
+    font-size: .85rem;
+    outline: none;
+    transition: border-color .2s ease;
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus {
+    border-color: var(--admin-gold);
+}
+
+.admin-form-group textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.admin-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.admin-edit-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.admin-edit-actions button {
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: .75rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-save-button {
+    border: 1px solid var(--admin-gold);
+    background: var(--admin-gold);
+    color: var(--admin-navy);
+}
+
+.admin-cancel-button {
+    border: 1px solid var(--admin-border);
+    background: transparent;
+    color: var(--admin-muted);
+}
+
+.admin-book-status {
+    display: inline-block;
+    margin: 0 0 15px;
+    padding: 5px 9px;
+    border-radius: 3px;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.admin-book-status.active {
+    background: rgba(50, 130, 90, .1);
+    color: #327f5a;
+}
+
+.admin-book-status.inactive {
+    background: rgba(168, 74, 74, .1);
+    color: #a84a4a;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 900px) {
+
+    .admin-layout {
+        grid-template-columns: 210px 1fr;
+    }
+
+    .admin-header,
+    .admin-content {
+        padding-left: 35px;
+        padding-right: 35px;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .admin-layout {
+        display: block;
+    }
+
+    .admin-sidebar {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .admin-brand {
+        padding-bottom: 20px;
+    }
+
+    .admin-nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 20px;
+    }
+
+    .admin-sidebar-footer {
+        margin-top: 20px;
+    }
+
+    .admin-header {
+        padding: 35px 20px;
+    }
+
+    .admin-content {
+        padding: 35px 20px;
+    }
+
+    .admin-book-card {
+        grid-template-columns: 80px 1fr;
+        gap: 18px;
+        padding: 18px;
+    }
+
+    .admin-book-cover {
+        width: 80px;
+        height: 120px;
+    }
+
+    .admin-book-info h2 {
+        font-size: 1.2rem;
+    }
+
+    .admin-book-data {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .admin-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
+
+/* =========================================================
+   AUTORES
+   ========================================================= */
+
+.admin-author-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 30px;
+    align-items: center;
+
+    padding: 28px 30px;
+
+    background: #ffffff;
+    border: 1px solid #dfe1e4;
+    border-radius: 8px;
+
+    margin-bottom: 16px;
+}
+
+
+.admin-author-main {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px 24px;
+    min-width: 0;
+}
+
+
+.admin-author-heading {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+
+.admin-author-category {
+    margin: 0;
+
+    color: #c79a3b;
+
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+
+.admin-author-heading .admin-book-status {
+    margin: 0;
+    white-space: nowrap;
+}
+
+
+.admin-author-name {
+    grid-column: 2;
+    grid-row: 1;
+
+    margin: 0;
+
+    font-family: "Playfair Display", serif;
+    font-size: 1.6rem;
+    line-height: 1.15;
+
+    color: #101d32;
+}
+
+
+.admin-author-biography {
+    grid-column: 2;
+    grid-row: 2;
+
+    margin: 0;
+
+    color: #657286;
+    font-size: .95rem;
+    line-height: 1.5;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.admin-author-data {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #e5e5e5;
+
+    color: #718096;
+    font-size: .85rem;
+}
+
+
+.admin-author-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+
+.admin-author-actions button {
+    white-space: nowrap;
+}
+
+.admin-order-detail {
+    margin-top: 35px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #dfe1e4;
+    border-radius: 8px;
+}
+
+.admin-order-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 30px;
+    margin: 25px 0 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.admin-order-info p {
+    margin: 0;
+    color: #657286;
+    font-size: .9rem;
+}
+
+.admin-order-info strong {
+    color: #101d32;
+}
+
+.admin-order-products h3 {
+    margin: 0 0 15px;
+    font-family: "Playfair Display", serif;
+    font-size: 1.35rem;
+    color: #101d32;
+}
+
+.admin-order-product {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.admin-order-product h4 {
+    margin: 0 0 5px;
+    color: #101d32;
+    font-size: 1rem;
+}
+
+.admin-order-product p {
+    margin: 0;
+    color: #718096;
+    font-size: .85rem;
+}
+
+.admin-order-product strong {
+    color: #101d32;
+    white-space: nowrap;
+}
+
+.admin-order-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #c79a3b;
+    color: #101d32;
+}
+
+.admin-order-total span {
+    font-weight: 600;
+}
+
+.admin-order-total strong {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    color: #c79a3b;
+}
+
+.admin-order-status {
+    margin-left: 8px;
+    padding: 7px 32px 7px 10px;
+    border: 1px solid #dfe1e4;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #101d32;
+    font-family: "Inter", sans-serif;
+    font-size: .85rem;
+    cursor: pointer;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.admin-order-status:hover {
+    border-color: #c79a3b;
+}
+
+.admin-order-status:focus {
+    outline: none;
+    border-color: #c79a3b;
+    box-shadow: 0 0 0 3px rgba(199, 154, 59, .12);
+}
+
+.admin-order-status:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    background: #f5f5f5;
+}
+
+.admin-book-status.order-status-pendiente {
+    background: #fff4d6;
+    color: #9a6b00;
+}
+
+.admin-book-status.order-status-pagado {
+    background: #e7f0ff;
+    color: #315b9a;
+}
+
+.admin-book-status.order-status-enviado {
+    background: #eee8ff;
+    color: #6750a4;
+}
+
+.admin-book-status.order-status-entregado {
+    background: #e3f4e8;
+    color: #287345;
+}
+
+.admin-book-status.order-status-cancelado {
+    background: #fde7e7;
+    color: #a33a3a;
+}

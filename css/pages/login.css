@@ -1,0 +1,106 @@
+.login-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 40px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 480px;
+}
+
+.login-container h1 {
+    margin: 12px 0 15px;
+    color: var(--azul-navy);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.1;
+}
+
+.login-intro {
+    margin-bottom: 40px;
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.login-field label {
+    color: var(--azul-navy);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.login-field input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(15, 27, 45, .2);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--texto);
+    font-family: "Inter", sans-serif;
+    font-size: .95rem;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.login-field input:focus {
+    outline: none;
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 3px rgba(194, 157, 78, .12);
+}
+
+.login-submit {
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px 28px;
+    border: 1px solid var(--dorado);
+    border-radius: var(--radius-sm);
+    background: var(--dorado);
+    color: var(--azul-navy);
+    font-family: "Inter", sans-serif;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease;
+}
+
+.login-submit:hover {
+    background: transparent;
+    color: var(--dorado);
+    transform: translateY(-2px);
+}
+
+.login-message {
+    margin: 10px 0 15px;
+    color: #9b3d3d;
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.login-register {
+    margin-top: 30px;
+    color: var(--texto);
+    font-size: .9rem;
+    text-align: center;
+}
+
+.login-register a {
+    color: var(--dorado);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-register a:hover {
+    text-decoration: underline;
+}

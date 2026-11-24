@@ -1,0 +1,269 @@
+/* ==========================================================================
+   BANNERS CTA
+   Patrón visual reutilizable para llamadas a la acción.
+   ========================================================================== */
+
+
+/* ==========================================================
+   CTA FINAL
+   Utilizado en:
+   • Publica
+   • Servicios
+   • Funcionamiento
+   • Tarifas
+   • Catálogo
+   ========================================================== */
+
+.cta-final {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 110px 5%;
+
+  background: var(--noche);
+
+  text-align: center;
+}
+
+
+.cta-final::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse 70% 70% at 50% 30%,
+      rgba(201, 168, 76, .08) 0%,
+      transparent 70%
+    );
+}
+
+
+.cta-final-content {
+  position: relative;
+  z-index: 1;
+
+  max-width: 680px;
+
+  margin: 0 auto;
+}
+
+
+.cta-final .section-eyebrow {
+  justify-content: center;
+
+  color: var(--dorado);
+}
+
+
+.cta-final .section-eyebrow::before {
+  display: none;
+}
+
+
+.cta-final h2 {
+  margin-bottom: 20px;
+
+  color: var(--crema);
+
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+
+.cta-final p {
+  margin-bottom: 36px;
+
+  color: rgba(245, 240, 232, .65);
+
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+
+.cta-final .hero-actions {
+  justify-content: center;
+}
+
+
+/* ==========================================================
+   BANNER AUTORES
+   Utilizado en el catálogo.
+   ========================================================== */
+
+.authors-banner {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-xl);
+
+  overflow: hidden;
+
+  margin-top: var(--space-6xl);
+
+  padding: var(--space-4xl) 48px;
+
+  background: var(--noche);
+
+  border-radius: var(--radius);
+}
+
+
+.authors-banner::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse 60% 80% at 90% 30%,
+      rgba(201, 168, 76, .10) 0%,
+      transparent 70%
+    );
+}
+
+
+.authors-banner-text {
+  position: relative;
+  z-index: 1;
+
+  max-width: 480px;
+}
+
+
+.authors-banner-text p.eyebrow {
+  margin-bottom: 10px;
+
+  color: var(--dorado);
+
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+}
+
+
+.authors-banner-text h3 {
+  margin-bottom: 10px;
+
+  color: var(--crema);
+
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+
+.authors-banner-text p.desc {
+  color: rgba(245, 240, 232, .60);
+
+  font-size: .92rem;
+  line-height: 1.6;
+}
+
+
+.authors-banner-cta {
+  position: relative;
+  z-index: 1;
+
+  flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   BANNER CTA · FAQ
+   Utilizado en la página de preguntas frecuentes.
+   ========================================================== */
+
+.faq-cta {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: var(--space-xl);
+
+  overflow: hidden;
+
+  margin-top: 90px;
+
+  padding: var(--space-4xl) 48px;
+
+  background: var(--noche);
+
+  border-radius: var(--radius);
+}
+
+
+.faq-cta::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      ellipse 60% 80% at 90% 30%,
+      rgba(201, 168, 76, .10) 0%,
+      transparent 70%
+    );
+}
+
+
+.faq-cta-text {
+  position: relative;
+  z-index: 1;
+
+  max-width: 480px;
+}
+
+
+.faq-cta-text p.eyebrow {
+  margin-bottom: 10px;
+
+  color: var(--dorado);
+
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+}
+
+
+.faq-cta-text h3 {
+  margin-bottom: 10px;
+
+  color: var(--crema);
+
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+
+.faq-cta-text p.desc {
+  color: rgba(245, 240, 232, .60);
+
+  font-size: .92rem;
+  line-height: 1.6;
+}
+
+
+.faq-cta-action {
+  position: relative;
+  z-index: 1;
+
+  flex-shrink: 0;
+}

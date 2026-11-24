@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Libros | Panel de administración | Punto Didot</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+
+                <p>
+                    Punto Didot
+                </p>
+
+                <span>
+                    Administración
+                </span>
+
+            </div>
+
+            <nav
+                class="admin-nav"
+                aria-label="Navegación de administración"
+            >
+
+                <a href="index.html">
+                    Dashboard
+                </a>
+
+                <a href="libros.html" class="active">
+                    Libros
+                </a>
+
+                <a href="autores.html">
+                    Autores
+                </a>
+
+                <a href="categorias.html">
+                    Categorías
+                </a>
+
+                <a href="usuarios.html">
+                    Usuarios
+                </a>
+
+                <a href="pedidos.html">
+                    Pedidos
+                </a>
+
+            </nav>
+
+            <div class="admin-sidebar-footer">
+
+                <a href="../index.html">
+                    Volver a la web
+                </a>
+
+                <button
+                    type="button"
+                    id="adminLogout"
+                >
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+        </aside>
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div>
+
+                    <p class="admin-eyebrow">
+                        Catálogo
+                    </p>
+
+                    <h1>
+                        Libros
+                    </h1>
+
+                </div>
+
+            </header>
+
+            <section class="admin-content">
+
+                <div class="admin-page-intro">
+
+                    <div>
+
+                        <h2>
+                            Catálogo editorial
+                        </h2>
+
+                        <p>
+                            Consulta los libros registrados actualmente
+                            en la base de datos de Punto Didot.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="newBookButton"
+                        class="admin-save-button"
+                    >
+                        Nuevo libro
+                    </button>
+
+                </div>
+
+                <div id="newBookFormContainer" class="admin-edit-form" hidden>
+
+                    <h2>Nuevo libro</h2>
+
+                    <form id="newBookForm">
+
+                        <div class="admin-form-group">
+                            <label for="newTitle">Título</label>
+                            <input type="text" id="newTitle" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="newIsbn">ISBN</label>
+                            <input type="text" id="newIsbn" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="newDescription">Descripción</label>
+                            <textarea id="newDescription" rows="5" required></textarea>
+                        </div>
+
+                        <div class="admin-form-row">
+                            <div class="admin-form-group">
+                                <label for="newPrice">Precio</label>
+                                <input type="number" id="newPrice" step="0.01" min="0" required>
+                            </div>
+
+                            <div class="admin-form-group">
+                                <label for="newStock">Stock</label>
+                                <input type="number" id="newStock" min="0" required>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="newCover">Portada del libro (JPG o PNG)</label>
+                            <input
+                                type="file"
+                                id="newCover"
+                                accept="image/jpeg,image/png"
+                                required
+                            >
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="newPublicationDate">Fecha de publicación</label>
+                            <input type="date" id="newPublicationDate" required>
+                        </div>
+
+                        <div class="admin-form-row">
+                            <div class="admin-form-group">
+                                <label for="newAuthor">Autor</label>
+                                <select id="newAuthor" required>
+                                    <option value="">Selecciona un autor</option>
+                                </select>
+                            </div>
+
+                            <div class="admin-form-group">
+                                <label for="newCategory">Categoría</label>
+                                <select id="newCategory" required>
+                                    <option value="">Selecciona una categoría</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="admin-edit-actions">
+                            <button type="submit" class="admin-save-button">
+                                Crear libro
+                            </button>
+
+                            <button type="button" id="cancelNewBook" class="admin-cancel-button">
+                                Cancelar
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div id="adminEditForm" class="admin-edit-form" hidden>
+                    <h2>Editar libro</h2>
+
+                    <form id="editBookForm">
+
+                        <input type="hidden" id="editBookId">
+
+                        <div class="admin-form-group">
+                            <label for="editTitle">Título</label>
+                            <input type="text" id="editTitle" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="editIsbn">ISBN</label>
+                            <input type="text" id="editIsbn" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="editDescription">Descripción</label>
+                            <textarea id="editDescription" rows="5" required></textarea>
+                        </div>
+
+                        <div class="admin-form-row">
+                            <div class="admin-form-group">
+                                <label for="editPrice">Precio</label>
+                                <input type="number" id="editPrice" step="0.01" min="0" required>
+                            </div>
+
+                            <div class="admin-form-group">
+                                <label for="editStock">Stock</label>
+                                <input type="number" id="editStock" min="0" required>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label>Portada actual</label>
+                            <img
+                                id="editCoverPreview"
+                                src=""
+                                alt="Portada actual del libro"
+                                style="width: 120px; height: auto; display: none; margin-bottom: 10px;"
+                            >
+
+                            <label for="editCover">Cambiar portada (JPG o PNG)</label>
+                            <input
+                                type="file"
+                                id="editCover"
+                                accept="image/jpeg,image/png"
+                            >
+                            <small>Si no seleccionas otra imagen, se conservará la actual.</small>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="editPublicationDate">Fecha de publicación</label>
+                            <input type="date" id="editPublicationDate" required>
+                        </div>
+
+                        <div class="admin-form-row">
+                            <div class="admin-form-group">
+                                <label for="editAuthor">Autor</label>
+                                <select id="editAuthor" required>
+                                    <option value="">Selecciona un autor</option>
+                                </select>
+                            </div>
+
+                            <div class="admin-form-group">
+                                <label for="editCategory">Categoría</label>
+                                <select id="editCategory" required>
+                                    <option value="">Selecciona una categoría</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="admin-edit-actions">
+                            <button type="submit" class="admin-save-button">
+                                Guardar cambios
+                            </button>
+
+                            <button type="button" id="cancelEdit" class="admin-cancel-button">
+                                Cancelar
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div id="adminBooks">
+
+                    <!-- Los libros se cargarán desde JavaScript -->
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script
+        type="module"
+        src="js/admin-libros.js"
+    ></script>
+
+</body>
+
+</html>

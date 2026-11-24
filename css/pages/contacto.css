@@ -1,0 +1,289 @@
+/* ==========================================================================
+   CONTACTO
+   Página: contacto.html
+   --------------------------------------------------------------------------
+   La lógica del formulario (.contact-form) vive en components/forms.css
+   ========================================================================== */
+
+
+/* ==========================================================
+   SECCIÓN DE CONTACTO
+   ========================================================== */
+
+.contact-section {
+    background: var(--crema);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: start;
+
+    gap: clamp(2rem, 5vw, 4rem);
+
+    margin-top: var(--space-3xl);
+}
+
+
+/* ==========================================================
+   TARJETA DE INFORMACIÓN
+   ========================================================== */
+
+.contact-info-card {
+    position: relative;
+
+    overflow: hidden;
+
+    margin-bottom: var(--space-xl);
+    padding: clamp(2rem, 4vw, 2.75rem);
+
+    background: var(--noche);
+
+    border: 1px solid rgba(201, 168, 76, 0.1);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-lg);
+}
+
+.contact-info-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            ellipse 70% 60% at 80% 10%,
+            rgba(201, 168, 76, 0.08),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+.contact-info-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.contact-info-card h3 {
+    margin-bottom: var(--space-xl);
+
+    color: var(--crema);
+
+    font-family: "Playfair Display", serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   DATOS DE CONTACTO
+   ========================================================== */
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 1rem;
+
+    margin-bottom: 1.5rem;
+}
+
+.contact-info-item:last-child {
+    margin-bottom: 0;
+}
+
+.contact-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    background: rgba(201, 168, 76, 0.1);
+
+    border: 1px solid rgba(201, 168, 76, 0.12);
+    border-radius: var(--radius-md);
+}
+
+.contact-info-icon svg {
+    width: 18px;
+    height: 18px;
+
+    stroke: var(--dorado);
+}
+
+.contact-info-item h4 {
+    margin-bottom: 0.3rem;
+
+    color: var(--crema);
+
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.contact-info-item p {
+    color: rgba(245, 240, 232, 0.65);
+
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.contact-info-item a {
+    color: rgba(245, 240, 232, 0.75);
+
+    text-decoration: none;
+
+    transition: color var(--transition-fast);
+}
+
+.contact-info-item a:hover {
+    color: var(--dorado);
+}
+
+
+/* ==========================================================
+   REDES SOCIALES
+   ========================================================== */
+
+.contact-social-card {
+    padding: var(--space-xl);
+
+    background: var(--blanco);
+
+    border: 1px solid var(--perla);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.contact-social-card h4 {
+    margin-bottom: 1rem;
+
+    color: var(--texto);
+
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.contact-social-links {
+    display: flex;
+
+    gap: 0.75rem;
+}
+
+.contact-social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--perla);
+    border-radius: 50%;
+
+    transition:
+        transform var(--transition-fast),
+        border-color var(--transition-fast),
+        background var(--transition-fast);
+}
+
+.contact-social-links a:hover {
+    transform: translateY(-2px);
+
+    background: rgba(201, 168, 76, 0.08);
+
+    border-color: rgba(201, 168, 76, 0.35);
+}
+
+.contact-social-links svg {
+    width: 18px;
+    height: 18px;
+
+    stroke: var(--texto);
+}
+
+
+/* ==========================================================
+   MAPA
+   ========================================================== */
+
+.map-section {
+    background: var(--blanco);
+}
+
+.map-visual {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    aspect-ratio: 21 / 7;
+
+    margin-top: var(--space-3xl);
+
+    background:
+        linear-gradient(
+            135deg,
+            #ebe4d8 0%,
+            #d8cfbc 100%
+        );
+
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+.map-visual::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(15, 27, 45, 0.05) 0,
+            rgba(15, 27, 45, 0.05) 1px,
+            transparent 1px,
+            transparent 40px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(15, 27, 45, 0.05) 0,
+            rgba(15, 27, 45, 0.05) 1px,
+            transparent 1px,
+            transparent 40px
+        );
+}
+
+.map-pin {
+    position: relative;
+    z-index: 1;
+
+    text-align: center;
+}
+
+.map-pin svg {
+    width: 40px;
+    height: 40px;
+
+    margin-bottom: 0.5rem;
+
+    stroke: var(--noche);
+}
+
+.map-pin p {
+    color: var(--noche);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
