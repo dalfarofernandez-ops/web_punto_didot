@@ -282,9 +282,83 @@ puntodidot: entorno principal.
 
 puntodidot_test: entorno de pruebas.
 
-Cada backend utiliza su propio archivo .env para establecer los parámetros de conexión y las variables privadas necesarias.
+10.1. Instalación de la estructura
 
-Los archivos .env no se incluyen en el repositorio Git por motivos de seguridad.
+El archivo database/schema.sql contiene la estructura de la base de datos, incluyendo las nueve tablas, claves primarias, claves foráneas, índices y restricciones.
+
+Para realizar una instalación nueva:
+
+Acceder a phpMyAdmin.
+
+Crear una base de datos vacía llamada puntodidot.
+
+Seleccionar la base de datos creada.
+
+Acceder a la pestaña Importar.
+
+Seleccionar el archivo database/schema.sql.
+
+Ejecutar la importación.
+
+Repetir el procedimiento con una base de datos vacía llamada puntodidot_test si se desea utilizar el entorno de pruebas.
+
+El archivo SQL contiene únicamente la estructura, sin registros de usuarios, libros, pedidos ni otros datos privados.
+
+Tras la instalación será necesario incorporar datos iniciales y configurar una cuenta de administración para utilizar todas las funcionalidades.
+
+No se debe importar este archivo sobre una base de datos existente que contenga información.
+
+10.2. Configuración de las variables de entorno
+
+Cada backend dispone de una plantilla de configuración:
+
+backend/.env.example
+
+backend-test/.env.example
+
+Para configurar cada entorno, se debe crear una copia de su correspondiente archivo .env.example con el nombre .env y establecer los valores adecuados.
+
+Las variables utilizadas son:
+
+Variable
+
+Descripción
+
+DB_HOST
+
+Dirección del servidor MySQL
+
+DB_USER
+
+Usuario de MySQL
+
+DB_PASSWORD
+
+Contraseña de MySQL
+
+DB_NAME
+
+Nombre de la base de datos
+
+DB_PORT
+
+Puerto del servidor MySQL
+
+JWT_SECRET
+
+Clave secreta para la autenticación JWT
+
+Se recomienda utilizar claves JWT independientes, aleatorias y seguras para cada entorno.
+
+10.3. Protección de la información privada
+
+Los archivos .env reales están excluidos del repositorio Git.
+
+Las plantillas .env.example contienen únicamente valores orientativos y no incluyen credenciales reales.
+
+Las copias de seguridad completas de las bases de datos se almacenan fuera del repositorio para proteger la información privada.
+
+El archivo schema.sql está destinado exclusivamente a facilitar nuevas instalaciones del proyecto.
 
 11. Seguridad
 
