@@ -6,7 +6,6 @@ import { initGearsAnimation } from "./gears-animation.js";
 import { initFilters } from "./filters.js";
 import { initContactForm } from "./contact-form.js";
 import { initFaq } from "./faq.js";
-import { initNewsletter } from "./newsletter.js";
 import { initCatalog } from "./catalog.js";
 
 
@@ -27,8 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
     initContactForm();
 
     initFaq();
-
-    initNewsletter();
 
     initCatalog();
 

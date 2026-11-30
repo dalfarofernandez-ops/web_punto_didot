@@ -125,59 +125,191 @@
 
   <!-- HERO DE PÁGINA -->
   <section class="page-hero" aria-label="Librería de libros">
+
     <div class="hero-bg"></div>
     <div class="hero-lines"></div>
-    <div class="page-hero-content reveal">
-      <div class="breadcrumb">
-        <a href="index.html">Inicio</a>
-        <span>/</span>
-        <span>Librería</span>
+
+    <div class="hero-grid hero-grid-tight">
+
+      <!-- CONTENIDO DEL HERO -->
+
+      <div class="page-hero-content reveal">
+
+        <div class="breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span>/</span>
+          <span>Librería</span>
+        </div>
+
+        <p class="hero-eyebrow">Librería</p>
+
+        <h1 class="hero-title">
+          Libros publicados<br/>
+          por <em>nuestros autores</em>
+        </h1>
+
+        <p class="hero-subtitle">
+          Una selección de obras publicadas con PuntoDidot.
+          Novela, poesía, ensayo e infantil, todas conservando
+          el 100% de los derechos de sus autores.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="publica.html" class="btn-primary">
+            Publica tu libro
+          </a>
+
+          <a href="#libreria-grid" class="btn-secondary">
+            Ver catálogo
+          </a>
+
+        </div>
+
       </div>
-      <p class="hero-eyebrow">Librería</p>
-      <h1 class="hero-title">Libros publicados<br/>por <em>nuestros autores</em></h1>
-      <p class="hero-subtitle">
-        Una selección de obras publicadas con PuntoDidot. Novela, poesía, ensayo e infantil, todas conservando el 100% de los derechos de sus autores.
-      </p>
-      <div class="hero-actions">
-        <a href="publica.html" class="btn-primary">Publica tu libro</a>
-        <a href="#libreria-grid" class="btn-secondary">Ver catálogo</a>
+
+      <!-- ANIMACIÓN WEBP -->
+
+      <div class="hero-anim-logo reveal">
+
+        <picture>
+
+          <source
+            media="(prefers-reduced-motion: reduce)"
+            srcset="assets/img/frames/libro_libreria/libro-seis-pajaros-estatico.webp"
+          >
+
+          <img
+            src="assets/img/frames/libro_libreria/libro-seis-pajaros-animado.webp"
+            class="hero-logo-webp"
+            alt="Libro del que emergen pájaros dorados simbolizando las historias que cobran vida"
+            width="480"
+            height="480"
+            loading="eager"
+          >
+
+        </picture>
+
       </div>
+
     </div>
+
   </section>
 
   <!-- FILTROS -->
   <section class="filters-section" aria-label="Filtrar por género">
     <p class="section-eyebrow">Nuestro catálogo</p>
     <h2 class="section-title">Encuentra tu próxima lectura</h2>
-    <div class="filters-wrap" role="list">
+
+  <!-- BUSCADOR DE LIBROS -->
+  <div class="catalog-search" role="search">
+
+      <svg
+          class="catalog-search-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true">
+
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.35-4.35"></path>
+
+      </svg>
+
+      <input
+          type="search"
+          id="catalogSearch"
+          placeholder="Buscar por título o autor..."
+          aria-label="Buscar libros por título o autor"
+          autocomplete="off">
+
+      <button
+          type="button"
+          id="clearCatalogSearch"
+          class="catalog-search-clear"
+          aria-label="Limpiar búsqueda"
+          hidden>
+
+          &times;
+
+      </button>
+
+  </div>
+
+  <div class="filters-wrap" role="list">
       <span class="filter-pill active">Todos</span>
+      <span class="filter-pill">Académico y técnico</span>
+      <span class="filter-pill">Autoayuda</span>
+      <span class="filter-pill">Aventuras</span>
+      <span class="filter-pill">Biografía y memorias</span>
+      <span class="filter-pill">Ciencia</span>
+      <span class="filter-pill">Ciencia ficción y fantasía</span>
+      <span class="filter-pill">Documental</span>
+      <span class="filter-pill">Ensayo</span>
+      <span class="filter-pill">Infantil y juvenil</span>
+      <span class="filter-pill">Narrativa</span>
       <span class="filter-pill">Novela</span>
       <span class="filter-pill">Poesía</span>
-      <span class="filter-pill">Ensayo</span>
-      <span class="filter-pill">Relato corto</span>
-      <span class="filter-pill">Infantil y juvenil</span>
-      <span class="filter-pill">Biografía y memorias</span>
-      <span class="filter-pill">Autoayuda</span>
-      <span class="filter-pill">Divulgación</span>
-      <span class="filter-pill">Ciencia ficción y fantasía</span>
-      <span class="filter-pill">Académico y técnico</span>
+      <span class="filter-pill">Relatos</span>
+      <span class="filter-pill">Romance</span>
     </div>
+
+    <!-- CONTADOR DE RESULTADOS -->
+    <p
+        class="catalog-results"
+        id="catalogResults"
+        role="status"
+        aria-live="polite">
+    </p>
+
   </section>
 
   <!-- CATÁLOGO GRID -->
   <section class="catalog-section" id="libreria-grid" aria-label="Listado de libros">
 
     <div class="catalog-grid" id="catalogGrid">
-        <!-- Las tarjetas de los libros se generarán desde JavaScript -->
+      <!-- Las tarjetas de los libros se generarán desde JavaScript -->
+    </div>
+
+    <!-- MENSAJE SIN RESULTADOS -->
+    <div class="catalog-empty" id="catalogEmpty" hidden>
+
+        <h3>No hemos encontrado libros</h3>
+
+        <p>
+            Prueba con otro título, autor o género literario.
+        </p>
+
+        <button
+            type="button"
+            class="btn-primary"
+            id="resetCatalogFilters">
+
+            Ver todos los libros
+
+        </button>
+
     </div>
 
     <!-- BANNER AUTORES -->
     <div class="authors-banner reveal">
       <div class="authors-banner-text">
         <p class="eyebrow">El próximo libro puede ser el tuyo</p>
-        <h3>Publica con PuntoDidot</h3>
-        <p class="desc">Si has terminado tu manuscrito —o estás cerca de hacerlo— estaremos encantados de ayudarte a convertirlo en un libro publicado.</p>
+
+        <h3>Publica con Punto Didot</h3>
+
+        <p class="desc">
+          Si has terminado tu manuscrito —o estás cerca de hacerlo—
+          estaremos encantados de ayudarte a convertirlo en un libro publicado.
+        </p>
       </div>
+
       <div class="authors-banner-cta">
         <a href="publica.html" class="btn-primary">Publica con nosotros</a>
       </div>
@@ -186,24 +318,44 @@
 
   <!-- ESTADÍSTICAS -->
   <section class="catalog-stats-section" aria-label="Datos del catálogo">
-    <div class="catalog-stats-grid">
-      <div class="reveal">
-        <div class="catalog-stat-num">180+</div>
-        <div class="catalog-stat-label">Libros publicados</div>
+
+      <div class="section-heading reveal">
+          <p class="eyebrow">Nuestra editorial en cifras</p>
+
+          <h2>Historias que llegan más lejos</h2>
+
+          <div class="gold-line"></div>
+
+          <p class="desc">
+              Un catálogo que refleja la diversidad y el talento
+              de nuestros autores.
+          </p>
       </div>
-      <div class="reveal">
-        <div class="catalog-stat-num">12</div>
-        <div class="catalog-stat-label">Géneros distintos</div>
+
+      <div class="catalog-stats-grid">
+
+          <div class="catalog-stat-card reveal">
+              <div class="catalog-stat-num" id="statLibros">—</div>
+              <div class="catalog-stat-label">Libros en el catálogo</div>
+          </div>
+
+          <div class="catalog-stat-card reveal">
+              <div class="catalog-stat-num" id="statCategorias">—</div>
+              <div class="catalog-stat-label">Categorías literarias</div>
+          </div>
+
+          <div class="catalog-stat-card reveal">
+              <div class="catalog-stat-num" id="statAutores">—</div>
+              <div class="catalog-stat-label">Autores del catálogo</div>
+          </div>
+
+          <div class="catalog-stat-card reveal">
+              <div class="catalog-stat-num">100%</div>
+              <div class="catalog-stat-label">Derechos para el autor</div>
+          </div>
+
       </div>
-      <div class="reveal">
-        <div class="catalog-stat-num">100%</div>
-        <div class="catalog-stat-label">Derechos para el autor</div>
-      </div>
-      <div class="reveal">
-        <div class="catalog-stat-num">10+</div>
-        <div class="catalog-stat-label">Países de distribución</div>
-      </div>
-    </div>
+
   </section>
 
   <!-- CTA FINAL -->

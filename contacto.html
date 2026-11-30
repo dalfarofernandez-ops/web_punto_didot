@@ -201,7 +201,7 @@
     <!-- HERO DE PÁGINA -->
 
     <section
-        class="page-hero"
+        class="page-hero contact-hero"
         aria-label="Contacto"
     >
 
@@ -250,52 +250,27 @@
             </div>
 
 
-            <!-- ANIMACIÓN DE CONTACTO -->
+            <!-- ANIMACIÓN WEBP DE CONTACTO -->
 
-            <div
-                id="heroAnim"
-                class="hero-anim reveal"
-                data-animation="loop"
-                role="img"
-                aria-label="Animación relacionada con el contacto editorial"
-            >
+            <div class="hero-anim reveal">
 
-                <img
-                    src="assets/img/frames/contacto/frame_00.png"
-                    class="frame is-active"
-                    alt=""
-                    loading="eager"
-                >
+                <picture>
 
-                <img src="assets/img/frames/contacto/frame_01.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_02.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_03.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_04.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_05.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_06.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_07.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_08.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_09.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_10.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_11.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_12.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_13.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_14.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_15.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_16.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_17.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_18.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_19.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_20.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_21.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_22.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_23.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_24.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_25.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_26.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_27.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_28.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/contacto/frame_29.png" class="frame" alt="" loading="lazy">
+                    <source
+                        media="(prefers-reduced-motion: reduce)"
+                        srcset="assets/img/frames/contacto/contacto-estatico.webp"
+                    >
+
+                    <img
+                        src="assets/img/frames/contacto/contacto-animado.webp"
+                        class="hero-logo-webp"
+                        alt="Buzón editorial con detalles dorados que recibe una carta marfil con el sello de Punto Didot"
+                        width="480"
+                        height="480"
+                        loading="eager"
+                    >
+
+                </picture>
 
             </div>
 
@@ -356,6 +331,7 @@
                         name="nombre"
                         placeholder="Tu nombre y apellidos"
                         autocomplete="name"
+                        maxlength="150"
                         required
                     >
 
@@ -374,6 +350,7 @@
                         name="email"
                         placeholder="tucorreo@ejemplo.com"
                         autocomplete="email"
+                        maxlength="254"
                         required
                     >
 
@@ -398,6 +375,7 @@
                         name="telefono"
                         placeholder="+34 600 000 000"
                         autocomplete="tel"
+                        maxlength="30"
                     >
 
                 </div>
@@ -409,42 +387,25 @@
                         Género de tu obra
                     </label>
 
-                    <select
-                        id="genero"
-                        name="genero"
-                    >
+                    <select id="genero" name="genero">
 
-                        <option value="">
-                            Selecciona una opción
-                        </option>
+                        <option value="">Selecciona una opción</option>
 
-                        <option value="Novela">
-                            Novela
-                        </option>
-
-                        <option value="Poesía">
-                            Poesía
-                        </option>
-
-                        <option value="Ensayo">
-                            Ensayo
-                        </option>
-
-                        <option value="Relato corto">
-                            Relato corto
-                        </option>
-
-                        <option value="Infantil y juvenil">
-                            Infantil y juvenil
-                        </option>
-
-                        <option value="Biografía y memorias">
-                            Biografía y memorias
-                        </option>
-
-                        <option value="Otro">
-                            Otro
-                        </option>
+                        <option value="Académico y técnico">Académico y técnico</option>
+                        <option value="Autoayuda">Autoayuda</option>
+                        <option value="Aventuras">Aventuras</option>
+                        <option value="Biografía y memorias">Biografía y memorias</option>
+                        <option value="Ciencia">Ciencia</option>
+                        <option value="Ciencia ficción y fantasía">Ciencia ficción y fantasía</option>
+                        <option value="Documental">Documental</option>
+                        <option value="Ensayo">Ensayo</option>
+                        <option value="Infantil y juvenil">Infantil y juvenil</option>
+                        <option value="Narrativa">Narrativa</option>
+                        <option value="Novela">Novela</option>
+                        <option value="Poesía">Poesía</option>
+                        <option value="Relatos">Relatos</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Otro">Otro</option>
 
                     </select>
 
@@ -464,6 +425,7 @@
                 <select
                     id="asunto"
                     name="asunto"
+                    required
                 >
 
                     <option value="Quiero publicar mi libro">
@@ -503,6 +465,7 @@
                     id="mensaje"
                     name="mensaje"
                     placeholder="Cuéntanos sobre tu manuscrito, en qué fase se encuentra y cómo podemos ayudarte..."
+                    maxlength="5000"
                     required
                 ></textarea>
 
@@ -555,31 +518,6 @@
         </form>
 
 
-        <!-- Enlaces complementarios -->
-
-        <p class="contact-links">
-
-            Antes de escribirnos también puedes consultar nuestras
-
-            <a href="faq.html">
-                preguntas frecuentes
-            </a>,
-
-            conocer cómo es nuestro
-
-            <a href="funcionamiento.html">
-                proceso editorial
-            </a>
-
-            o descubrir todos nuestros
-
-            <a href="servicios.html">
-                servicios editoriales
-            </a>.
-
-        </p>
-
-
         <!-- Mensaje de éxito -->
 
         <div
@@ -619,6 +557,31 @@
             </p>
 
         </div>
+
+
+        <!-- Enlaces complementarios -->
+
+        <p class="contact-links">
+
+            Antes de escribirnos también puedes consultar nuestras
+
+            <a href="faq.html">
+                preguntas frecuentes
+            </a>,
+
+            conocer cómo es nuestro
+
+            <a href="funcionamiento.html">
+                proceso editorial
+            </a>
+
+            o descubrir todos nuestros
+
+            <a href="servicios.html">
+                servicios editoriales
+            </a>.
+
+        </p>
 
     </div>
 

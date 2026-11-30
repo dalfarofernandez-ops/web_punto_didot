@@ -99,7 +99,7 @@
         "name":"¿Los precios incluyen IVA?",
         "acceptedAnswer":{
           "@type":"Answer",
-          "text":"Los precios mostrados son antes de impuestos. El presupuesto definitivo siempre incluirá el importe final desglosado."
+          "text":"Sí. Todos los precios publicados incluyen el IVA correspondiente. En tu presupuesto definitivo encontrarás el importe total desglosado, sin cargos ocultos ni sorpresas."
         }
       },
       {
@@ -223,51 +223,34 @@
         </div>
 
 
-        <!-- ANIMACIÓN DE MONEDAS -->
+        <!-- ANIMACIÓN WEBP -->
 
-        <div
-            id="heroAnim"
-            class="hero-anim reveal"
-            data-animation="loop"
-            role="img"
-            aria-label="Animación de monedas relacionada con las tarifas editoriales">
+        <div class="hero-anim hero-anim-moneda reveal">
 
-            <img src="assets/img/frames/moneda/frame_01.png" class="frame is-active" alt="" loading="eager">
-            <img src="assets/img/frames/moneda/frame_02.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_03.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_04.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_05.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_06.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_07.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_08.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_09.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_10.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_11.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_12.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_13.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_14.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_15.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_16.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_17.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_18.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_19.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_20.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_21.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_22.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_23.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_24.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_25.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_26.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_27.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_28.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_29.png" class="frame" alt="" loading="lazy">
-            <img src="assets/img/frames/moneda/frame_30.png" class="frame" alt="" loading="lazy">
+            <picture>
+
+                <source
+                    media="(prefers-reduced-motion: reduce)"
+                    srcset="assets/img/frames/moneda/moneda-estatica.webp"
+                >
+
+                <img
+                    src="assets/img/frames/moneda/moneda-rotacion-360.webp"
+                    class="hero-logo-webp"
+                    alt="Moneda dorada con el símbolo del euro y detalles editoriales de Punto Didot"
+                    width="480"
+                    height="480"
+                    loading="eager"
+                >
+
+            </picture>
 
         </div>
 
-    </div>
+      </div>
 
 </section>
+
   <!-- PLANES -->
   <section class="plans-section" aria-label="Planes de publicación">
     <p class="section-eyebrow">Planes de publicación</p>
@@ -277,7 +260,8 @@
     <div class="plans-grid">
       <div class="plan-card reveal">
         <p class="plan-name">Esencial</p>
-        <p class="plan-price">490€</p>
+        <p class="plan-price">490 €</p>
+        <p class="plan-tax">IVA incluido</p>
         <p class="plan-desc">Para autores que quieren publicar en digital de forma sencilla y económica.</p>
         <ul class="plan-features">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Corrección ortotipográfica</li>
@@ -292,9 +276,10 @@
       </div>
 
       <div class="plan-card featured reveal">
-        <span class="plan-badge">Más elegido</span>
+        <span class="plan-badge">Recomendado</span>
         <p class="plan-name">Completo</p>
-        <p class="plan-price">990€</p>
+        <p class="plan-price">990 €</p>
+        <p class="plan-tax">IVA incluido</p>
         <p class="plan-desc">El equilibrio perfecto entre acompañamiento profesional y presencia en papel y digital.</p>
         <ul class="plan-features">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Corrección ortotipográfica y de estilo</li>
@@ -310,7 +295,8 @@
 
       <div class="plan-card reveal">
         <p class="plan-name">Premium</p>
-        <p class="plan-price">1.690€</p>
+        <p class="plan-price">1.690 €</p>
+        <p class="plan-tax">IVA incluido</p>
         <p class="plan-desc">Acompañamiento integral para quienes buscan el máximo cuidado editorial y de difusión.</p>
         <ul class="plan-features">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Corrección completa + informe editorial</li>
@@ -326,6 +312,7 @@
     </div>
   </section>
 
+
   <!-- A LA CARTA -->
   <section class="alacarte-section" aria-label="Servicios a la carta">
     <p class="section-eyebrow">Servicios a la carta</p>
@@ -337,39 +324,39 @@
         <tr>
           <th>Servicio</th>
           <th>Qué incluye</th>
-          <th>Precio desde</th>
+          <th>Precio desde (IVA incluido)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>Corrección ortotipográfica</td>
           <td>Ortografía, gramática y puntuación</td>
-          <td class="alacarte-price">180€</td>
+          <td class="alacarte-price">180 €</td>
         </tr>
         <tr>
           <td>Corrección de estilo</td>
           <td>Fluidez narrativa y coherencia del texto</td>
-          <td class="alacarte-price">280€</td>
+          <td class="alacarte-price">280 €</td>
         </tr>
         <tr>
           <td>Maquetación interior</td>
           <td>Ebook o impresión, a elegir</td>
-          <td class="alacarte-price">150€</td>
+          <td class="alacarte-price">150 €</td>
         </tr>
         <tr>
           <td>Diseño de portada</td>
           <td>2 propuestas y una ronda de revisión</td>
-          <td class="alacarte-price">220€</td>
+          <td class="alacarte-price">220 €</td>
         </tr>
         <tr>
           <td>ISBN y depósito legal</td>
           <td>Trámites y registro completos</td>
-          <td class="alacarte-price">60€</td>
+          <td class="alacarte-price">60 €</td>
         </tr>
         <tr>
           <td>Plan de marketing</td>
           <td>Estrategia de lanzamiento y materiales</td>
-          <td class="alacarte-price">350€</td>
+          <td class="alacarte-price">350 €</td>
         </tr>
       </tbody>
     </table>
@@ -406,7 +393,7 @@
     <div class="pricing-faq-list">
       <div class="pricing-faq-item reveal">
         <h4>¿Los precios incluyen IVA?</h4>
-        <p>Los precios mostrados son antes de impuestos. En el presupuesto definitivo verás siempre el importe final desglosado.</p>
+        <p>Sí. Todos los precios publicados incluyen el IVA correspondiente. En tu presupuesto definitivo encontrarás el importe total desglosado, sin cargos ocultos ni sorpresas.</p>
       </div>
       <div class="pricing-faq-item reveal">
         <h4>¿Puedo combinar servicios de distintos planes?</h4>

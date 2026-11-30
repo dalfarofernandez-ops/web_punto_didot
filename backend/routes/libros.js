@@ -181,6 +181,7 @@ router.get('/', async (req, res) => {
                 l.stock,
                 l.portada,
                 l.fecha_publicacion,
+                l.autor_id,
                 CONCAT(a.nombre, ' ', a.apellidos) AS autor,
                 c.nombre AS categoria
             FROM libros l
@@ -191,6 +192,7 @@ router.get('/', async (req, res) => {
         `);
 
         res.json(rows);
+
     } catch (error) {
         console.error('Error al obtener libros:', error);
 

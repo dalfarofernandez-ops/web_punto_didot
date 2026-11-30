@@ -821,3 +821,392 @@ button {
     background: #fde7e7;
     color: #a33a3a;
 }
+
+
+/* =========================================================
+   CONSULTAS DE CONTACTO
+   ========================================================= */
+
+.admin-contact-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 20px 25px;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+    background: var(--admin-white);
+}
+
+.admin-contact-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin-contact-filter label,
+.admin-contact-management label {
+    color: var(--admin-navy);
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.admin-contact-filter select,
+.admin-contact-management select {
+    margin-left: 0;
+    min-height: 40px;
+    max-width: 100%;
+}
+
+
+/* BOTONES */
+
+.admin-contact-toolbar .btn-secondary,
+.admin-contact-card .btn-secondary,
+.admin-contact-detail .btn-secondary {
+    padding: 10px 18px;
+    border: 1px solid var(--admin-gold);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--admin-navy);
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+
+.admin-contact-toolbar .btn-secondary:hover:not(:disabled),
+.admin-contact-card .btn-secondary:hover:not(:disabled),
+.admin-contact-detail .btn-secondary:hover:not(:disabled) {
+    background: var(--admin-gold);
+    color: var(--admin-navy);
+}
+
+.admin-contact-save {
+    padding: 11px 20px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.admin-contact-save:hover:not(:disabled) {
+    background: #b8953e;
+}
+
+.admin-contact-toolbar button:disabled,
+.admin-contact-card button:disabled,
+.admin-contact-detail button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+
+/* CONTADOR DE RESULTADOS */
+
+.admin-contact-count {
+    margin: 0 0 20px;
+    color: #657286;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+
+/* TARJETAS DE CONSULTAS */
+
+.admin-contact-card {
+    margin-bottom: 0;
+}
+
+#adminContacts {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.admin-contact-card .admin-author-name {
+    font-size: 1.4rem;
+    overflow-wrap: anywhere;
+}
+
+.admin-contact-card .admin-author-biography {
+    overflow: visible;
+    overflow-wrap: anywhere;
+}
+
+.admin-contact-sender {
+    margin: 0 0 5px;
+    color: var(--admin-text);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.admin-contact-email {
+    margin: 0;
+    color: #657286;
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+}
+
+
+/* ESTADOS DE LAS CONSULTAS */
+
+.admin-book-status.contact-status-pendiente {
+    background: #fff4d6;
+    color: #9a6b00;
+}
+
+.admin-book-status.contact-status-leida {
+    background: #e7f0ff;
+    color: #315b9a;
+}
+
+.admin-book-status.contact-status-respondida {
+    background: #e3f4e8;
+    color: #287345;
+}
+
+.admin-book-status.contact-status-archivada {
+    background: #edf0f3;
+    color: #596474;
+}
+
+
+/* DETALLE DE LA CONSULTA */
+
+.admin-contact-detail {
+    margin-top: 0;
+    border-top: 3px solid var(--admin-gold);
+    box-shadow: 0 5px 20px rgba(15, 27, 45, .04);
+}
+
+.admin-contact-detail .admin-page-intro {
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.admin-contact-detail .admin-eyebrow {
+    margin-bottom: 8px;
+    color: var(--admin-gold);
+}
+
+.admin-contact-info {
+    gap: 18px 30px;
+}
+
+.admin-contact-info p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.admin-contact-info strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+
+/* MENSAJE RECIBIDO */
+
+.admin-contact-message {
+    margin-bottom: 30px;
+}
+
+.admin-contact-message h3 {
+    margin: 0 0 15px;
+    color: var(--admin-navy);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.35rem;
+}
+
+.admin-contact-message-text {
+    margin: 0;
+    padding: 24px;
+    border: 1px solid var(--admin-border);
+    border-left: 3px solid var(--admin-gold);
+    border-radius: 6px;
+    background: #f9f8f5;
+    color: var(--admin-text);
+    font-size: .95rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* GESTIÓN DEL ESTADO */
+
+.admin-contact-management {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 25px;
+    border-top: 1px solid var(--admin-border);
+}
+
+
+/* MENSAJES Y ERRORES */
+
+.admin-contact-feedback {
+    margin: 20px 0 0;
+    padding: 14px 18px;
+    border: 1px solid #c5dfcc;
+    border-radius: 6px;
+    background: #e3f4e8;
+    color: #287345;
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+.admin-contact-feedback.is-error,
+#contactError {
+    padding: 16px 20px;
+    border: 1px solid #e8b4b4;
+    border-left: 3px solid #b91c1c;
+    border-radius: 6px;
+    background: #fdf2f2;
+    color: #991b1b;
+    font-size: .85rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#contactError {
+    margin: 0 0 20px;
+}
+
+#contactError[hidden],
+.admin-contact-feedback[hidden] {
+    display: none !important;
+}
+
+
+/* ACCESIBILIDAD */
+
+.admin-contact-toolbar button:focus-visible,
+.admin-contact-toolbar select:focus-visible,
+.admin-contact-card button:focus-visible,
+.admin-contact-detail button:focus-visible,
+.admin-contact-detail select:focus-visible {
+    outline: 2px solid var(--admin-navy);
+    outline-offset: 3px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .admin-contact-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .admin-contact-card .admin-author-actions {
+        justify-content: flex-end;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .admin-contact-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .admin-contact-filter {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .admin-contact-filter select {
+        width: 100%;
+    }
+
+    .admin-contact-card {
+        padding: 20px;
+    }
+
+    .admin-contact-card .admin-author-main {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .admin-contact-card .admin-author-heading {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .admin-contact-card .admin-author-name {
+        font-size: 1.25rem;
+    }
+
+    .admin-contact-card .admin-author-data {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .admin-contact-card .admin-author-actions button {
+        width: 100%;
+    }
+
+    .admin-contact-detail {
+        padding: 20px;
+    }
+
+    .admin-contact-detail .admin-page-intro {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .admin-contact-info {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .admin-contact-message-text {
+        padding: 18px;
+        font-size: .9rem;
+    }
+
+    .admin-contact-management {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .admin-contact-management select,
+    .admin-contact-save {
+        width: 100%;
+    }
+
+}
+
+
+/* MOVIMIENTO REDUCIDO */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-contact-toolbar button,
+    .admin-contact-toolbar select,
+    .admin-contact-card button,
+    .admin-contact-detail button,
+    .admin-contact-detail select {
+        transition: none;
+    }
+
+}

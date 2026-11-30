@@ -55,50 +55,61 @@
   #inicio {
     flex-direction: column;
     justify-content: center;
-
     padding-bottom: 60px;
   }
 
   .hero-grid {
     flex-direction: column;
-
     gap: var(--space-2xl);
   }
 
-  .hero-grid .hero-content {
+  .hero-grid .hero-content,
+  .hero-grid .page-hero-content {
+    flex: 0 0 auto;
+    width: 100%;
     max-width: 100%;
-
     text-align: left;
   }
 
-  .hero-anim {
-    order: -1;
+  /* Animaciones cuadradas */
 
+  .hero-grid .hero-anim,
+  .hero-grid .hero-anim-logo {
+    flex: 0 0 auto;
+    order: -1;
+    align-self: center;
+
+    width: 100%;
     max-width: 280px;
+    height: auto;
+
+    aspect-ratio: 1 / 1;
 
     margin: 0 auto;
   }
 
-  .hero-anim-logo {
-    order: -1;
+  /* Animación rectangular de Publica */
 
+  .hero-grid .hero-anim-logo.hero-anim-rectangular {
     max-width: 320px;
+    aspect-ratio: 16 / 6.5;
+  }
 
-    margin: 0 auto;
+  /* Animación panorámica de Inicio */
+
+  .hero-grid .hero-anim-logo.hero-anim-didot {
+    max-width: 420px;
+    aspect-ratio: 16 / 9;
   }
 
   .hero-stats {
     position: static;
-
     display: flex;
-
     gap: var(--space-xl);
-
     margin-top: var(--space-3xl);
   }
 
 }
-
 
 @media (max-width: 640px) {
 
@@ -114,8 +125,17 @@
     font-size: 0.72rem;
   }
 
-  .hero-anim {
+  .hero-grid .hero-anim,
+  .hero-grid .hero-anim-logo {
     max-width: 220px;
+  }
+
+  .hero-grid .hero-anim-logo.hero-anim-rectangular {
+    max-width: 320px;
+  }
+
+  .hero-grid .hero-anim-logo.hero-anim-didot {
+    max-width: 320px;
   }
 
 }
@@ -404,12 +424,6 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .catalog-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-
-    gap: var(--space-2xl);
-  }
-
   .authors-banner {
     flex-direction: column;
 
@@ -433,12 +447,158 @@
     gap: var(--space-lg) var(--space-md);
   }
 
-  .catalog-stats-grid {
-    grid-template-columns: 1fr;
-  }
+}
+
+/* ==========================================================================
+   PÁGINA · DETALLE DE LIBRO
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+
+    .book-detail {
+        grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+
+        gap: 40px;
+
+        padding: 70px 32px;
+    }
+
+    .book-detail-back {
+        width: calc(100% - 64px);
+
+        margin-top: 50px;
+    }
+
+    .book-detail-info {
+        min-width: 0;
+    }
+
+    .book-detail-info h1 {
+        font-size: clamp(2rem, 4.5vw, 3rem);
+
+        overflow-wrap: anywhere;
+    }
+
+    .book-detail-description {
+        overflow-wrap: anywhere;
+    }
 
 }
 
+
+@media (max-width: 768px) {
+
+    .book-detail-back {
+        width: calc(100% - 40px);
+
+        margin: 30px auto 0;
+
+        font-size: .85rem;
+    }
+
+    .book-detail {
+        grid-template-columns: minmax(0, 1fr);
+
+        width: 100%;
+
+        gap: 32px;
+
+        padding: 32px 20px 60px;
+
+        box-sizing: border-box;
+    }
+
+    .book-detail-cover {
+        width: 100%;
+        max-width: 280px;
+
+        margin: 0 auto;
+    }
+
+    .book-detail-info {
+        width: 100%;
+        min-width: 0;
+
+        padding-top: 0;
+    }
+
+    .book-detail-info .book-tag {
+        margin-bottom: 14px;
+    }
+
+    .book-detail-info h1 {
+        font-size: clamp(1.8rem, 6vw, 2.5rem);
+
+        line-height: 1.15;
+
+        margin-bottom: 12px;
+    }
+
+    .book-detail-author {
+        margin-bottom: 24px;
+
+        font-size: 1.1rem;
+    }
+
+    .book-detail-description {
+        max-width: 100%;
+
+        margin-bottom: 24px;
+
+        font-size: .95rem;
+        line-height: 1.75;
+    }
+
+    .book-detail-price {
+        margin-top: 24px;
+
+        font-size: 1.8rem;
+    }
+
+    .book-detail-cart-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 12px;
+
+        margin-top: 24px;
+    }
+
+    .book-detail-cart-actions .book-detail-button,
+    .book-detail-cart-link {
+        width: 100%;
+
+        padding: 16px 20px;
+
+        box-sizing: border-box;
+
+        text-align: center;
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .book-detail-back {
+        width: calc(100% - 32px);
+    }
+
+    .book-detail {
+        padding: 28px 16px 48px;
+
+        gap: 24px;
+    }
+
+    .book-detail-cover {
+        max-width: 230px;
+    }
+
+    .book-detail-info h1 {
+        font-size: 1.8rem;
+    }
+
+}
 
 /* ==========================================================================
    PÁGINA · BLOG
@@ -465,10 +625,6 @@
 
   .posts-grid {
     grid-template-columns: 1fr;
-  }
-
-  .newsletter-form {
-    flex-direction: column;
   }
 
   .featured-text {

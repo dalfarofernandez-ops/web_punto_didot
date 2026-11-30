@@ -6,6 +6,146 @@
    vive en components/faq.css
    ========================================================================== */
 
+/* ==========================================================
+   NUESTRO MÉTODO EDITORIAL
+   ========================================================== */
+
+.process-section{
+  background:var(--crema);
+}
+
+.process-section .section-heading{
+  text-align:center;
+}
+
+.process-section .section-eyebrow{
+  justify-content:center;
+}
+
+.process-section .section-title{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.process-section .section-subtitle{
+  max-width:850px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.process-section .process-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  max-width:1400px;
+
+  gap:28px;
+  margin:48px auto 0;
+}
+
+.process-section .process-card{
+  position:relative;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  padding:32px 28px;
+
+  background:var(--blanco);
+
+  border:1px solid var(--dorado);
+  border-radius:var(--radius-lg);
+
+  box-shadow:0 6px 20px rgba(15,27,45,.06);
+
+  text-align:center;
+}
+
+.process-section .process-number{
+  position:absolute;
+  top:22px;
+  left:24px;
+
+  color:var(--dorado);
+
+  font-family:"Playfair Display",serif;
+  font-size:2rem;
+  font-weight:700;
+  line-height:1;
+}
+
+.process-section .process-image{
+  display:block;
+
+  width:150px;
+  height:150px;
+
+  object-fit:contain;
+
+  margin:8px auto 24px;
+}
+
+.process-section .process-card h3{
+  margin-bottom:14px;
+
+  color:var(--texto);
+
+  font-family:"Playfair Display",serif;
+  font-size:1.35rem;
+  font-weight:700;
+  line-height:1.3;
+}
+
+.process-section .process-card p{
+  margin:0;
+
+  color:var(--gris);
+
+  font-size:.95rem;
+  line-height:1.8;
+}
+
+
+/* ==========================================================
+   RESPONSIVE · NUESTRO MÉTODO
+   ========================================================== */
+
+@media (max-width:1024px){
+
+  .process-section .process-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+  }
+
+}
+
+@media (max-width:600px){
+
+  .process-section .process-grid{
+    grid-template-columns:1fr;
+    gap:20px;
+    margin-top:32px;
+  }
+
+  .process-section .process-card{
+    padding:28px 22px;
+  }
+
+  .process-section .process-image{
+    width:130px;
+    height:130px;
+  }
+
+  .process-section .process-number{
+    font-size:1.7rem;
+  }
+
+  .process-section .section-title br{
+    display:none;
+  }
+
+}
 
 /* ==========================================================
    TIMELINE VERTICAL
@@ -239,4 +379,309 @@
 
 .hero-link a:hover{
   color:var(--dorado);
+}
+
+/* ==========================================================
+   NUESTRA FILOSOFÍA
+   ========================================================== */
+
+.advantages-section{
+  background:var(--blanco);
+}
+
+.advantages-section .section-heading{
+  text-align:center;
+}
+
+.advantages-section .section-eyebrow{
+  justify-content:center;
+}
+
+.advantages-section .section-title{
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.advantages-section .section-subtitle{
+  max-width:850px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+
+/* CUADRÍCULA */
+
+.advantages-section .advantages-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  max-width:1200px;
+
+  gap:28px;
+  margin:48px auto 0;
+}
+
+
+/* TARJETAS */
+
+.advantages-section .advantage-card{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+
+  padding:32px;
+
+  background:var(--blanco);
+
+  border:1px solid rgba(201,168,76,.55);
+  border-radius:var(--radius-lg);
+
+  box-shadow:0 6px 20px rgba(15,27,45,.04);
+
+  text-align:left;
+}
+
+
+/* ICONOS */
+
+.advantages-section .advantage-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:64px;
+  height:64px;
+
+  margin-bottom:22px;
+
+  background:rgba(201,168,76,.10);
+
+  border:1px solid rgba(201,168,76,.25);
+  border-radius:14px;
+}
+
+.advantages-section .advantage-icon svg{
+  width:32px;
+  height:32px;
+
+  stroke:var(--dorado);
+}
+
+
+/* TEXTOS */
+
+.advantages-section .advantage-card h3{
+  margin-bottom:12px;
+
+  color:var(--texto);
+
+  font-family:"Playfair Display",serif;
+  font-size:1.4rem;
+  font-weight:700;
+  line-height:1.3;
+}
+
+.advantages-section .advantage-card p{
+  margin:0;
+
+  color:var(--gris);
+
+  font-size:.95rem;
+  line-height:1.8;
+}
+
+
+/* ==========================================================
+   RESPONSIVE · NUESTRA FILOSOFÍA
+   ========================================================== */
+
+@media (max-width:768px){
+
+  .advantages-section .advantages-grid{
+    grid-template-columns:1fr;
+
+    gap:20px;
+    margin-top:32px;
+  }
+
+  .advantages-section .advantage-card{
+    padding:26px;
+  }
+
+  .advantages-section .section-title br{
+    display:none;
+  }
+
+}
+
+/* ==========================================================
+   NUESTRO COMPROMISO
+   ========================================================== */
+
+.guarantees-section{
+  position:relative;
+
+  overflow:hidden;
+
+  background:var(--noche2);
+}
+
+.guarantees-section::before{
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background:
+    radial-gradient(
+      ellipse 60% 60% at 80% 20%,
+      rgba(201,168,76,.06) 0%,
+      transparent 70%
+    );
+
+  pointer-events:none;
+}
+
+
+/* ENCABEZADO */
+
+.guarantees-section .section-heading{
+  position:relative;
+  z-index:1;
+
+  text-align:center;
+}
+
+.guarantees-section .section-eyebrow{
+  justify-content:center;
+
+  color:var(--dorado);
+}
+
+.guarantees-section .section-title{
+  margin-left:auto;
+  margin-right:auto;
+
+  color:var(--crema);
+}
+
+.guarantees-section .section-subtitle{
+  max-width:850px;
+
+  margin-left:auto;
+  margin-right:auto;
+
+  color:rgba(245,240,232,.70);
+}
+
+
+/* CUADRÍCULA */
+
+.guarantees-section .guarantees-grid{
+  position:relative;
+  z-index:1;
+
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+
+  max-width:1400px;
+
+  gap:24px;
+  margin:48px auto 0;
+}
+
+
+/* TARJETAS */
+
+.guarantees-section .guarantee-card{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+
+  padding:32px 26px;
+
+  background:rgba(245,240,232,.04);
+
+  border:1px solid rgba(201,168,76,.65);
+  border-radius:var(--radius-lg);
+
+  box-shadow:0 6px 20px rgba(0,0,0,.08);
+
+  text-align:left;
+}
+
+
+/* NUMERACIÓN */
+
+.guarantees-section .guarantee-number{
+  display:block;
+
+  margin-bottom:24px;
+
+  color:var(--dorado);
+
+  font-family:"Playfair Display",serif;
+  font-size:3rem;
+  font-weight:700;
+  line-height:1;
+}
+
+
+/* TEXTOS */
+
+.guarantees-section .guarantee-card h3{
+  margin-bottom:16px;
+
+  color:var(--crema);
+
+  font-family:"Playfair Display",serif;
+  font-size:1.35rem;
+  font-weight:700;
+  line-height:1.35;
+}
+
+.guarantees-section .guarantee-card p{
+  margin:0;
+
+  color:rgba(245,240,232,.70);
+
+  font-size:.95rem;
+  line-height:1.8;
+}
+
+
+/* ==========================================================
+   RESPONSIVE · NUESTRO COMPROMISO
+   ========================================================== */
+
+@media (max-width:1024px){
+
+  .guarantees-section .guarantees-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+}
+
+@media (max-width:600px){
+
+  .guarantees-section .guarantees-grid{
+    grid-template-columns:1fr;
+
+    gap:20px;
+    margin-top:32px;
+  }
+
+  .guarantees-section .guarantee-card{
+    padding:26px;
+  }
+
+  .guarantees-section .guarantee-number{
+    font-size:2.5rem;
+    margin-bottom:18px;
+  }
+
+  .guarantees-section .section-title br{
+    display:none;
+  }
+
 }

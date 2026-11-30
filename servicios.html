@@ -153,45 +153,27 @@
 
     </div>
 
-    <div
-      class="hero-anim-logo hero-anim-camion reveal"
-      id="logoAnim"
-      data-animation="loop"
-      role="img"
-      aria-label="Animación de un camión relacionada con la distribución editorial"
-    >
+    <!-- Animación WEBP -->
 
-      <img src="assets/img/frames/camion/frame_01.png" class="frame is-active" alt="" loading="eager">
+    <div class="hero-anim-logo hero-anim-camion reveal">
 
-      <img src="assets/img/frames/camion/frame_02.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_03.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_04.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_05.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_06.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_07.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_08.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_09.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_10.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_11.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_12.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_13.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_14.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_15.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_16.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_17.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_18.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_19.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_20.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_21.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_22.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_23.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_24.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_25.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_26.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_27.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_28.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_29.png" class="frame" alt="" loading="lazy">
-      <img src="assets/img/frames/camion/frame_30.png" class="frame" alt="" loading="lazy">
+      <picture>
+
+        <source
+          media="(prefers-reduced-motion: reduce)"
+          srcset="assets/img/frames/camion/camion-estatico.webp"
+        >
+
+        <img
+          src="assets/img/frames/camion/camion-animado.webp"
+          class="hero-logo-webp"
+          alt="Camión de reparto transportando libros, símbolo de la distribución editorial de Punto Didot"
+          width="480"
+          height="480"
+          loading="eager"
+        >
+
+      </picture>
 
     </div>
 
@@ -217,7 +199,14 @@
         </ul>
       </div>
       <div class="service-visual">
-        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <img
+          src="assets/img/servicios/correccion.webp"
+          alt="Manuscrito con anotaciones de corrección profesional"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
     </div>
 
@@ -233,7 +222,14 @@
         </ul>
       </div>
       <div class="service-visual">
-        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        <img
+          src="assets/img/servicios/maquetacion.webp"
+          alt="Libro abierto con retículas y elementos de maquetación editorial"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
     </div>
 
@@ -249,7 +245,14 @@
         </ul>
       </div>
       <div class="service-visual">
-        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l5-5 4 4 5-6 4 4"/><path d="M3 21h18"/></svg>
+        <img
+          src="assets/img/servicios/diseno-portada.webp"
+          alt="Diseño artístico de una portada con acabados dorados"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
     </div>
 
@@ -265,7 +268,14 @@
         </ul>
       </div>
       <div class="service-visual">
-        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 7h6"/><path d="M9 11h6"/></svg>
+        <img
+          src="assets/img/servicios/isbn.webp"
+          alt="Documentación relacionada con el ISBN y el registro editorial"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
     </div>
 
@@ -281,7 +291,14 @@
         </ul>
       </div>
       <div class="service-visual">
-        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"/></svg>
+        <img
+          src="assets/img/servicios/distribucion-digital.webp"
+          alt="Distribución de libros en formato digital y físico"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
     </div>
 
@@ -297,74 +314,232 @@
         </ul>
       </div>
       <div class="service-visual">
-        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-7-7 18-2-8-9-3Z"/></svg>
+        <img
+          src="assets/img/servicios/marketing.webp"
+          alt="Promoción editorial y lanzamiento de un libro"
+          width="1200"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        >
       </div>
     </div>
   </section>
 
   <!-- EXTRAS -->
   <section class="extras-section" aria-label="Servicios adicionales">
-    <p class="section-eyebrow">Servicios adicionales</p>
-    <h2 class="section-title">Servicios editoriales complementarios</h2>
-    <p class="section-subtitle">Completa tu proyecto editorial con servicios especializados para ampliar el alcance y la calidad de tu libro.</p>
+
+    <p class="section-eyebrow">
+      Servicios adicionales
+    </p>
+
+    <h2 class="section-title">
+      Servicios editoriales complementarios
+    </h2>
+
+    <p class="section-subtitle">
+      Completa tu proyecto editorial con servicios especializados
+      para ampliar el alcance y la calidad de tu libro.
+    </p>
+
     <div class="extras-grid">
+
+      <!-- ILUSTRACIÓN -->
       <div class="extra-card reveal">
-        <div class="extra-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg></div>
+
+        <img
+          class="extra-image"
+          src="assets/img/servicios/ilustracion.webp"
+          alt="Paleta de pintura y pinceles dorados"
+          width="320"
+          height="320"
+          loading="lazy"
+          decoding="async"
+        >
+
         <h4>Ilustración</h4>
-        <p>Ilustraciones originales para cubierta, interior o libros infantiles.</p>
+
+        <p>
+          Ilustraciones originales para cubierta,
+          interior o libros infantiles.
+        </p>
+
       </div>
+
+      <!-- AUDIOLIBRO -->
       <div class="extra-card reveal">
-        <div class="extra-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+
+        <img
+          class="extra-image"
+          src="assets/img/servicios/audiolibro.webp"
+          alt="Auriculares y micrófono de estudio dorados"
+          width="320"
+          height="320"
+          loading="lazy"
+          decoding="async"
+        >
+
         <h4>Audiolibro</h4>
-        <p>Narración profesional de tu obra para plataformas de audio.</p>
+
+        <p>
+          Narración profesional de tu obra
+          para plataformas de audio.
+        </p>
+
       </div>
+
+      <!-- TRADUCCIÓN -->
       <div class="extra-card reveal">
-        <div class="extra-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+
+        <img
+          class="extra-image"
+          src="assets/img/servicios/traduccion.webp"
+          alt="Ilustración dorada de traducción e idiomas"
+          width="320"
+          height="320"
+          loading="lazy"
+          decoding="async"
+        >
+
         <h4>Traducción</h4>
-        <p>Traducción profesional de tu libro a otros idiomas.</p>
+
+        <p>
+          Traducción profesional de tu libro
+          a otros idiomas.
+        </p>
+
       </div>
+
+      <!-- WEB DE AUTOR -->
       <div class="extra-card reveal">
-        <div class="extra-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+
+        <img
+          class="extra-image"
+          src="assets/img/servicios/web-autor.webp"
+          alt="Pantalla con una página web de autor"
+          width="320"
+          height="320"
+          loading="lazy"
+          decoding="async"
+        >
+
         <h4>Web de autor</h4>
-        <p>Página personal sencilla para presentarte a ti y a tu obra.</p>
+
+        <p>
+          Página personal sencilla para presentarte
+          a ti y a tu obra.
+        </p>
+
       </div>
+
     </div>
+
   </section>
 
   <!-- FORMATOS -->
   <section class="formats-section" aria-label="Formatos disponibles">
-    <p class="section-eyebrow">Formatos</p>
-    <h2 class="section-title">Tu libro en el formato que elijas</h2>
-    <p class="section-subtitle">Publicamos libros en formato digital, impresión bajo demanda o tiradas físicas, adaptándonos a las necesidades de cada autor.</p>
+
+    <p class="section-eyebrow">
+      Formatos
+    </p>
+
+    <h2 class="section-title">
+      Tu libro en el formato que elijas
+    </h2>
+
+    <p class="section-subtitle">
+      Publicamos libros en formato digital, impresión bajo demanda
+      o tiradas físicas, adaptándonos a las necesidades de cada autor.
+    </p>
+
     <div class="formats-grid">
+
+      <!-- EBOOK -->
       <div class="format-card reveal">
+
+        <img
+          class="format-image"
+          src="assets/img/servicios/ebook.webp"
+          alt="Lector electrónico con acabados dorados"
+          width="480"
+          height="480"
+          loading="lazy"
+          decoding="async"
+        >
+
         <h3>Ebook</h3>
-        <p>El formato más rápido y económico para llegar a tus lectores, disponible en las principales tiendas digitales.</p>
+
+        <p>
+          El formato más rápido y económico para llegar a tus lectores,
+          disponible en las principales tiendas digitales.
+        </p>
+
         <ul class="format-list">
           <li>Formato ePub y Kindle</li>
           <li>Publicación en pocas semanas</li>
           <li>Distribución internacional</li>
         </ul>
+
       </div>
+
+      <!-- IMPRESIÓN BAJO DEMANDA -->
       <div class="format-card reveal">
+
+        <img
+          class="format-image"
+          src="assets/img/servicios/impresion-bajo-demanda.webp"
+          alt="Máquina de impresión editorial con acabados dorados"
+          width="480"
+          height="480"
+          loading="lazy"
+          decoding="async"
+        >
+
         <h3>Impresión bajo demanda</h3>
-        <p>Tu libro en papel, impreso solo cuando se vende, sin necesidad de tiradas mínimas ni almacenamiento.</p>
+
+        <p>
+          Tu libro en papel, impreso solo cuando se vende,
+          sin necesidad de tiradas mínimas ni almacenamiento.
+        </p>
+
         <ul class="format-list">
           <li>Tapa blanda o tapa dura</li>
           <li>Sin stock ni inversión inicial</li>
           <li>Disponible en librerías online</li>
         </ul>
+
       </div>
+
+      <!-- TIRADA FÍSICA -->
       <div class="format-card reveal">
+
+        <img
+          class="format-image"
+          src="assets/img/servicios/tirada-fisica.webp"
+          alt="Colección de libros encuadernados en azul noche y dorado"
+          width="480"
+          height="480"
+          loading="lazy"
+          decoding="async"
+        >
+
         <h3>Tirada física</h3>
-        <p>Para quienes quieren ejemplares propios: presentaciones, ferias del libro o venta directa.</p>
+
+        <p>
+          Para quienes quieren ejemplares propios:
+          presentaciones, ferias del libro o venta directa.
+        </p>
+
         <ul class="format-list">
           <li>Lotes desde cantidades reducidas</li>
           <li>Ideal para presentaciones y eventos</li>
           <li>Mismo acabado editorial profesional</li>
         </ul>
+
       </div>
+
     </div>
+
   </section>
 
   <!-- CTA FINAL -->

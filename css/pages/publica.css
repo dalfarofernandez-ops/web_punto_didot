@@ -79,21 +79,168 @@
 
 /* ==========================================================================
    QUÉ INCLUYE
-   Las tarjetas reutilizables viven en components/cards.css
+   Servicios editoriales con fotografías
    ========================================================================== */
 
 .includes-section {
   background: var(--blanco);
+
+  text-align: center;
 }
 
 
-.includes-grid {
+.includes-section .section-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+
+.includes-section .section-title::after {
+  content: "";
+  display: block;
+
+  width: 60px;
+  height: 2px;
+
+  margin: 24px auto 0;
+
+  background: var(--dorado);
+}
+
+
+.includes-section .section-subtitle {
+  max-width: 800px;
+
+  margin: 24px auto 0;
+
+  text-align: center;
+  line-height: 1.8;
+}
+
+
+.includes-section .includes-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
-  gap: var(--space-lg);
+  gap: 28px;
 
-  margin-top: var(--space-4xl);
+  max-width: 1400px;
+
+  margin: 48px auto 0;
+}
+
+
+.includes-section .includes-card {
+  display: flex;
+  flex-direction: column;
+
+  padding: 0;
+
+  overflow: hidden;
+
+  background: var(--blanco);
+
+  border: 1px solid #d8cebd;
+  border-radius: 12px;
+
+  box-shadow: 0 4px 16px rgba(15, 27, 45, .05);
+
+  text-align: left;
+
+  cursor: default;
+
+  transition: none;
+}
+
+
+.includes-section .includes-card:hover {
+  transform: none;
+
+  border-color: #d8cebd;
+
+  box-shadow: 0 4px 16px rgba(15, 27, 45, .05);
+}
+
+
+.includes-section .includes-image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 4 / 3;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-bottom: 2px solid var(--dorado);
+}
+
+
+.includes-section .includes-content {
+  flex: 1;
+
+  padding: 28px;
+}
+
+
+.includes-section .includes-content h3 {
+  margin-bottom: 12px;
+
+  color: var(--noche2);
+
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+
+.includes-section .includes-content p {
+  margin: 0;
+
+  color: var(--gris);
+
+  font-size: .95rem;
+  line-height: 1.8;
+}
+
+
+/* ==========================================================
+   SERVICIOS EDITORIALES - RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 992px) {
+
+  .includes-section .includes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .includes-section .includes-grid {
+    grid-template-columns: 1fr;
+
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .includes-section .includes-content {
+    padding: 22px;
+  }
+
+  .includes-section .includes-content h3 {
+    font-size: 1.2rem;
+  }
+
 }
 
 
@@ -186,19 +333,153 @@
 
 /* ==========================================================================
    GÉNEROS EDITORIALES
-   Los pills reutilizables viven en components/badges.css
    ========================================================================== */
 
 .genres-section {
   background: var(--crema);
+
+  padding-top: 80px;
+  padding-bottom: 80px;
+
+  text-align: center;
+}
+
+
+.genres-section .section-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+}
+
+
+.genres-section .section-title::after {
+  content: "";
+  display: block;
+
+  width: 60px;
+  height: 2px;
+
+  margin: 24px auto 0;
+
+  background: var(--dorado);
+}
+
+
+.genres-section .section-subtitle {
+  max-width: 800px;
+
+  margin: 24px auto 0;
+
+  text-align: center;
+  line-height: 1.8;
 }
 
 
 .genres-wrap {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
 
-  gap: 14px;
+  gap: 16px;
 
-  margin-top: var(--space-3xl);
+  max-width: 1200px;
+
+  margin: 48px auto 0;
+}
+
+
+.genres-wrap .genre-pill {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 70px;
+  padding: 18px 16px;
+
+  background: rgba(255, 255, 255, .45);
+  color: var(--noche2);
+
+  border: 2px solid var(--dorado);
+  border-radius: 4px;
+
+  font-family: "Playfair Display", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.4;
+
+  text-align: center;
+  white-space: normal;
+
+  cursor: default;
+
+  box-shadow: none;
+  transform: none;
+  transition: none;
+
+  flex: 0 0 calc((100% - 48px) / 4);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+
+.genres-wrap .genre-pill:hover {
+  background: rgba(255, 255, 255, .45);
+  color: var(--noche2);
+
+  border-color: var(--dorado);
+
+  box-shadow: none;
+  transform: none;
+
+  cursor: default;
+}
+
+
+/* ==========================================================
+   ADAPTACIÓN RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 992px) {
+
+  .genres-wrap .genre-pill {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .genres-section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .genres-wrap {
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .genres-wrap .genre-pill {
+    flex-basis: calc((100% - 12px) / 2);
+
+    min-height: 75px;
+    padding: 18px 12px;
+
+    font-size: .95rem;
+  }
+
+}
+
+
+@media (max-width: 400px) {
+
+  .genres-wrap .genre-pill {
+    flex-basis: 100%;
+  }
+
 }

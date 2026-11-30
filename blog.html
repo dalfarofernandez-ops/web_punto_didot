@@ -146,44 +146,27 @@
       </div>
 
 
-      <!-- ANIMACIÓN DEL BLOG -->
-      <div
-        id="heroAnim"
-        class="hero-anim reveal"
-        data-animation="loop"
-        role="img"
-        aria-label="Escena editorial con un ordenador, libros, hojas y papeles flotando alrededor">
+      <!-- ANIMACIÓN WEBP DEL BLOG -->
 
-        <img src="assets/img/frames/blog/frame_00.webp" class="frame is-active" alt="" loading="eager">
-        <img src="assets/img/frames/blog/frame_01.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_02.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_03.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_04.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_05.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_06.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_07.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_08.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_09.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_10.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_11.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_12.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_13.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_14.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_15.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_16.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_17.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_18.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_19.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_20.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_21.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_22.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_23.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_24.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_25.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_26.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_27.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_28.webp" class="frame" alt="" loading="lazy">
-        <img src="assets/img/frames/blog/frame_29.webp" class="frame" alt="" loading="lazy">
+      <div class="hero-anim reveal">
+
+          <picture>
+
+              <source
+                  media="(prefers-reduced-motion: reduce)"
+                  srcset="assets/img/frames/blog/blog-estatico.webp"
+              >
+
+              <img
+                  src="assets/img/frames/blog/blog-animado.webp"
+                  class="hero-logo-webp"
+                  alt="Rincón literario con un portátil dorado, libros, una taza de café y hojas flotando"
+                  width="480"
+                  height="480"
+                  loading="eager"
+              >
+
+          </picture>
 
       </div>
 
@@ -191,35 +174,107 @@
 
   </section>
 
+  <!-- ARTÍCULO DESTACADO -->
+
   <section class="featured-section" aria-labelledby="featured-title">
-    <div class="container">
-      <p class="section-eyebrow">Destacado</p>
-      <h2 class="section-title" id="featured-title">El artículo de esta semana</h2>
-      <article class="featured-post reveal">
-        <div class="featured-visual" aria-hidden="true"></div>
-        <div class="featured-text">
-          <span class="featured-category">Autoedición</span>
-          <h2>7 errores que cometen los autores noveles al autopublicar su primer libro</h2>
-          <p>Desde subestimar la corrección hasta lanzar un libro sin estrategia de difusión: repasamos los fallos más habituales y cómo evitarlos para que tu primera publicación sea un proyecto editorial sólido.</p>
-          <div class="post-meta">
-            <time datetime="2026-06-12">12 de junio de 2026</time>
-            <span class="dot" aria-hidden="true"></span>
-            <span>8 min de lectura</span>
+
+      <div class="container">
+
+          <div class="section-heading reveal">
+
+              <p class="eyebrow">Destacado</p>
+
+              <h2 id="featured-title">Artículo destacado</h2>
+
+              <div class="gold-line"></div>
+
+              <p class="desc">
+                  Consejos y recursos para dar el siguiente paso
+                  en tu proyecto editorial.
+              </p>
+
           </div>
-          <a href="blog/errores-autopublicar-primer-libro.html" class="btn-secondary">Leer artículo completo</a>
-        </div>
-      </article>
-    </div>
+
+          <article class="featured-post reveal">
+
+              <div class="featured-visual">
+
+                  <img
+                      src="assets/img/blog/errores-autopublicar.webp"
+                      alt="Manuscrito con anotaciones de corrección sobre un escritorio"
+                      width="1200"
+                      height="800"
+                      loading="lazy"
+                      decoding="async"
+                  >
+
+              </div>
+
+              <div class="featured-text">
+
+                  <span class="featured-category">
+                      Autoedición
+                  </span>
+
+                  <h3>
+                      7 errores que cometen los autores noveles
+                      al autopublicar su primer libro
+                  </h3>
+
+                  <p>
+                      Desde subestimar la corrección hasta lanzar
+                      un libro sin estrategia de difusión:
+                      repasamos los fallos más habituales y cómo
+                      evitarlos para que tu primera publicación
+                      sea un proyecto editorial sólido.
+                  </p>
+
+                  <div class="post-meta">
+
+                      <time datetime="2026-06-12">
+                          12 de junio de 2026
+                      </time>
+
+                      <span class="dot" aria-hidden="true"></span>
+
+                      <span>3 min de lectura</span>
+
+                  </div>
+
+                  <a
+                      href="blog/errores-autopublicar-primer-libro.html"
+                      class="btn-primary"
+                  >
+                      Leer artículo completo
+                  </a>
+
+              </div>
+
+          </article>
+
+      </div>
+
   </section>
 
   <section class="blog-posts-section" aria-labelledby="all-posts-title">
     <div class="container">
 
-      <p class="section-eyebrow">Explora el blog</p>
+      <div class="section-heading reveal">
 
-      <h2 class="section-title" id="all-posts-title">
-        Todos los artículos
-      </h2>
+          <p class="eyebrow">Explora el blog</p>
+
+          <h2 id="all-posts-title">
+              Todos los artículos
+          </h2>
+
+          <div class="gold-line"></div>
+
+          <p class="desc">
+              Descubre consejos y recursos para cada etapa
+              de tu proyecto editorial.
+          </p>
+
+      </div>
 
       <div
         class="filters-wrap"
@@ -267,13 +322,6 @@
           Diseño editorial
         </button>
 
-        <button
-          class="filter-pill"
-          type="button"
-          aria-pressed="false"
-        >
-          Casos reales
-        </button>
 
       </div>
 
@@ -291,10 +339,14 @@
           data-category="escritura"
         >
 
-          <div
-            class="post-visual pv-1"
-            aria-hidden="true"
-          ></div>
+          <div class="post-visual">
+              <img
+                  src="assets/img/blog/estructurar-novela.webp"
+                  alt="Cuaderno con la planificación de una novela"
+                  loading="lazy"
+                  decoding="async"
+              >
+          </div>
 
           <span class="featured-category">
             Escritura
@@ -317,7 +369,7 @@
 
             <span class="dot"></span>
 
-            <span>6 min</span>
+            <span>2 min</span>
           </div>
 
         </a>
@@ -333,10 +385,14 @@
           data-category="diseno"
         >
 
-          <div
-            class="post-visual pv-2"
-            aria-hidden="true"
-          ></div>
+          <div class="post-visual">
+              <img
+                  src="assets/img/blog/diseno-portada.webp"
+                  alt="Ejemplares de un libro con una portada editorial"
+                  loading="lazy"
+                  decoding="async"
+              >
+          </div>
 
           <span class="featured-category">
             Diseño editorial
@@ -358,7 +414,7 @@
 
             <span class="dot"></span>
 
-            <span>5 min</span>
+            <span>2 min</span>
           </div>
 
         </a>
@@ -374,10 +430,14 @@
           data-category="marketing"
         >
 
-          <div
-            class="post-visual pv-3"
-            aria-hidden="true"
-          ></div>
+          <div class="post-visual">
+              <img
+                  src="assets/img/blog/marketing-autores.webp"
+                  alt="Teléfono móvil fotografiando un libro para redes sociales"
+                  loading="lazy"
+                  decoding="async"
+              >
+          </div>
 
           <span class="featured-category">
             Marketing editorial
@@ -399,7 +459,7 @@
 
             <span class="dot"></span>
 
-            <span>7 min</span>
+            <span>2 min</span>
           </div>
 
         </a>
@@ -412,25 +472,29 @@
         <a
           href="blog/irene-castano.html"
           class="post-card reveal"
-          data-category="casos"
+          data-category="autoedicion"
         >
 
-          <div
-            class="post-visual pv-4"
-            aria-hidden="true"
-          ></div>
+          <div class="post-visual">
+              <img
+                  src="assets/img/blog/manuscrito-publicado.webp"
+                  alt="Ejemplar de un libro recién publicado"
+                  loading="lazy"
+                  decoding="async"
+              >
+          </div>
 
           <span class="featured-category">
-            Caso real
+            Autoedición
           </span>
 
           <h2>
-            De manuscrito a libro publicado: el caso de Irene Castaño
+            De manuscrito olvidado a libro publicado
           </h2>
 
           <p class="excerpt">
-            Conoce el proceso de una autora que transformó su manuscrito
-            en un proyecto editorial preparado para llegar a sus lectores.
+            Descubre cómo recuperar un manuscrito olvidado y convertirlo
+            en un proyecto editorial preparado para su publicación.
           </p>
 
           <div class="post-meta">
@@ -440,7 +504,7 @@
 
             <span class="dot"></span>
 
-            <span>9 min</span>
+            <span>2 min</span>
           </div>
 
         </a>
@@ -456,10 +520,14 @@
           data-category="autoedicion"
         >
 
-          <div
-            class="post-visual pv-5"
-            aria-hidden="true"
-          ></div>
+          <div class="post-visual">
+              <img
+                  src="assets/img/blog/isbn-deposito-legal.webp"
+                  alt="Código de barras e ISBN de un libro"
+                  loading="lazy"
+                  decoding="async"
+              >
+          </div>
 
           <span class="featured-category">
             Autoedición
@@ -481,7 +549,7 @@
 
             <span class="dot"></span>
 
-            <span>6 min</span>
+            <span>2 min</span>
           </div>
 
         </a>
@@ -497,10 +565,14 @@
           data-category="escritura"
         >
 
-          <div
-            class="post-visual pv-6"
-            aria-hidden="true"
-          ></div>
+          <div class="post-visual">
+              <img
+                  src="assets/img/blog/manuscrito-perfecto.webp"
+                  alt="Manuscrito terminado con gafas de lectura"
+                  loading="lazy"
+                  decoding="async"
+              >
+          </div>
 
           <span class="featured-category">
             Escritura
@@ -522,7 +594,7 @@
 
             <span class="dot"></span>
 
-            <span>5 min</span>
+            <span>2 min</span>
           </div>
 
         </a>
@@ -546,62 +618,37 @@
     </div>
   </section>
 
-<section class="newsletter-section" aria-labelledby="newsletter-title">
+<!-- LLAMADA A LA ACCIÓN EDITORIAL -->
 
-    <div class="newsletter-content reveal">
+<section class="blog-cta-section" aria-labelledby="blog-cta-title">
 
-        <p class="section-eyebrow">No te pierdas nada</p>
+    <div class="blog-cta-content reveal">
 
-        <h2 id="newsletter-title">
-            Recibe nuestros artículos en tu correo
-        </h2>
-
-        <p>
-            Una vez al mes compartimos consejos sobre escritura,
-            publicación, autoedición y marketing editorial.
-            Sin spam, solo contenido útil para escritores.
+        <p class="section-eyebrow">
+            Da el siguiente paso
         </p>
 
-        <form
-            class="newsletter-form"
-            id="newsletterForm"
-        >
+        <h2 id="blog-cta-title">
+            Tu próximo capítulo empieza aquí
+        </h2>
 
-            <label
-                class="sr-only"
-                for="newsletter-email"
-            >
-                Correo electrónico
-            </label>
+        <p class="blog-cta-description">
+            ¿Tienes una historia que merece ser publicada?
+            En Punto Didot te acompañamos desde el manuscrito
+            hasta el libro terminado, respetando tu voz
+            y tu libertad creativa.
+        </p>
 
-            <input
-                id="newsletter-email"
-                type="email"
-                name="email"
-                placeholder="Tu correo electrónico"
-                autocomplete="email"
-                required
-            >
+        <div class="blog-cta-buttons">
 
-            <button type="submit">
-                Suscribirme
-            </button>
+            <a href="contacto.html" class="btn-primary">
+                Cuéntanos tu proyecto
+            </a>
 
-        </form>
+            <a href="servicios.html" class="btn-outline">
+                Conoce nuestros servicios
+            </a>
 
-        <div
-            class="newsletter-success"
-            id="newsletterSuccess"
-            role="status"
-            aria-live="polite"
-            hidden
-        >
-            <strong>¡Te has suscrito correctamente!</strong>
-
-            <p>
-                Gracias por unirte a PuntoDidot.
-                Recibirás nuestros próximos artículos en tu correo.
-            </p>
         </div>
 
     </div>

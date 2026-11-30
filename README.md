@@ -1,12 +1,12 @@
-Punto Didot
+# Punto Didot
 
-1. Descripción del proyecto
+## 1. Descripción del proyecto
 
 Punto Didot es una aplicación web orientada al sector editorial, desarrollada como proyecto final del Ciclo Formativo de Grado Superior en Desarrollo de Aplicaciones Multiplataforma (DAM).
 
 La aplicación combina una plataforma de información sobre servicios editoriales con una librería en línea y un sistema de administración que permite gestionar los recursos de la plataforma.
 
-2. Objetivos
+## 2. Objetivos
 
 Desarrollar una aplicación web funcional con arquitectura cliente-servidor.
 
@@ -14,7 +14,7 @@ Implementar una API REST conectada a una base de datos relacional.
 
 Facilitar la consulta y adquisición de libros.
 
-Gestionar usuarios, autores, categorías, libros y pedidos.
+Gestionar usuarios, autores, categorías, libros, pedidos y consultas de contacto.
 
 Implementar mecanismos de autenticación y autorización.
 
@@ -22,7 +22,7 @@ Garantizar la integridad de los pedidos y las existencias.
 
 Aplicar buenas prácticas de desarrollo, seguridad y mantenimiento.
 
-3. Tecnologías utilizadas
+## 3. Tecnologías utilizadas
 
 Frontend
 
@@ -60,6 +60,10 @@ Multer.
 
 Sharp.
 
+Nodemailer (backend principal).
+
+Ethereal Email (servicio SMTP de pruebas).
+
 Herramientas de desarrollo
 
 Visual Studio Code.
@@ -72,7 +76,7 @@ npm.
 
 Live Server.
 
-4. Funcionalidades
+## 4. Funcionalidades
 
 Área pública
 
@@ -90,7 +94,7 @@ Blog editorial.
 
 Preguntas frecuentes.
 
-Página de contacto.
+Página de contacto con formulario conectado a MariaDB, validación de datos y confirmación de envío.
 
 Información legal.
 
@@ -128,7 +132,11 @@ Gestión de pedidos.
 
 Gestión de portadas de libros.
 
-5. Arquitectura
+Gestión de consultas de contacto: listado, filtros, detalle y actualización de estados (pendiente, leída, respondida y archivada).
+
+Notificaciones automáticas de nuevas consultas mediante SMTP, sin incluir los datos personales del remitente.
+
+## 5. Arquitectura
 
 El proyecto utiliza una arquitectura cliente-servidor organizada en tres capas:
 
@@ -136,11 +144,13 @@ Presentación: interfaz web desarrollada con HTML, CSS y JavaScript.
 
 Lógica de negocio: API REST desarrollada con Node.js y Express.
 
-Persistencia: base de datos relacional MySQL.
+Persistencia: base de datos relacional MariaDB, compatible con MySQL.
+
+El backend principal incorpora un servicio independiente de correo (`backend/services/email.js`). Tras almacenar una consulta, inicia el envío asíncrono de la notificación. Un fallo SMTP no impide confirmar el almacenamiento.
 
 El frontend se comunica con el backend mediante peticiones HTTP y el intercambio de información en formato JSON.
 
-6. Estructura del proyecto
+## 6. Estructura del proyecto
 
 Ruta
 
@@ -186,9 +196,17 @@ README.md
 
 Documentación del proyecto
 
+`database/schema.sql`: estructura de la base de datos.
+
+`backend/services/email.js`: servicio SMTP.
+
+`backend/routes/contacto.js`: API de contacto.
+
+`admin/contacto.html` y `admin/js/admin-contacto.js`: gestión administrativa de consultas.
+
 Los dos backends disponen de rutas, middleware de autenticación, configuración de conexión a MySQL y almacenamiento de portadas.
 
-7. Entornos de trabajo
+## 7. Entornos de trabajo
 
 Configuración
 
@@ -220,15 +238,15 @@ Puerto MySQL
 
 3306
 
-La separación de entornos permite realizar pruebas sin alterar los datos de la base de datos principal.
+La separación de entornos permite realizar pruebas sin alterar los datos de la base de datos principal. El sistema de contacto y correo está implementado actualmente en el backend principal; no se ha trasladado al backend de pruebas.
 
-8. Requisitos previos
+## 8. Requisitos previos
 
 Para ejecutar el proyecto es necesario disponer de:
 
 Node.js y npm.
 
-Servidor MySQL.
+Servidor MariaDB o MySQL compatible.
 
 Las bases de datos correspondientes.
 
@@ -238,15 +256,17 @@ Un navegador web.
 
 Visual Studio Code con Live Server, o un servidor web equivalente correctamente configurado.
 
-9. Instalación y ejecución
+## 9. Instalación y ejecución
 
 Backend principal
 
 Desde la raíz del proyecto:
 
+```powershell
 cd backend
 npm install
 npm start
+```
 
 El servidor principal estará disponible en:
 
@@ -256,9 +276,11 @@ Backend de pruebas
 
 Desde la raíz del proyecto, en una terminal independiente:
 
+```powershell
 cd backend-test
 npm install
 npm start
+```
 
 El servidor de pruebas estará disponible en:
 
@@ -272,9 +294,9 @@ Dirección utilizada durante el desarrollo:
 
 http://127.0.0.1:5500
 
-10. Configuración de la base de datos
+## 10. Configuración de la base de datos
 
-El proyecto utiliza MySQL como sistema gestor de bases de datos.
+El entorno local utiliza MariaDB 10.4.32 y el controlador mysql2. En la instalación actual de Windows, MariaDB se ejecuta mediante el servicio automático `MariaDB_PuntoDidot` en el puerto 3306. Para phpMyAdmin se inicia Apache desde XAMPP, pero no se inicia MySQL desde su panel, ya que el servicio independiente utiliza la configuración recuperada.
 
 Se dispone de dos bases de datos independientes:
 
@@ -282,9 +304,9 @@ puntodidot: entorno principal.
 
 puntodidot_test: entorno de pruebas.
 
-10.1. Instalación de la estructura
+### 10.1. Instalación de la estructura
 
-El archivo database/schema.sql contiene la estructura de la base de datos, incluyendo las nueve tablas, claves primarias, claves foráneas, índices y restricciones.
+El archivo database/schema.sql contiene la estructura de la base de datos, incluyendo las diez tablas, claves primarias, claves foráneas, índices y restricciones.
 
 Para realizar una instalación nueva:
 
@@ -302,13 +324,17 @@ Ejecutar la importación.
 
 Repetir el procedimiento con una base de datos vacía llamada puntodidot_test si se desea utilizar el entorno de pruebas.
 
+La tabla `consultas_contacto` almacena las consultas, el consentimiento de privacidad, el estado y las fechas de creación y actualización. Incluye índices de estado y fecha y una restricción de aceptación de privacidad.
+
+La importación completa del esquema actualizado en una base vacía está pendiente de verificar.
+
 El archivo SQL contiene únicamente la estructura, sin registros de usuarios, libros, pedidos ni otros datos privados.
 
 Tras la instalación será necesario incorporar datos iniciales y configurar una cuenta de administración para utilizar todas las funcionalidades.
 
 No se debe importar este archivo sobre una base de datos existente que contenga información.
 
-10.2. Configuración de las variables de entorno
+### 10.2. Configuración de las variables de entorno
 
 Cada backend dispone de una plantilla de configuración:
 
@@ -348,9 +374,29 @@ JWT_SECRET
 
 Clave secreta para la autenticación JWT
 
+El backend principal requiere además las siguientes variables de correo:
+
+| Variable | Descripción |
+|---|---|
+| `SMTP_HOST` | Servidor SMTP; `smtp.ethereal.email` en pruebas |
+| `SMTP_PORT` | Puerto SMTP; `587` en pruebas |
+| `SMTP_SECURE` | `false` para STARTTLS en el puerto 587 |
+| `SMTP_USER` | Usuario SMTP ficticio |
+| `SMTP_PASS` | Contraseña SMTP |
+| `MAIL_FROM` | Nombre y dirección del remitente |
+| `MAIL_TO` | Dirección ficticia destinataria |
+
+Crear una cuenta de pruebas en https://ethereal.email/ y configurar sus credenciales en `backend/.env`. No utilizar el correo oficial hasta autorizar su activación. El servicio exige TLS.
+
+Para verificar la conexión desde `backend`:
+
+```powershell
+node -e "require('dotenv').config(); require('./services/email').verificarConexionSMTP().then(() => console.log('Conexion SMTP correcta')).catch(error => console.error(error.code || error.name))"
+```
+
 Se recomienda utilizar claves JWT independientes, aleatorias y seguras para cada entorno.
 
-10.3. Protección de la información privada
+### 10.3. Protección de la información privada
 
 Los archivos .env reales están excluidos del repositorio Git.
 
@@ -360,13 +406,13 @@ Las copias de seguridad completas de las bases de datos se almacenan fuera del r
 
 El archivo schema.sql está destinado exclusivamente a facilitar nuevas instalaciones del proyecto.
 
-11. Seguridad
+## 11. Seguridad
 
 La aplicación incorpora los siguientes mecanismos de seguridad:
 
 Autenticación mediante JWT.
 
-Cifrado irreversible de contraseñas mediante bcrypt.
+Hash de contraseñas mediante bcrypt.
 
 Autorización basada en roles.
 
@@ -410,7 +456,20 @@ Reversión de operaciones ante errores.
 
 Estas medidas contribuyen a mantener la integridad de los datos y evitar inconsistencias durante la creación de pedidos.
 
-12. Pruebas realizadas
+### Seguridad y API de contacto
+
+El formulario valida campos obligatorios, formato del correo, longitudes y aceptación de privacidad. La ruta pública limita los envíos a cinco peticiones por cada quince minutos. Las rutas administrativas requieren JWT válido y rol administrador. Las respuestas administrativas correctas incluyen `Cache-Control: no-store`.
+
+| Método | Ruta | Acceso |
+|---|---|---|
+| POST | `/api/contacto` | Público |
+| GET | `/api/contacto/admin` | Administrador; filtro opcional `?estado=...` |
+| GET | `/api/contacto/admin/:id` | Administrador |
+| PATCH | `/api/contacto/admin/:id/estado` | Administrador; cuerpo JSON con `estado` |
+
+La notificación contiene la referencia, fecha de notificación y estado inicial, no el nombre, correo ni mensaje del visitante.
+
+## 12. Pruebas realizadas
 
 Durante el desarrollo se han realizado pruebas de:
 
@@ -436,9 +495,11 @@ Integridad de los datos.
 
 Funcionamiento del panel de administración.
 
+También se han comprobado el envío del formulario, el rechazo de datos inválidos, la limitación de peticiones, los permisos administrativos, los filtros, el detalle, la persistencia de estados y la interfaz responsive. Se ha verificado la conexión SMTP, el envío y recepción en Ethereal, y el almacenamiento de una consulta pese a un fallo SMTP simulado.
+
 Las pruebas de seguridad de pedidos se han realizado principalmente en el entorno de pruebas antes de incorporar los cambios validados al backend principal.
 
-13. Control de versiones
+## 13. Control de versiones
 
 El proyecto utiliza Git para gestionar el historial de cambios.
 
@@ -456,19 +517,21 @@ Directorios node_modules.
 
 Directorios de copias de seguridad.
 
-14. Copias de seguridad
+## 14. Copias de seguridad
 
 Se mantienen copias de seguridad del código y exportaciones SQL de ambas bases de datos.
 
-Las exportaciones de MySQL se almacenan fuera del repositorio Git para proteger la información privada.
+Las exportaciones de MySQL se almacenan fuera del repositorio Git para proteger la información privada. La copia del 29 de noviembre de 2026 es anterior al desarrollo del sistema de contacto y correo. Está pendiente actualizar las copias con los cambios recientes. Las copias completas y las credenciales deben mantenerse con acceso restringido.
 
-15. Estado del proyecto
+## 15. Estado del proyecto
 
 La aplicación dispone de un frontend funcional, un backend principal, un entorno independiente de pruebas, una base de datos relacional y un panel de administración.
 
-El proyecto se encuentra en la fase final de documentación y preparación para su entrega.
+El proyecto se encuentra en la fase final de documentación y preparación para su entrega. El formulario y la gestión administrativa de consultas funcionan en el backend principal. Las notificaciones utilizan Ethereal, no el buzón oficial.
 
-16. Contexto académico
+Limitaciones actuales: no existe una cola persistente ni reintentos automáticos de correo; marcar una consulta como respondida no envía una respuesta al visitante. La importación completa del esquema actualizado y la revisión general de dependencias están pendientes. Las pruebas realizadas no constituyen una auditoría exhaustiva de seguridad.
+
+## 16. Contexto académico
 
 Proyecto: Punto Didot.
 

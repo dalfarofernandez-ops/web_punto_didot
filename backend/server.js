@@ -12,6 +12,7 @@ const resenasRouter = require('./routes/resenas');
 const usuariosRouter = require('./routes/usuarios');
 const pedidosRouter = require('./routes/pedidos');
 const lineasPedidoRouter = require('./routes/lineas-pedido');
+const contactoRouter = require('./routes/contacto');
 
 const app = express();
 
@@ -69,6 +70,7 @@ app.use('/api/resenas', resenasRouter);
 app.use('/api/usuarios', usuariosRouter);
 app.use('/api/pedidos', pedidosRouter);
 app.use('/api/lineas-pedido', lineasPedidoRouter);
+app.use('/api/contacto', contactoRouter);
 
 app.get('/', (req, res) => {
     res.send('Punto Didot Backend funcionando correctamente');

@@ -211,6 +211,186 @@
 }
 
 
+/* ==========================================================
+   PLANES EDITORIALES · MEJORAS VISUALES
+   ========================================================== */
+
+.plans-section > .section-eyebrow{
+  text-align:center;
+  justify-content:center;
+}
+
+.plans-section > .section-title{
+  max-width:1100px;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+}
+
+.plans-section > .section-subtitle{
+  max-width:850px;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+}
+
+.plans-grid{
+  max-width:1500px;
+  margin:70px auto 0;
+  gap:30px;
+  align-items:stretch;
+}
+
+.plans-section .plan-card{
+  position:relative;
+  padding:42px 32px;
+
+  border:1px solid var(--dorado);
+  border-radius:24px;
+
+  box-shadow:0 8px 24px rgba(15,27,45,.06);
+}
+
+.plans-section .plan-card:hover{
+  transform:none;
+  border-color:var(--dorado);
+}
+
+.plans-section .plan-card.featured{
+  background:var(--noche2);
+  border:2px solid var(--dorado);
+  box-shadow:0 12px 32px rgba(15,27,45,.15);
+}
+
+.plans-section .plan-badge{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translate(-50%,-50%);
+
+  display:block;
+  padding:8px 24px;
+
+  background:var(--dorado);
+  color:var(--noche);
+
+  border-radius:30px;
+
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.plans-section .plan-name{
+  margin-bottom:18px;
+
+  color:var(--dorado);
+
+  font-size:.95rem;
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  text-align:center;
+}
+
+.plans-section .plan-price{
+  margin-bottom:20px;
+
+  font-size:clamp(2.8rem,4vw,3.6rem);
+  text-align:center;
+}
+
+.plans-section .plan-desc{
+  min-height:85px;
+  padding-bottom:24px;
+  margin-bottom:28px;
+
+  text-align:center;
+  line-height:1.8;
+
+  border-bottom:1px solid rgba(201,168,76,.35);
+}
+
+.plans-section .plan-features{
+  gap:18px;
+}
+
+.plans-section .plan-features li.disabled{
+  opacity:.65;
+}
+
+.plans-section .plan-card.featured .plan-features li.disabled{
+  color:rgba(245,240,232,.85);
+}
+
+.plans-section .plan-cta{
+  padding:16px 12px;
+  border-radius:12px;
+  font-weight:600;
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:1024px){
+
+  .plans-section .plans-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:40px 24px;
+  }
+
+  .plans-section .plan-card:last-child{
+    grid-column:1 / -1;
+    width:100%;
+    max-width:500px;
+    justify-self:center;
+  }
+
+}
+
+@media(max-width:700px){
+
+  .plans-section .plans-grid{
+    grid-template-columns:1fr;
+    max-width:500px;
+    gap:40px;
+  }
+
+  .plans-section .plan-card{
+    padding:36px 24px;
+  }
+
+  .plans-section .plan-desc{
+    min-height:0;
+  }
+
+}
+
+
+/* ==========================================================
+   PLANES EDITORIALES · IVA INCLUIDO
+   ========================================================== */
+
+.plans-section .plan-price{
+  margin-bottom:6px;
+}
+
+.plans-section .plan-tax{
+  margin:0 0 24px;
+
+  color:var(--gris);
+
+  font-size:.85rem;
+  font-weight:400;
+  text-align:center;
+}
+
+.plans-section .plan-card.featured .plan-tax{
+  color:rgba(245,240,232,.75);
+}
+
 
 /* ==========================================================================
    SERVICIOS A LA CARTA
@@ -220,40 +400,71 @@
   background:var(--blanco);
 }
 
+.alacarte-section > .section-eyebrow{
+  text-align:center;
+  justify-content:center;
+}
+
+.alacarte-section > .section-title{
+  text-align:center;
+  max-width:1100px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.alacarte-section > .section-subtitle{
+  text-align:center;
+  max-width:800px;
+  margin-left:auto;
+  margin-right:auto;
+}
 
 .alacarte-table{
   width:100%;
+  max-width:1400px;
 
-  margin-top:var(--space-4xl);
+  margin:50px auto 0;
 
-  border-collapse:collapse;
+  border-collapse:separate;
+  border-spacing:0;
+
+  border:1px solid var(--dorado);
+  border-radius:20px;
+
+  overflow:hidden;
+
+  box-shadow:0 8px 24px rgba(15,27,45,.06);
 }
-
 
 .alacarte-table th,
 .alacarte-table td{
-  padding:18px var(--space-md);
-
-  border-bottom:1px solid rgba(15,27,45,.08);
-
+  padding:24px 28px;
   text-align:left;
 }
 
-
 .alacarte-table th{
-  color:var(--gris);
+  background:var(--noche2);
+  color:var(--crema);
 
-  font-size:.72rem;
-  font-weight:700;
+  font-size:.8rem;
+  font-weight:600;
   letter-spacing:.1em;
   text-transform:uppercase;
 }
 
-
-.alacarte-table td:first-child{
-  font-weight:500;
+.alacarte-table td{
+  border-bottom:1px solid rgba(201,168,76,.20);
+  line-height:1.7;
 }
 
+.alacarte-table td:first-child{
+  color:var(--texto);
+  font-weight:600;
+}
+
+.alacarte-table td:nth-child(2){
+  color:var(--gris);
+}
 
 .alacarte-table td:last-child,
 .alacarte-table th:last-child{
@@ -261,22 +472,53 @@
   white-space:nowrap;
 }
 
-
-.alacarte-table tbody tr{
-  transition:background .2s ease;
+.alacarte-table tbody tr:nth-child(even){
+  background:rgba(201,168,76,.06);
 }
 
-
-.alacarte-table tbody tr:hover{
-  background:rgba(201,168,76,.05);
+.alacarte-table tbody tr:last-child td{
+  border-bottom:none;
 }
-
 
 .alacarte-price{
-  color:var(--dorado);
+  color:#927020;
 
   font-family:"Playfair Display",serif;
+  font-size:1.35rem;
   font-weight:700;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+  .alacarte-table th,
+  .alacarte-table td{
+    padding:18px 14px;
+  }
+
+  .alacarte-table td{
+    font-size:.85rem;
+    overflow-wrap:anywhere;
+  }
+
+  .alacarte-table th{
+    font-size:.7rem;
+  }
+
+  .alacarte-table .alacarte-price{
+    font-size:1.1rem;
+  }
+
+}
+
+@media(max-width:480px){
+
+  .alacarte-table th,
+  .alacarte-table td{
+    padding:12px 8px;
+  }
+
 }
 
 
@@ -287,12 +529,10 @@
 
 .guarantee-section{
   position:relative;
-
   overflow:hidden;
 
   background:var(--noche2);
 }
-
 
 .guarantee-section::before{
   content:"";
@@ -310,48 +550,256 @@
   pointer-events:none;
 }
 
+/* ENCABEZADO */
 
 .guarantee-section .section-eyebrow,
-.guarantee-section .section-title{
-  position:relative;
-  z-index:1;
-
-  color:var(--crema);
-}
-
-
+.guarantee-section .section-title,
 .guarantee-section .section-subtitle{
   position:relative;
   z-index:1;
 
-  color:rgba(245,240,232,.6);
+  text-align:center;
+
+  margin-left:auto;
+  margin-right:auto;
 }
 
+.guarantee-section .section-eyebrow{
+  color:var(--dorado);
+  justify-content:center;
+}
+
+.guarantee-section .section-eyebrow::before{
+  background:var(--dorado);
+}
+
+.guarantee-section .section-title{
+  color:var(--crema);
+  max-width:1100px;
+}
+
+.guarantee-section .section-subtitle{
+  color:rgba(245,240,232,.75);
+  max-width:850px;
+}
+
+/* DISTRIBUCIÓN */
 
 .guarantee-grid{
   position:relative;
   z-index:1;
 
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
 
-  gap:var(--space-xl);
+  gap:28px;
 
-  margin-top:var(--space-4xl);
+  max-width:1400px;
+  margin:50px auto 0;
 }
 
-/* ==========================================================
-   GARANTÍAS · TARIFAS
-   ========================================================== */
+/* TARJETAS */
 
-.guarantee-section .guarantee-card {
-  background: var(--noche);
+.guarantee-section .guarantee-card{
+  display:flex;
+  flex-direction:column;
+
+  padding:32px;
+
+  background:rgba(245,240,232,.04);
+
+  border:1px solid rgba(201,168,76,.65);
+  border-radius:var(--radius-lg);
+
+  box-shadow:none;
+  text-align:left;
 }
 
-.guarantee-section .guarantee-card h3 {
-  color: var(--crema);
+.guarantee-section .guarantee-card:hover{
+  transform:none;
+  box-shadow:none;
+  border-color:rgba(201,168,76,.65);
 }
 
-.guarantee-section .guarantee-card p {
-  color: rgba(245, 240, 232, 0.72);
+/* ICONOS */
+
+.guarantee-section .guarantee-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  width:64px;
+  height:64px;
+
+  margin-bottom:24px;
+
+  background:rgba(201,168,76,.08);
+
+  border:1px solid rgba(201,168,76,.25);
+  border-radius:14px;
+}
+
+.guarantee-section .guarantee-icon svg{
+  width:30px;
+  height:30px;
+
+  stroke:var(--dorado);
+}
+
+/* TEXTOS */
+
+.guarantee-section .guarantee-card h3{
+  margin-bottom:14px;
+
+  color:var(--crema);
+
+  font-family:"Playfair Display",serif;
+  font-size:1.4rem;
+  font-weight:700;
+  line-height:1.3;
+}
+
+.guarantee-section .guarantee-card p{
+  color:rgba(245,240,232,.75);
+
+  font-size:.95rem;
+  line-height:1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1024px){
+
+  .guarantee-grid{
+    gap:20px;
+  }
+
+  .guarantee-section .guarantee-card{
+    padding:24px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .guarantee-grid{
+    grid-template-columns:1fr;
+    max-width:600px;
+    margin-top:36px;
+  }
+
+}
+
+/* ==========================================================================
+   PREGUNTAS FRECUENTES SOBRE TARIFAS
+   ========================================================================== */
+
+.pricing-faq-section{
+  background:var(--crema);
+}
+
+/* ENCABEZADO */
+
+.pricing-faq-section .section-eyebrow{
+  color:var(--dorado);
+  text-align:center;
+  justify-content:center;
+}
+
+.pricing-faq-section .section-title{
+  max-width:1200px;
+
+  margin-left:auto;
+  margin-right:auto;
+
+  text-align:center;
+}
+
+/* DISTRIBUCIÓN */
+
+.pricing-faq-section .pricing-faq-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  gap:28px;
+
+  width:100%;
+  max-width:1400px;
+
+  margin:50px auto 0;
+}
+
+/* TARJETAS */
+
+.pricing-faq-section .pricing-faq-item{
+  display:flex;
+  flex-direction:column;
+
+  padding:36px;
+
+  background:var(--blanco);
+
+  border:1px solid rgba(201,168,76,.65);
+  border-radius:var(--radius-lg);
+
+  box-shadow:0 8px 24px rgba(15,27,45,.05);
+
+  text-align:left;
+}
+
+/* PREGUNTAS */
+
+.pricing-faq-section .pricing-faq-item h4{
+  margin:0 0 18px;
+
+  color:var(--texto);
+
+  font-family:"Playfair Display",serif;
+  font-size:1.4rem;
+  font-weight:700;
+  line-height:1.4;
+}
+
+/* RESPUESTAS */
+
+.pricing-faq-section .pricing-faq-item p{
+  margin:0;
+
+  color:var(--gris);
+
+  font-size:.95rem;
+  line-height:1.8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1024px){
+
+  .pricing-faq-section .pricing-faq-list{
+    gap:20px;
+  }
+
+  .pricing-faq-section .pricing-faq-item{
+    padding:28px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  .pricing-faq-section .pricing-faq-list{
+    grid-template-columns:1fr;
+
+    max-width:600px;
+    margin-top:36px;
+  }
+
+  .pricing-faq-section .pricing-faq-item{
+    padding:24px;
+  }
+
+  .pricing-faq-section .pricing-faq-item h4{
+    font-size:1.25rem;
+  }
+
 }

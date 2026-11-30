@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="robots"
+        content="noindex, nofollow"
+    >
+
+    <title>
+        Consultas | Panel de administración | Punto Didot
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/admin.css"
+    >
+
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+
+                <p>
+                    Punto Didot
+                </p>
+
+                <span>
+                    Administración
+                </span>
+
+            </div>
+
+
+            <nav
+                class="admin-nav"
+                aria-label="Navegación de administración"
+            >
+
+                <a href="index.html">
+                    Dashboard
+                </a>
+
+                <a href="libros.html">
+                    Libros
+                </a>
+
+                <a href="autores.html">
+                    Autores
+                </a>
+
+                <a href="categorias.html">
+                    Categorías
+                </a>
+
+                <a href="usuarios.html">
+                    Usuarios
+                </a>
+
+                <a href="pedidos.html">
+                    Pedidos
+                </a>
+
+                <a
+                    href="contacto.html"
+                    class="active"
+                    aria-current="page"
+                >
+                    Consultas
+                </a>
+
+            </nav>
+
+
+            <div class="admin-sidebar-footer">
+
+                <a href="../index.html">
+                    Volver a la web
+                </a>
+
+                <button
+                    type="button"
+                    id="adminLogout"
+                >
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <main class="admin-main">
+
+            <header class="admin-header">
+
+                <div>
+
+                    <p class="admin-eyebrow">
+                        Administración
+                    </p>
+
+                    <h1>
+                        Consultas
+                    </h1>
+
+                </div>
+
+            </header>
+
+
+            <section
+                class="admin-content"
+                aria-labelledby="contactSectionTitle"
+            >
+
+                <div class="admin-page-intro">
+
+                    <div>
+
+                        <h2 id="contactSectionTitle">
+                            Consultas recibidas
+                        </h2>
+
+                        <p>
+                            Consulta y gestiona los mensajes
+                            recibidos a través del formulario
+                            de contacto de Punto Didot.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FILTROS DE CONSULTAS -->
+
+                <div class="admin-contact-toolbar">
+
+                    <div class="admin-contact-filter">
+
+                        <label for="contactStatusFilter">
+                            Estado:
+                        </label>
+
+                        <select
+                            id="contactStatusFilter"
+                            class="admin-order-status"
+                            disabled
+                        >
+
+                            <option value="">
+                                Todas las consultas
+                            </option>
+
+                            <option value="pendiente">
+                                Pendientes
+                            </option>
+
+                            <option value="leida">
+                                Leídas
+                            </option>
+
+                            <option value="respondida">
+                                Respondidas
+                            </option>
+
+                            <option value="archivada">
+                                Archivadas
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="refreshContacts"
+                        class="btn-secondary"
+                        disabled
+                    >
+                        Actualizar
+                    </button>
+
+                </div>
+
+
+                <!-- CONTADOR DE RESULTADOS -->
+
+                <p
+                    id="contactResultsCount"
+                    class="admin-contact-count"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+
+                <!-- MENSAJES DE ERROR -->
+
+                <p
+                    id="contactError"
+                    class="admin-error"
+                    role="alert"
+                    hidden
+                ></p>
+
+
+                <!-- LISTADO DE CONSULTAS -->
+
+                <div
+                    id="adminContacts"
+                    aria-busy="true"
+                >
+
+                    <p
+                        class="admin-empty"
+                        role="status"
+                    >
+                        Cargando consultas...
+                    </p>
+
+                </div>
+
+
+                <!-- AVISO SIN JAVASCRIPT -->
+
+                <noscript>
+
+                    <p class="admin-error">
+                        Debes activar JavaScript para gestionar
+                        las consultas de contacto.
+                    </p>
+
+                </noscript>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script
+        type="module"
+        src="js/admin-contacto.js"
+    ></script>
+
+</body>
+
+</html>

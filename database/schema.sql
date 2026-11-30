@@ -155,6 +155,30 @@ CREATE TABLE `usuarios` (
   `activo` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `consultas_contacto`
+--
+
+CREATE TABLE `consultas_contacto` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(150) NOT NULL,
+  `email` varchar(254) NOT NULL,
+  `telefono` varchar(30) DEFAULT NULL,
+  `genero` varchar(100) DEFAULT NULL,
+  `asunto` varchar(200) NOT NULL,
+  `mensaje` text NOT NULL,
+  `privacidad_aceptada` tinyint(1) NOT NULL DEFAULT 0,
+  `estado` enum('pendiente','leida','respondida','archivada') NOT NULL DEFAULT 'pendiente',
+  `fecha_creacion` datetime NOT NULL DEFAULT current_timestamp(),
+  `fecha_actualizacion` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_estado` (`estado`),
+  KEY `idx_fecha_creacion` (`fecha_creacion`),
+  CONSTRAINT `chk_contacto_privacidad` CHECK (`privacidad_aceptada` = 1)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 --
 -- Índices para tablas volcadas
 --

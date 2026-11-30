@@ -135,7 +135,7 @@
                 </p>
 
                 <h1 class="hero-title">
-                    Preguntas frecuentes sobre<br>
+                    Preguntas frecuentes sobre
                     <em>publicar un libro</em>
                 </h1>
 
@@ -168,43 +168,27 @@
             </div>
 
 
-            <!-- ANIMACIÓN DE PREGUNTAS FRECUENTES -->
-            <div id="heroAnim" 
-                 class="hero-anim reveal" 
-                 data-animation="loop"
-                 role="img" 
-                 aria-label="Animación editorial de preguntas frecuentes">
+            <!-- ANIMACIÓN WEBP DE PREGUNTAS FRECUENTES -->
 
-                <img src="assets/img/frames/interrogacion/frame_00.png" class="frame is-active" alt="" loading="eager">
-                <img src="assets/img/frames/interrogacion/frame_01.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_02.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_03.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_04.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_05.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_06.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_07.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_08.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_09.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_10.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_11.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_12.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_13.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_14.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_15.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_16.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_17.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_18.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_19.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_20.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_21.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_22.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_23.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_24.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_25.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_26.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_27.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_28.png" class="frame" alt="" loading="lazy">
-                <img src="assets/img/frames/interrogacion/frame_29.png" class="frame" alt="" loading="lazy">
+            <div class="hero-anim reveal">
+
+                <picture>
+
+                    <source
+                        media="(prefers-reduced-motion: reduce)"
+                        srcset="assets/img/frames/faq/faq-estatico.webp"
+                    >
+
+                    <img
+                        src="assets/img/frames/faq/faq-animado.webp"
+                        class="hero-logo-webp"
+                        alt="Signo de interrogación dorado rodeado de pequeñas interrogaciones y estelas luminosas"
+                        width="480"
+                        height="480"
+                        loading="eager"
+                    >
+
+                </picture>
 
             </div>
 
@@ -213,46 +197,154 @@
     </section>
 
   <!-- ÍNDICE DE PREGUNTAS -->
-  <section class="faq-index reveal" id="faq-categories">
-      <div class="section-intro">
-          <p class="section-eyebrow">
-              Encuentra tu respuesta
-          </p>
-          <h2 class="section-title">
-              Explora nuestras preguntas frecuentes por categorías
-          </h2>
-          <p class="section-subtitle">
-              Selecciona el tema que más te interese y accede directamente a las preguntas relacionadas con la publicación de tu libro.
-          </p>
-      </div>
-      <div class="faq-index-grid">
-          <a href="#derechos" class="faq-index-card">
-              <span>📖</span>
-              <h3>Derechos de autor</h3>
-          </a>
-          <a href="#proceso" class="faq-index-card">
-              <span>⚙️</span>
-              <h3>Proceso editorial</h3>
-          </a>
-          <a href="#tarifas-faq" class="faq-index-card">
-              <span>💶</span>
-              <h3>Tarifas y pagos</h3>
-          </a>
-          <a href="#distribucion" class="faq-index-card">
-              <span>🌍</span>
-              <h3>Distribución y ventas</h3>
-          </a>
-          <a href="#manuscrito" class="faq-index-card">
-              <span>✍️</span>
-              <h3>Tu manuscrito</h3>
-          </a>
-      </div>
-  </section>
+    <section class="faq-index reveal" id="faq-categories">
+
+        <div class="section-intro">
+
+            <p class="section-eyebrow">
+                Encuentra tu respuesta
+            </p>
+
+            <h2 class="section-title">
+                Explora nuestras preguntas frecuentes por categorías
+            </h2>
+
+            <p class="section-subtitle">
+                Selecciona el tema que más te interese y accede
+                directamente a las preguntas relacionadas con
+                la publicación de tu libro.
+            </p>
+
+        </div>
+
+        <div class="faq-index-grid">
+
+            <!-- DERECHOS DE AUTOR -->
+            <a href="#derechos" class="faq-index-card">
+
+                <span class="faq-index-icon">
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M12 7C9 4 5 4 2 5v15c3-1 7-1 10 2"/>
+                        <path d="M12 7c3-3 7-3 10-2v15c-3-1-7-1-10 2"/>
+                        <path d="M12 7v15"/>
+                    </svg>
+                </span>
+
+                <h3>Derechos de autor</h3>
+
+            </a>
+
+            <!-- PROCESO EDITORIAL -->
+            <a href="#proceso" class="faq-index-card">
+
+                <span class="faq-index-icon">
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M12 2l2 3 3.5-.5 1 3.5 3 2-1.5 3.5
+                                1.5 3.5-3 2-1 3.5-3.5-.5-2 3-2-3
+                                -3.5.5-1-3.5-3-2 1.5-3.5L2.5 10
+                                l3-2 1-3.5L10 5z"
+                            transform="translate(0 1) scale(1 .88)"/>
+                        <circle cx="12" cy="12" r="3.5"/>
+                    </svg>
+                </span>
+
+                <h3>Proceso editorial</h3>
+
+            </a>
+
+            <!-- TARIFAS Y PAGOS -->
+            <a href="#tarifas-faq" class="faq-index-card">
+
+                <span class="faq-index-icon">
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="15" rx="2"/>
+                        <path d="M3 9V5l14-3v3"/>
+                        <path d="M21 11h-6a2 2 0 0 0 0 4h6"/>
+                        <circle cx="16" cy="13" r=".5"/>
+                    </svg>
+                </span>
+
+                <h3>Tarifas y pagos</h3>
+
+            </a>
+
+            <!-- DISTRIBUCIÓN Y VENTAS -->
+            <a href="#distribucion" class="faq-index-card">
+
+                <span class="faq-index-icon">
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"/>
+                        <ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+                        <path d="M2 12h20"/>
+                        <path d="M4.5 6h15"/>
+                        <path d="M4.5 18h15"/>
+                    </svg>
+                </span>
+
+                <h3>Distribución y ventas</h3>
+
+            </a>
+
+            <!-- TU MANUSCRITO -->
+            <a href="#manuscrito" class="faq-index-card">
+
+                <span class="faq-index-icon">
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M12 20h9"/>
+                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3
+                                L7 19l-4 1 1-4Z"/>
+                        <path d="M14 6l3 3"/>
+                    </svg>
+                </span>
+
+                <h3>Tu manuscrito</h3>
+
+            </a>
+
+        </div>
+
+    </section>
 
   <!-- BUSCADOR -->
   <section class="faq-search-section" aria-label="Buscar en preguntas frecuentes">
-    <p class="section-eyebrow">Encuentra tu respuesta</p>
+    <p class="section-eyebrow">Resuelve tus dudas</p>
+
     <h2 class="section-title">¿Qué quieres saber?</h2>
+
+    <p class="section-subtitle">
+        Busca una pregunta concreta o explora las categorías
+        para encontrar la información que necesitas.
+    </p>
     <div class="faq-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input type="text" id="faqSearch" placeholder="Busca una pregunta: ISBN, derechos, distribución, tarifas..." aria-label="Buscar pregunta" />
@@ -299,7 +391,7 @@
         </div>
 
         <div class="faq-item reveal" id="faq-retirar">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-retirar">
                 ¿Puedo retirar mi libro de la venta cuando lo desee?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -308,7 +400,7 @@
                     </svg>
                 </span>
             </button>
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-retirar">
                 <div class="faq-answer-inner">
                     Sí. Puedes solicitar la retirada de tu obra cuando lo desees. Nuestro modelo editorial no establece permanencias ni limita tus decisiones sobre el futuro de tu libro.
                 </div>
@@ -316,7 +408,7 @@
         </div>
 
         <div class="faq-item reveal" id="faq-otra-editorial">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-otra-editorial">
                 ¿Podría publicar mi libro con otra editorial en el futuro?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -325,7 +417,7 @@
                     </svg>
                 </span>
             </button>
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-otra-editorial">
                 <div class="faq-answer-inner">
                     Por supuesto. Como mantienes todos los derechos sobre tu obra, puedes publicarla posteriormente con otra editorial, distribuirla por tu cuenta o realizar nuevas ediciones cuando lo consideres oportuno.
                 </div>
@@ -333,7 +425,7 @@
         </div>
 
         <div class="faq-item reveal" id="faq-isbn">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-isbn">
                 ¿El libro tendrá ISBN?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -342,7 +434,7 @@
                     </svg>
                 </span>
             </button>
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-isbn">
                 <div class="faq-answer-inner">
                     Sí. Cuando el servicio contratado lo incluye, gestionamos el ISBN, el depósito legal y todos los trámites editoriales necesarios para que tu libro pueda publicarse y distribuirse correctamente.
                     Puedes consultar todo lo que incluye cada plan en nuestra página de
@@ -372,7 +464,7 @@
 
         <div class="faq-item reveal" id="faq-plazo">
 
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-plazo">
                 ¿Cuánto tiempo suele tardar todo el proceso de publicación?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -382,7 +474,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-plazo">
                 <div class="faq-answer-inner">
                     El plazo habitual oscila entre <strong>seis y ocho semanas</strong>, aunque puede variar según la extensión del manuscrito y los servicios contratados. Desde el primer día conocerás el calendario previsto para cada fase.
                     Puedes ver todas las etapas en nuestra página sobre el
@@ -394,7 +486,7 @@
 
         <div class="faq-item reveal" id="faq-aprobacion">
 
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-aprobacion">
                 ¿Puedo revisar y aprobar cada fase antes de continuar?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -404,7 +496,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-aprobacion">
                 <div class="faq-answer-inner">
                     Sí. Antes de avanzar a la siguiente etapa revisamos contigo cada fase del proyecto: corrección, diseño de portada, maquetación y preparación para la publicación. No continuamos hasta que des tu aprobación.
                 </div>
@@ -414,7 +506,7 @@
 
         <div class="faq-item reveal" id="faq-portada">
 
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-portada">
                 ¿Quién decide el diseño final de la portada?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -424,7 +516,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-portada">
                 <div class="faq-answer-inner">
                     Tú tienes siempre la última palabra. Nuestro equipo desarrolla propuestas profesionales y trabaja contigo hasta conseguir una portada que represente fielmente tu libro y conecte con sus futuros lectores.
                 </div>
@@ -434,7 +526,7 @@
 
         <div class="faq-item reveal" id="faq-revisiones">
 
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-revisiones">
                 ¿Qué ocurre si quiero modificar una propuesta de diseño?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -444,7 +536,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-revisiones">
                 <div class="faq-answer-inner">
                     Todos nuestros planes incluyen revisiones sobre los elementos creativos contratados. El objetivo es que el resultado final refleje exactamente la identidad de tu obra.
                 </div>
@@ -454,7 +546,7 @@
 
         <div class="faq-item reveal" id="faq-materiales">
 
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-materiales">
                 ¿Puedo aportar una portada o materiales propios?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -464,7 +556,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-materiales">
                 <div class="faq-answer-inner">
                     Sí. Si ya dispones de ilustraciones, fotografías, una portada o cualquier otro material gráfico, podemos revisarlo y adaptarlo para cumplir los requisitos técnicos de impresión y distribución.
                     También puedes consultar todos nuestros
@@ -496,7 +588,7 @@
         </h3>
 
         <div class="faq-item reveal" id="faq-pago">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-pago">
                 ¿Tengo que pagar todo el importe al comenzar el proyecto?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -506,7 +598,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-pago">
                 <div class="faq-answer-inner">
                     No. El pago se organiza por fases conforme avanza el proyecto editorial. Así solo abonas cada etapa cuando la anterior ha sido completada y aprobada, ofreciendo mayor seguridad y transparencia durante todo el proceso.
                 </div>
@@ -514,7 +606,7 @@
         </div>
 
         <div class="faq-item reveal" id="faq-iva">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-iva">
                 ¿Las tarifas publicadas incluyen impuestos?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -524,15 +616,15 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-iva">
                 <div class="faq-answer-inner">
-                    Los importes publicados en la web se muestran antes de impuestos. Antes de comenzar recibirás un presupuesto detallado donde aparecerán todos los conceptos desglosados y el importe final.
+                    Todos los precios publicados en la web incluyen el IVA correspondiente. Antes de comenzar recibirás un presupuesto detallado donde aparecerán todos los conceptos desglosados y el importe final, sin cargos ocultos ni sorpresas.
                 </div>
             </div>
         </div>
 
         <div class="faq-item reveal" id="faq-costes">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-costes">
                 ¿Existen cuotas o costes después de la publicación?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -542,7 +634,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-costes">
                 <div class="faq-answer-inner">
                     No. Una vez finalizado el proceso editorial no tendrás cuotas periódicas por mantener publicado tu libro. Solo contratarás nuevos servicios si decides ampliar, actualizar o promocionar tu proyecto en el futuro.
                 </div>
@@ -550,7 +642,7 @@
         </div>
 
         <div class="faq-item reveal" id="faq-presupuesto">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-presupuesto">
                 ¿Puedo solicitar un presupuesto sin compromiso?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -560,7 +652,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-presupuesto">
                 <div class="faq-answer-inner">
                     Sí. Estudiaremos tu manuscrito y prepararemos un presupuesto personalizado, sin coste y sin ningún compromiso. Solo te propondremos los servicios que realmente necesite tu obra.
                 </div>
@@ -568,7 +660,7 @@
         </div>
 
         <div class="faq-item reveal" id="faq-precio-libro">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-precio-libro">
                 ¿Cuánto cuesta publicar un libro?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -578,7 +670,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-precio-libro">
                 <div class="faq-answer-inner">
                     El coste depende de factores como la extensión del manuscrito, el tipo de corrección, el diseño de portada, la maquetación o la estrategia de publicación. Por eso ofrecemos diferentes planes editoriales y presupuestos personalizados adaptados a cada autor.
                     Puedes consultar nuestros
@@ -610,7 +702,7 @@
         </h3>
 
         <div class="faq-item reveal" id="faq-distribucion">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-distribucion">
                 ¿Dónde podrá comprarse mi libro?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -620,7 +712,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-distribucion">
                 <div class="faq-answer-inner">
                     Dependiendo del plan contratado, tu libro podrá estar disponible en las principales plataformas de venta online y mediante impresión bajo demanda. Te explicamos cada etapa del proceso en nuestra página sobre
                     <a href="funcionamiento.html">cómo funciona la publicación</a>.
@@ -629,7 +721,7 @@
         </div>
 
         <div class="faq-item reveal" id="faq-librerias">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-librerias">
                 ¿Mi libro podrá llegar a librerías físicas?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -639,7 +731,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-librerias">
                 <div class="faq-answer-inner">
                     Sí. Si eliges distribución en papel, cualquier librería podrá solicitar ejemplares a través de nuestros canales de distribución. La disponibilidad dependerá de los servicios editoriales contratados.
                 </div>
@@ -647,7 +739,7 @@
         </div>
 
         <div class="faq-item reveal" id="faq-ejemplares">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-ejemplares">
                 ¿Puedo comprar ejemplares para venderlos personalmente?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -657,7 +749,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-ejemplares">
                 <div class="faq-answer-inner">
                     Sí. Puedes adquirir ejemplares para presentaciones, firmas, ferias del libro o venta directa. Como autor tendrás acceso a condiciones especiales para pedidos de ejemplares.
                 </div>
@@ -665,7 +757,7 @@
         </div>
 
         <div class="faq-item reveal" id="faq-regalias">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-regalias">
                 ¿Cómo recibiré los ingresos generados por las ventas?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -675,7 +767,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-regalias">
                 <div class="faq-answer-inner">
                     Recibirás las liquidaciones según los plazos establecidos por las plataformas de distribución. En todo momento conocerás las ventas de tu obra con total transparencia.
                 </div>
@@ -683,7 +775,7 @@
         </div>
 
         <div class="faq-item reveal" id="faq-promocion">
-            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
+            <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-promocion">
                 ¿PuntoDidot también puede ayudarme a promocionar mi libro?
                 <span class="faq-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -693,7 +785,7 @@
                 </span>
             </button>
 
-            <div class="faq-answer" id="answer-derechos">
+            <div class="faq-answer" id="answer-promocion">
                 <div class="faq-answer-inner">
                     Sí. Además de la publicación, ofrecemos servicios de promoción editorial, marketing para escritores y lanzamiento de libros adaptados a cada proyecto.
                     Puedes conocerlos en nuestra página de

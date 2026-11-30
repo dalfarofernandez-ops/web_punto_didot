@@ -201,6 +201,19 @@
   margin-right:4%;
 }
 
+/* ==========================================================================
+   ALINEACIÓN COMÚN DE ANIMACIONES
+   ========================================================================== */
+
+@media (min-width: 1025px) {
+
+  .page-hero .hero-grid > .hero-anim,
+  .page-hero .hero-grid > .hero-anim-logo {
+    align-self: flex-start;
+    margin-top: 100px;
+  }
+
+}
 
 
 /* ==========================================================================
@@ -230,6 +243,64 @@
 .hero-anim img.is-visible-once{
   opacity:1;
   transition:none;
+}
+
+/* ==========================================================================
+   ANIMACIÓN WEBP
+   ========================================================================== */
+
+.hero-anim picture,
+.hero-anim-logo picture{
+  display:block;
+  width:100%;
+  height:100%;
+}
+
+.hero-anim img.hero-logo-webp,
+.hero-anim-logo img.hero-logo-webp{
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  object-fit:contain;
+
+  opacity:1;
+
+  transition:none;
+}
+
+/* ==========================================================================
+   LOGOTIPO PANORÁMICO DE INDEX
+   ========================================================================== */
+
+.hero-anim-logo.hero-anim-didot {
+  flex: 0 1 750px;
+  max-width: 750px;
+  aspect-ratio: 16 / 9;
+  margin-right: 2%;
+  background: #060e1b;
+}
+
+.hero-anim-logo.hero-anim-didot img.hero-logo-webp {
+  object-fit: contain;
+  transform: translateX(10%) scale(1.65);
+  transform-origin: right center;
+}
+
+/* ==========================================================================
+   ANIMACIÓN DE MONEDA - TARIFAS
+   ========================================================================== */
+
+.hero-anim.hero-anim-moneda {
+  background: #060e1b;
+}
+
+.hero-anim.hero-anim-moneda img.hero-logo-webp {
+  object-fit: contain;
+  transform: scale(0.70);
+  transform-origin: center;
 }
 
 /* ==========================================================================

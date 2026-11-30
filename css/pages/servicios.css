@@ -27,8 +27,12 @@
   border-bottom:none;
 }
 
-.service-row.reverse .service-visual{
-  order:2;
+@media (min-width:1025px){
+
+  .service-row.reverse .service-visual{
+    order:-1;
+  }
+
 }
 
 .service-row h3{
@@ -79,67 +83,139 @@
   stroke:var(--dorado);
 }
 
+/* ==========================================================
+   IMÁGENES DE SERVICIOS
+   ========================================================== */
+
 .service-visual{
   position:relative;
 
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
+  width:100%;
+  max-width:500px;
   aspect-ratio:4 / 3;
+
+  justify-self:center;
 
   overflow:hidden;
 
-  background:var(--blanco);
+  background:var(--noche);
 
-  border-radius:var(--radius);
+  border:2px solid var(--dorado);
+  border-radius:var(--radius-lg);
 
-  box-shadow:var(--shadow-md);
+  box-shadow:0 8px 24px rgba(15,27,45,.12);
 }
 
-.service-visual::before{
-  content:"";
+.service-visual img{
+  display:block;
 
-  position:absolute;
-  inset:0;
+  width:100%;
+  height:100%;
 
-  background:
-    radial-gradient(
-      circle at 30% 30%,
-      rgba(201,168,76,.08),
-      transparent 60%
-    );
-}
-
-.service-visual svg{
-  position:relative;
-  z-index:1;
-
-  width:96px;
-  height:96px;
-
-  stroke:var(--dorado);
-  stroke-width:1.2;
-
-  opacity:.85;
+  object-fit:cover;
+  object-position:center;
 }
 
 
 /* ==========================================================
    SERVICIOS ADICIONALES
-   (Las tarjetas viven en components/cards.css)
    ========================================================== */
 
 .extras-section{
   background:var(--blanco);
+
+  text-align:center;
+}
+
+.extras-section .section-eyebrow{
+  justify-content:center;
+}
+
+.extras-section .section-subtitle{
+  max-width:800px;
+
+  margin-left:auto;
+  margin-right:auto;
 }
 
 .extras-grid{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(4,minmax(0,1fr));
 
   gap:var(--space-lg);
   margin-top:var(--space-4xl);
+}
+
+.extras-section .extra-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  padding:30px 24px;
+
+  text-align:center;
+
+  background:var(--blanco);
+
+  border:1px solid var(--dorado);
+  border-radius:var(--radius-lg);
+
+  box-shadow:0 4px 16px rgba(15,27,45,.06);
+}
+
+.extras-section .extra-image{
+  display:block;
+
+  width:140px;
+  height:140px;
+  max-width:100%;
+
+  margin:0 auto 24px;
+
+  object-fit:contain;
+
+  border:1px solid var(--dorado);
+  border-radius:var(--radius);
+}
+
+.extras-section .extra-card h4{
+  margin-bottom:12px;
+
+  color:var(--noche);
+
+  font-family:"Playfair Display",serif;
+  font-size:1.3rem;
+  font-weight:700;
+}
+
+.extras-section .extra-card p{
+  margin:0;
+
+  color:var(--gris);
+
+  font-size:.95rem;
+  line-height:1.75;
+}
+
+
+/* ==========================================================
+   RESPONSIVE SERVICIOS ADICIONALES
+   ========================================================== */
+
+@media (max-width:1024px){
+
+  .extras-section .extras-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+}
+
+@media (max-width:600px){
+
+  .extras-section .extras-grid{
+    grid-template-columns:1fr;
+  }
+
 }
 
 
@@ -153,6 +229,8 @@
   overflow:hidden;
 
   background:var(--noche2);
+
+  text-align:center;
 }
 
 .formats-section::before{
@@ -160,6 +238,8 @@
 
   position:absolute;
   inset:0;
+
+  pointer-events:none;
 
   background:
     radial-gradient(
@@ -169,7 +249,15 @@
     );
 }
 
-.formats-section .section-eyebrow,
+.formats-section .section-eyebrow{
+  position:relative;
+  z-index:1;
+
+  justify-content:center;
+
+  color:var(--dorado);
+}
+
 .formats-section .section-title{
   position:relative;
   z-index:1;
@@ -181,7 +269,12 @@
   position:relative;
   z-index:1;
 
-  color:rgba(245,240,232,.6);
+  max-width:800px;
+
+  margin-left:auto;
+  margin-right:auto;
+
+  color:rgba(245,240,232,.75);
 }
 
 .formats-grid{
@@ -189,58 +282,87 @@
   z-index:1;
 
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
 
   gap:var(--space-lg);
   margin-top:var(--space-4xl);
 }
 
 .format-card{
-  padding:36px var(--space-lg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+
+  padding:30px 28px;
 
   background:rgba(245,240,232,.04);
 
-  border:1px solid rgba(245,240,232,.1);
-  border-radius:var(--radius);
+  border:1px solid var(--dorado);
+  border-radius:var(--radius-lg);
+
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+}
+
+.format-image{
+  display:block;
+
+  width:180px;
+  max-width:100%;
+  height:auto;
+
+  aspect-ratio:1 / 1;
+
+  margin:0 auto 24px;
+
+  object-fit:contain;
 }
 
 .format-card h3{
-  margin-bottom:var(--space-sm);
+  margin-bottom:16px;
 
   color:var(--crema);
 
   font-family:"Playfair Display",serif;
-  font-size:1.3rem;
+  font-size:1.5rem;
   font-weight:700;
+
+  text-align:center;
 }
 
 .format-card p{
-  margin-bottom:18px;
+  margin-bottom:24px;
 
-  color:rgba(245,240,232,.55);
+  color:rgba(245,240,232,.75);
 
-  font-size:.9rem;
-  line-height:1.7;
+  font-size:.95rem;
+  line-height:1.75;
+
+  text-align:center;
 }
 
 .format-list{
   display:flex;
   flex-direction:column;
 
-  gap:10px;
+  width:100%;
+
+  gap:12px;
+  margin-top:auto;
 
   list-style:none;
+
+  text-align:left;
 }
 
 .format-list li{
   display:flex;
   align-items:flex-start;
 
-  gap:8px;
+  gap:10px;
 
-  color:rgba(245,240,232,.75);
+  color:rgba(245,240,232,.85);
 
-  font-size:.85rem;
+  font-size:.9rem;
 }
 
 .format-list li::before{
@@ -249,4 +371,22 @@
   flex-shrink:0;
 
   color:var(--dorado);
+}
+
+
+/* ==========================================================
+   RESPONSIVE FORMATOS EDITORIALES
+   ========================================================== */
+
+@media (max-width:768px){
+
+  .formats-section .formats-grid{
+    grid-template-columns:1fr;
+
+    max-width:500px;
+
+    margin-left:auto;
+    margin-right:auto;
+  }
+
 }
