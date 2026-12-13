@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -5,6 +6,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 
     <title>Libros | Panel de administración | Punto Didot</title>
 
@@ -20,13 +22,9 @@
 
             <div class="admin-brand">
 
-                <p>
-                    Punto Didot
-                </p>
+                <p>Punto Didot</p>
 
-                <span>
-                    Administración
-                </span>
+                <span>Administración</span>
 
             </div>
 
@@ -39,7 +37,11 @@
                     Dashboard
                 </a>
 
-                <a href="libros.html" class="active">
+                <a
+                    href="libros.html"
+                    class="active"
+                    aria-current="page"
+                >
                     Libros
                 </a>
 
@@ -82,7 +84,11 @@
 
         </aside>
 
-        <main class="admin-main">
+        <main
+            class="admin-main"
+            id="adminMain"
+            aria-labelledby="booksPageTitle"
+        >
 
             <header class="admin-header">
 
@@ -92,7 +98,7 @@
                         Catálogo
                     </p>
 
-                    <h1>
+                    <h1 id="booksPageTitle">
                         Libros
                     </h1>
 
@@ -100,13 +106,16 @@
 
             </header>
 
-            <section class="admin-content">
+            <section
+                class="admin-content"
+                aria-labelledby="booksSectionTitle"
+            >
 
                 <div class="admin-page-intro">
 
                     <div>
 
-                        <h2>
+                        <h2 id="booksSectionTitle">
                             Catálogo editorial
                         </h2>
 
@@ -121,180 +130,722 @@
                         type="button"
                         id="newBookButton"
                         class="admin-save-button"
+                        aria-controls="newBookFormContainer"
                     >
                         Nuevo libro
                     </button>
 
                 </div>
 
-                <div id="newBookFormContainer" class="admin-edit-form" hidden>
+                <!-- Mensajes generales -->
 
-                    <h2>Nuevo libro</h2>
+                <p
+                    id="adminBooksMessage"
+                    class="admin-books-message"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    hidden
+                ></p>
 
-                    <form id="newBookForm">
+                <!-- Formulario de creación -->
+
+                <div
+                    id="newBookFormContainer"
+                    class="admin-edit-form"
+                    role="region"
+                    aria-labelledby="newBookFormTitle"
+                    hidden
+                >
+
+                    <h2 id="newBookFormTitle">
+                        Nuevo libro
+                    </h2>
+
+                    <form
+                        id="newBookForm"
+                        method="post"
+                        enctype="multipart/form-data"
+                    >
 
                         <div class="admin-form-group">
-                            <label for="newTitle">Título</label>
-                            <input type="text" id="newTitle" required>
+
+                            <label for="newTitle">
+                                Título
+                            </label>
+
+                            <input
+                                type="text"
+                                id="newTitle"
+                                name="titulo"
+                                maxlength="200"
+                                required
+                            >
+
                         </div>
 
                         <div class="admin-form-group">
-                            <label for="newIsbn">ISBN</label>
-                            <input type="text" id="newIsbn" required>
+
+                            <label for="newIsbn">
+                                ISBN
+                            </label>
+
+                            <input
+                                type="text"
+                                id="newIsbn"
+                                name="isbn"
+                                maxlength="20"
+                                autocomplete="off"
+                                spellcheck="false"
+                                required
+                            >
+
                         </div>
 
                         <div class="admin-form-group">
-                            <label for="newDescription">Descripción</label>
-                            <textarea id="newDescription" rows="5" required></textarea>
+
+                            <label for="newDescription">
+                                Descripción
+                            </label>
+
+                            <textarea
+                                id="newDescription"
+                                name="descripcion"
+                                rows="5"
+                                required
+                            ></textarea>
+
                         </div>
 
                         <div class="admin-form-row">
+
                             <div class="admin-form-group">
-                                <label for="newPrice">Precio</label>
-                                <input type="number" id="newPrice" step="0.01" min="0" required>
+
+                                <label for="newPrice">
+                                    Precio
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="newPrice"
+                                    name="precio"
+                                    step="0.01"
+                                    min="0"
+                                    max="99999999.99"
+                                    required
+                                >
+
                             </div>
 
                             <div class="admin-form-group">
-                                <label for="newStock">Stock</label>
-                                <input type="number" id="newStock" min="0" required>
+
+                                <label for="newStock">
+                                    Stock
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="newStock"
+                                    name="stock"
+                                    step="1"
+                                    min="0"
+                                    max="2147483647"
+                                    required
+                                >
+
                             </div>
+
                         </div>
 
                         <div class="admin-form-group">
-                            <label for="newCover">Portada del libro (JPG o PNG)</label>
+
+                            <label for="newCover">
+                                Portada del libro (JPG o PNG)
+                            </label>
+
                             <input
                                 type="file"
                                 id="newCover"
+                                name="portada"
                                 accept="image/jpeg,image/png"
+                                aria-describedby="newCoverHelp"
                                 required
                             >
+
+                            <small id="newCoverHelp">
+                                Tamaño máximo: 5 MB.
+                            </small>
+
                         </div>
 
                         <div class="admin-form-group">
-                            <label for="newPublicationDate">Fecha de publicación</label>
-                            <input type="date" id="newPublicationDate" required>
+
+                            <label for="newPublicationDate">
+                                Fecha de publicación
+                            </label>
+
+                            <input
+                                type="date"
+                                id="newPublicationDate"
+                                name="fecha_publicacion"
+                                required
+                            >
+
                         </div>
 
                         <div class="admin-form-row">
+
                             <div class="admin-form-group">
-                                <label for="newAuthor">Autor</label>
-                                <select id="newAuthor" required>
-                                    <option value="">Selecciona un autor</option>
+
+                                <label for="newAuthor">
+                                    Autor
+                                </label>
+
+                                <select
+                                    id="newAuthor"
+                                    name="autor_id"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Selecciona un autor
+                                    </option>
+
                                 </select>
+
                             </div>
 
                             <div class="admin-form-group">
-                                <label for="newCategory">Categoría</label>
-                                <select id="newCategory" required>
-                                    <option value="">Selecciona una categoría</option>
+
+                                <label for="newCategory">
+                                    Categoría
+                                </label>
+
+                                <select
+                                    id="newCategory"
+                                    name="categoria_id"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Selecciona una categoría
+                                    </option>
+
                                 </select>
+
                             </div>
+
                         </div>
 
+                        <p
+                            id="newBookMessage"
+                            class="admin-books-message"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                            hidden
+                        ></p>
+
                         <div class="admin-edit-actions">
-                            <button type="submit" class="admin-save-button">
+
+                            <button
+                                type="submit"
+                                id="createBookButton"
+                                class="admin-save-button"
+                            >
                                 Crear libro
                             </button>
 
-                            <button type="button" id="cancelNewBook" class="admin-cancel-button">
+                            <button
+                                type="button"
+                                id="cancelNewBook"
+                                class="admin-cancel-button"
+                            >
                                 Cancelar
                             </button>
+
                         </div>
 
                     </form>
+
                 </div>
 
-                <div id="adminEditForm" class="admin-edit-form" hidden>
-                    <h2>Editar libro</h2>
+                <!-- Formulario de edición -->
 
-                    <form id="editBookForm">
+                <div
+                    id="adminEditForm"
+                    class="admin-edit-form"
+                    role="region"
+                    aria-labelledby="editBookFormTitle"
+                    hidden
+                >
 
-                        <input type="hidden" id="editBookId">
+                    <h2 id="editBookFormTitle">
+                        Editar libro
+                    </h2>
+
+                    <form
+                        id="editBookForm"
+                        method="post"
+                        enctype="multipart/form-data"
+                    >
+
+                        <input
+                            type="hidden"
+                            id="editBookId"
+                            name="id"
+                        >
 
                         <div class="admin-form-group">
-                            <label for="editTitle">Título</label>
-                            <input type="text" id="editTitle" required>
+
+                            <label for="editTitle">
+                                Título
+                            </label>
+
+                            <input
+                                type="text"
+                                id="editTitle"
+                                name="titulo"
+                                maxlength="200"
+                                required
+                            >
+
                         </div>
 
                         <div class="admin-form-group">
-                            <label for="editIsbn">ISBN</label>
-                            <input type="text" id="editIsbn" required>
+
+                            <label for="editIsbn">
+                                ISBN
+                            </label>
+
+                            <input
+                                type="text"
+                                id="editIsbn"
+                                name="isbn"
+                                maxlength="20"
+                                autocomplete="off"
+                                spellcheck="false"
+                                required
+                            >
+
                         </div>
 
                         <div class="admin-form-group">
-                            <label for="editDescription">Descripción</label>
-                            <textarea id="editDescription" rows="5" required></textarea>
+
+                            <label for="editDescription">
+                                Descripción
+                            </label>
+
+                            <textarea
+                                id="editDescription"
+                                name="descripcion"
+                                rows="5"
+                                required
+                            ></textarea>
+
                         </div>
 
                         <div class="admin-form-row">
+
                             <div class="admin-form-group">
-                                <label for="editPrice">Precio</label>
-                                <input type="number" id="editPrice" step="0.01" min="0" required>
+
+                                <label for="editPrice">
+                                    Precio
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="editPrice"
+                                    name="precio"
+                                    step="0.01"
+                                    min="0"
+                                    max="99999999.99"
+                                    required
+                                >
+
                             </div>
 
                             <div class="admin-form-group">
-                                <label for="editStock">Stock</label>
-                                <input type="number" id="editStock" min="0" required>
+
+                                <label for="editStock">
+                                    Stock
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="editStock"
+                                    name="stock"
+                                    step="1"
+                                    min="0"
+                                    max="2147483647"
+                                    required
+                                >
+
                             </div>
+
                         </div>
 
                         <div class="admin-form-group">
-                            <label>Portada actual</label>
+
+                            <span>
+                                Portada actual
+                            </span>
+
                             <img
                                 id="editCoverPreview"
-                                src=""
                                 alt="Portada actual del libro"
                                 style="width: 120px; height: auto; display: none; margin-bottom: 10px;"
                             >
 
-                            <label for="editCover">Cambiar portada (JPG o PNG)</label>
+                            <label for="editCover">
+                                Cambiar portada (JPG o PNG)
+                            </label>
+
                             <input
                                 type="file"
                                 id="editCover"
+                                name="portada"
                                 accept="image/jpeg,image/png"
+                                aria-describedby="editCoverHelp"
                             >
-                            <small>Si no seleccionas otra imagen, se conservará la actual.</small>
+
+                            <small id="editCoverHelp">
+                                Si no seleccionas otra imagen,
+                                se conservará la actual.
+                                Tamaño máximo: 5 MB.
+                            </small>
+
                         </div>
 
                         <div class="admin-form-group">
-                            <label for="editPublicationDate">Fecha de publicación</label>
-                            <input type="date" id="editPublicationDate" required>
+
+                            <label for="editPublicationDate">
+                                Fecha de publicación
+                            </label>
+
+                            <input
+                                type="date"
+                                id="editPublicationDate"
+                                name="fecha_publicacion"
+                                required
+                            >
+
                         </div>
 
                         <div class="admin-form-row">
+
                             <div class="admin-form-group">
-                                <label for="editAuthor">Autor</label>
-                                <select id="editAuthor" required>
-                                    <option value="">Selecciona un autor</option>
+
+                                <label for="editAuthor">
+                                    Autor
+                                </label>
+
+                                <select
+                                    id="editAuthor"
+                                    name="autor_id"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Selecciona un autor
+                                    </option>
+
                                 </select>
+
                             </div>
 
                             <div class="admin-form-group">
-                                <label for="editCategory">Categoría</label>
-                                <select id="editCategory" required>
-                                    <option value="">Selecciona una categoría</option>
+
+                                <label for="editCategory">
+                                    Categoría
+                                </label>
+
+                                <select
+                                    id="editCategory"
+                                    name="categoria_id"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Selecciona una categoría
+                                    </option>
+
                                 </select>
+
                             </div>
+
                         </div>
 
+                        <p
+                            id="editBookMessage"
+                            class="admin-books-message"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                            hidden
+                        ></p>
+
                         <div class="admin-edit-actions">
-                            <button type="submit" class="admin-save-button">
+
+                            <button
+                                type="submit"
+                                id="updateBookButton"
+                                class="admin-save-button"
+                            >
                                 Guardar cambios
                             </button>
 
-                            <button type="button" id="cancelEdit" class="admin-cancel-button">
+                            <button
+                                type="button"
+                                id="cancelEdit"
+                                class="admin-cancel-button"
+                            >
                                 Cancelar
                             </button>
+
                         </div>
 
                     </form>
+
                 </div>
 
-                <div id="adminBooks">
+
+                <!-- Buscador y filtros del catálogo -->
+
+                <section
+                    class="admin-books-filters"
+                    aria-labelledby="booksFiltersTitle"
+                >
+
+                    <h2 id="booksFiltersTitle">
+                        Buscar y filtrar libros
+                    </h2>
+
+                    <form id="booksFiltersForm" method="get">
+
+                        <fieldset id="booksFiltersFields" disabled>
+
+                            <div class="admin-filter-search">
+
+                                <label for="booksSearch">
+                                    Buscar libros
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="booksSearch"
+                                    name="buscar"
+                                    placeholder="Buscar por título, autor o ISBN..."
+                                    maxlength="200"
+                                    autocomplete="off"
+                                >
+
+                            </div>
+
+                            <div class="admin-filters-grid">
+
+                                <div class="admin-filter-group">
+
+                                    <label for="booksStatus">
+                                        Estado
+                                    </label>
+
+                                    <select id="booksStatus" name="estado">
+
+                                        <option value="todos" selected>
+                                            Todos los estados
+                                        </option>
+
+                                        <option value="activos">
+                                            Activos
+                                        </option>
+
+                                        <option value="baja">
+                                            Dados de baja
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="admin-filter-group">
+
+                                    <label for="booksCategory">
+                                        Categoría
+                                    </label>
+
+                                    <select id="booksCategory" name="categoria">
+
+                                        <option value="" selected>
+                                            Todas las categorías
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="admin-filter-group">
+
+                                    <label for="booksOrder">
+                                        Ordenar por
+                                    </label>
+
+                                    <select id="booksOrder" name="orden">
+
+                                        <option value="recientes" selected>
+                                            Más recientes
+                                        </option>
+
+                                        <option value="titulo">
+                                            Título (A-Z)
+                                        </option>
+
+                                        <option value="titulo-desc">
+                                            Título (Z-A)
+                                        </option>
+
+                                        <option value="precio">
+                                            Precio: de menor a mayor
+                                        </option>
+
+                                        <option value="precio-desc">
+                                            Precio: de mayor a menor
+                                        </option>
+
+                                        <option value="stock">
+                                            Stock: de menor a mayor
+                                        </option>
+
+                                        <option value="stock-desc">
+                                            Stock: de mayor a menor
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="admin-filter-group">
+
+                                    <label for="booksLimit">
+                                        Libros por página
+                                    </label>
+
+                                    <select id="booksLimit" name="limit">
+
+                                        <option value="10" selected>
+                                            10 libros
+                                        </option>
+
+                                        <option value="20">
+                                            20 libros
+                                        </option>
+
+                                        <option value="50">
+                                            50 libros
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="admin-filter-actions">
+
+                                <button
+                                    type="button"
+                                    id="clearBooksFilters"
+                                    class="admin-filter-clear"
+                                >
+                                    Limpiar filtros
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    id="searchBooksButton"
+                                    class="admin-filter-submit"
+                                >
+                                    Buscar libros
+                                </button>
+
+                            </div>
+
+                        </fieldset>
+
+                    </form>
+
+                </section>
+
+                <!-- Información de resultados -->
+
+                <div
+                    id="booksResultsInfo"
+                    class="admin-books-results"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    hidden
+                >
+
+                    <p id="booksResultsCount"></p>
+
+                    <p id="booksPageInfo"></p>
+
+                </div>
+
+                <!-- Listado de libros -->
+
+                <div
+                    id="adminBooks"
+                    role="region"
+                    aria-label="Listado de libros del catálogo"
+                    aria-busy="false"
+                >
 
                     <!-- Los libros se cargarán desde JavaScript -->
 
                 </div>
+
+                <!-- Paginación del catálogo -->
+
+                <nav
+                    id="booksPagination"
+                    class="admin-books-pagination"
+                    aria-label="Paginación del catálogo de libros"
+                    hidden
+                >
+
+                    <button
+                        type="button"
+                        id="previousBooksPage"
+                        class="admin-pagination-button"
+                        aria-controls="adminBooks"
+                        disabled
+                    >
+                        <span aria-hidden="true">‹</span>
+                        Anterior
+                    </button>
+
+                    <span
+                        id="booksCurrentPage"
+                        class="admin-pagination-current"
+                        aria-current="page"
+                    >
+                        1
+                    </span>
+
+                    <button
+                        type="button"
+                        id="nextBooksPage"
+                        class="admin-pagination-button"
+                        aria-controls="adminBooks"
+                        disabled
+                    >
+                        Siguiente
+                        <span aria-hidden="true">›</span>
+                    </button>
+
+                </nav>
 
             </section>
 

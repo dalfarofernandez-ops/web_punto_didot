@@ -1,348 +1,225 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const adminBooks = document.getElementById('adminBooks');
-    const editBookForm = document.getElementById('editBookForm');
-    const newBookButton = document.getElementById('newBookButton');
-    const newBookFormContainer = document.getElementById('newBookFormContainer');
-    const newBookForm = document.getElementById('newBookForm');
-    const cancelNewBook = document.getElementById('cancelNewBook');
 
-    cargarLibros();
-    cargarAutoresYCategorias();
+/* ==========================================================================
+   PUNTO DIDOT - ADMINISTRACIÓN DE LIBROS
+   ========================================================================== */
 
-    if (newBookButton && newBookForm && newBookFormContainer) {
-        newBookButton.addEventListener('click', () => {
-            newBookForm.reset();
-            newBookFormContainer.hidden = false;
-            document.getElementById('newTitle')?.focus();
-        });
+const API_BASE = 'http://localhost:3000/api';
+const SERVER_BASE = 'http://localhost:3000';
+
+const TOKEN_KEY = 'puntoDidotToken';
+const USER_KEY = 'puntoDidotUser';
+
+const MAX_COVER_SIZE = 5 * 1024 * 1024;
+const MAX_PRICE = 99999999.99;
+const MAX_STOCK = 2147483647;
+
+const COVER_TYPES = [
+    'image/jpeg',
+    'image/png'
+];
+
+const $ = id => document.getElementById(id);
+
+const controladorPeticiones = new AbortController();
+
+let token = '';
+let saliendo = false;
+let procesando = false;
+let sesionVerificada = false;
+let catalogosDisponibles = false;
+let listadoDisponible = false;
+let cargandoListado = false;
+
+const FILTROS_INICIALES = Object.freeze({
+    buscar: '',
+    estado: 'todos',
+    categoria: '',
+    orden: 'recientes',
+    page: 1,
+    limit: 10
+});
+
+let filtrosAplicados = { ...FILTROS_INICIALES };
+let paginacionActual = null;
+
+
+/* ==========================================================================
+   INICIALIZACIÓN
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', async () => {
+
+    const elementosNecesarios = [
+        'adminBooks',
+        'adminBooksMessage',
+        'adminLogout',
+        'newBookButton',
+        'newBookFormContainer',
+        'newBookForm',
+        'newBookMessage',
+        'createBookButton',
+        'cancelNewBook',
+        'adminEditForm',
+        'editBookForm',
+        'editBookMessage',
+        'updateBookButton',
+        'cancelEdit',
+        'editCoverPreview',
+        'booksFiltersForm',
+        'booksFiltersFields',
+        'booksSearch',
+        'booksStatus',
+        'booksCategory',
+        'booksOrder',
+        'booksLimit',
+        'clearBooksFilters',
+        'searchBooksButton',
+        'booksResultsInfo',
+        'booksResultsCount',
+        'booksPageInfo',
+        'booksPagination',
+        'previousBooksPage',
+        'nextBooksPage',
+        'booksCurrentPage'
+    ];
+
+    if (!elementosNecesarios.every(id => $(id))) {
+
+        console.error(
+            'No se han encontrado los elementos necesarios de administración.'
+        );
+
+        return;
     }
 
-    if (cancelNewBook && newBookForm && newBookFormContainer) {
-        cancelNewBook.addEventListener('click', () => {
-            newBookForm.reset();
-            newBookFormContainer.hidden = true;
-        });
+    $('newBookButton').disabled = true;
+    $('booksFiltersFields').disabled = true;
+
+    $('newBookButton').setAttribute(
+        'aria-expanded',
+        'false'
+    );
+
+    $('adminLogout').addEventListener(
+        'click',
+        cerrarSesion
+    );
+
+    $('newBookButton').addEventListener(
+        'click',
+        abrirFormularioNuevo
+    );
+
+    $('cancelNewBook').addEventListener(
+        'click',
+        () => cerrarFormularioNuevo(true)
+    );
+
+    $('cancelEdit').addEventListener(
+        'click',
+        () => cerrarFormularioEdicion(true)
+    );
+
+    $('newBookForm').addEventListener(
+        'submit',
+        crearLibro
+    );
+
+    $('editBookForm').addEventListener(
+        'submit',
+        actualizarLibro
+    );
+
+    $('booksFiltersForm').addEventListener(
+        'submit',
+        aplicarFiltros
+    );
+
+    $('clearBooksFilters').addEventListener(
+        'click',
+        limpiarFiltros
+    );
+
+    $('previousBooksPage').addEventListener(
+        'click',
+        () => cambiarPagina(-1)
+    );
+
+    $('nextBooksPage').addEventListener(
+        'click',
+        () => cambiarPagina(1)
+    );
+
+    try {
+
+        mostrarMensaje(
+            'adminBooksMessage',
+            'Verificando sesión...'
+        );
+
+        sesionVerificada = await verificarSesion();
+
+        if (!sesionVerificada || saliendo) return;
+
+        ocultarMensaje('adminBooksMessage');
+
+        const resultados = await Promise.all([
+            cargarLibros(),
+            cargarAutoresYCategorias()
+        ]);
+
+        if (saliendo) return;
+
+        if (!resultados[1]) {
+
+            mostrarMensaje(
+                'adminBooksMessage',
+                'No se han podido cargar los autores o las categorías. Recarga la página para volver a intentarlo.',
+                'error'
+            );
+
+        }
+
+        actualizarDisponibilidad();
+
+    } catch (error) {
+
+        gestionarError(
+            error,
+            'adminBooksMessage',
+            'No se ha podido verificar la sesión.'
+        );
+
     }
 
-    if (editBookForm) {
-        editBookForm.addEventListener('submit', actualizarLibro);
-    }
-
-    if (newBookForm) {
-        newBookForm.addEventListener('submit', crearLibro);
-    }
 });
 
 
-function obtenerToken() {
-    return localStorage.getItem('puntoDidotToken') || '';
-}
+/* ==========================================================================
+   AUTENTICACIÓN Y AUTORIZACIÓN
+   ========================================================================== */
 
+function obtenerUsuario() {
 
-function crearElemento(tag, clase, texto) {
-    const elemento = document.createElement(tag);
-
-    if (clase) elemento.className = clase;
-    if (texto !== undefined) elemento.textContent = texto;
-
-    return elemento;
-}
-
-
-function obtenerUrlPortada(portada) {
-    // Solo aceptar rutas de portada procedentes de nuestro backend.
-    if (
-        typeof portada !== 'string' ||
-        !portada.startsWith('/uploads/portadas/')
-    ) {
-        return '';
-    }
-
-    return `http://localhost:3000${portada}`;
-}
-
-
-async function leerRespuesta(response) {
     try {
-        return await response.json();
+
+        const usuario = JSON.parse(
+            localStorage.getItem(USER_KEY)
+        );
+
+        if (
+            !usuario ||
+            typeof usuario !== 'object' ||
+            !Number.isSafeInteger(usuario.id) ||
+            usuario.id <= 0 ||
+            typeof usuario.rol !== 'string'
+        ) {
+            return null;
+        }
+
+        return usuario;
+
     } catch {
-        return {};
-    }
-}
-
-
-/* ==========================================================================
-   LISTADO DE LIBROS
-   ========================================================================== */
-
-async function cargarLibros() {
-
-    const container = document.getElementById('adminBooks');
-
-    if (!container) return;
-
-    try {
-
-        const response = await fetch(
-            'http://localhost:3000/api/libros/admin',
-            {
-                headers: {
-                    Authorization: `Bearer ${obtenerToken()}`
-                }
-            }
-        );
-
-        const libros = await leerRespuesta(response);
-
-        if (!response.ok) {
-            throw new Error(
-                libros.error || 'No se han podido obtener los libros'
-            );
-        }
-
-        if (!Array.isArray(libros)) {
-            throw new Error('La respuesta del servidor no es válida');
-        }
-
-        container.replaceChildren();
-
-        if (libros.length === 0) {
-            container.appendChild(
-                crearElemento('p', 'admin-empty', 'No hay libros registrados.')
-            );
-            return;
-        }
-
-        libros.forEach(libro => {
-            container.appendChild(crearTarjetaLibro(libro));
-        });
-
-    } catch (error) {
-
-        console.error('Error al cargar los libros:', error);
-
-        container.replaceChildren(
-            crearElemento(
-                'p',
-                'admin-error',
-                'No se han podido cargar los libros.'
-            )
-        );
-
-    }
-
-}
-
-
-function crearTarjetaLibro(libro) {
-
-    const book = crearElemento('article', 'admin-book-card');
-
-    // Portada
-    const coverContainer = crearElemento('div', 'admin-book-cover');
-    const cover = document.createElement('img');
-
-    cover.src = obtenerUrlPortada(libro.portada);
-    cover.alt = `Portada de ${libro.titulo || 'libro'}`;
-    cover.loading = 'lazy';
-
-    coverContainer.appendChild(cover);
-
-    // Información
-    const info = crearElemento('div', 'admin-book-info');
-
-    const category = crearElemento(
-        'p',
-        'admin-book-category',
-        libro.categoria ?? ''
-    );
-
-    const status = crearElemento(
-        'p',
-        `admin-book-status ${Number(libro.activo) === 1 ? 'active' : 'inactive'}`,
-        Number(libro.activo) === 1 ? 'Activo' : 'Dado de baja'
-    );
-
-    const title = crearElemento('h2', '', libro.titulo ?? '');
-
-    const author = crearElemento(
-        'p',
-        'admin-book-author',
-        libro.autor ?? ''
-    );
-
-    const description = crearElemento(
-        'p',
-        'admin-book-description',
-        libro.descripcion ?? ''
-    );
-
-    const data = crearElemento('div', 'admin-book-data');
-
-    data.appendChild(
-        crearElemento('span', '', `ISBN: ${libro.isbn ?? ''}`)
-    );
-
-    const price = Number(libro.precio);
-
-    data.appendChild(
-        crearElemento(
-            'span',
-            '',
-            `${Number.isFinite(price) ? price.toFixed(2) : '0.00'} €`
-        )
-    );
-
-    data.appendChild(
-        crearElemento('span', '', `Stock: ${libro.stock ?? 0}`)
-    );
-
-    // Acciones
-    const actions = crearElemento('div', 'admin-book-actions');
-
-    const editButton = crearElemento(
-        'button',
-        'admin-edit-button',
-        'Editar'
-    );
-
-    editButton.type = 'button';
-    editButton.dataset.id = libro.id;
-
-    editButton.addEventListener('click', () => {
-        cargarLibroParaEditar(libro.id);
-    });
-
-    const stateButton = crearElemento(
-        'button',
-        'admin-delete-button',
-        Number(libro.activo) === 1 ? 'Dar de baja' : 'Reactivar'
-    );
-
-    stateButton.type = 'button';
-    stateButton.dataset.id = libro.id;
-
-    stateButton.addEventListener('click', () => {
-        gestionarEstadoLibro(libro.id);
-    });
-
-    actions.appendChild(editButton);
-    actions.appendChild(stateButton);
-
-    info.appendChild(category);
-    info.appendChild(status);
-    info.appendChild(title);
-    info.appendChild(author);
-    info.appendChild(description);
-    info.appendChild(data);
-    info.appendChild(actions);
-
-    book.appendChild(coverContainer);
-    book.appendChild(info);
-
-    return book;
-}
-
-
-/* ==========================================================================
-   CARGAR LIBRO PARA EDITAR
-   ========================================================================== */
-
-async function cargarLibroParaEditar(bookId) {
-
-    try {
-
-        const response = await fetch(
-            `http://localhost:3000/api/libros/${bookId}/admin`,
-            {
-                headers: {
-                    Authorization: `Bearer ${obtenerToken()}`
-                }
-            }
-        );
-
-        const libro = await leerRespuesta(response);
-
-        if (!response.ok) {
-            throw new Error(
-                libro.error || 'No se ha podido obtener el libro'
-            );
-        }
-
-        const form = document.getElementById('adminEditForm');
-        if (!form) return;
-
-        form.hidden = false;
-
-        document.getElementById('editBookId').value = libro.id;
-        document.getElementById('editTitle').value = libro.titulo ?? '';
-        document.getElementById('editIsbn').value = libro.isbn ?? '';
-        document.getElementById('editDescription').value = libro.descripcion ?? '';
-        document.getElementById('editPrice').value = libro.precio ?? '';
-        document.getElementById('editStock').value = libro.stock ?? '';
-
-        const editCoverPreview = document.getElementById('editCoverPreview');
-
-        if (editCoverPreview) {
-            editCoverPreview.src = obtenerUrlPortada(libro.portada);
-            editCoverPreview.style.display = 'block';
-        }
-
-        const editCover = document.getElementById('editCover');
-        if (editCover) editCover.value = '';
-
-        const publicationDate = document.getElementById('editPublicationDate');
-
-        if (publicationDate && libro.fecha_publicacion) {
-            publicationDate.value = libro.fecha_publicacion.split('T')[0];
-        }
-
-        document.getElementById('editAuthor').value = libro.autor_id;
-        document.getElementById('editCategory').value = libro.categoria_id;
-
-        form.scrollIntoView({ behavior: 'smooth' });
-
-    } catch (error) {
-
-        console.error('Error al cargar el libro:', error);
-        alert('No se ha podido cargar el libro para editarlo.');
-
-    }
-
-}
-
-
-/* ==========================================================================
-   OBTENER LIBRO
-   ========================================================================== */
-
-async function obtenerLibro(bookId) {
-
-    try {
-
-        const response = await fetch(
-            `http://localhost:3000/api/libros/${bookId}/admin`,
-            {
-                headers: {
-                    Authorization: `Bearer ${obtenerToken()}`
-                }
-            }
-        );
-
-        const libro = await leerRespuesta(response);
-
-        if (!response.ok) {
-            throw new Error(
-                libro.error || 'No se ha podido obtener el libro'
-            );
-        }
-
-        return libro;
-
-    } catch (error) {
-
-        console.error('Error al obtener el libro:', error);
-        alert('No se ha podido obtener el libro.');
 
         return null;
 
@@ -351,54 +228,945 @@ async function obtenerLibro(bookId) {
 }
 
 
+function limpiarSesion() {
+
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+
+}
+
+
+function redirigirLogin() {
+
+    if (saliendo) return;
+
+    saliendo = true;
+
+    controladorPeticiones.abort();
+
+    limpiarSesion();
+
+    window.location.replace('../login.html');
+
+}
+
+
+function denegarAcceso() {
+
+    if (saliendo) return;
+
+    saliendo = true;
+
+    controladorPeticiones.abort();
+
+    window.location.replace('../index.html');
+
+}
+
+
+function cerrarSesion() {
+
+    if (saliendo) return;
+
+    saliendo = true;
+
+    $('adminLogout').disabled = true;
+    $('booksFiltersFields').disabled = true;
+
+    controladorPeticiones.abort();
+
+    limpiarSesion();
+
+    $('adminBooks').replaceChildren();
+
+    $('newBookForm').reset();
+    $('editBookForm').reset();
+
+    $('newBookFormContainer').hidden = true;
+    $('adminEditForm').hidden = true;
+    $('booksResultsInfo').hidden = true;
+    $('booksPagination').hidden = true;
+
+    window.location.replace('../index.html');
+
+}
+
+
+async function verificarSesion() {
+
+    token = localStorage.getItem(TOKEN_KEY) || '';
+
+    const usuario = obtenerUsuario();
+
+    if (!token.trim() || !usuario) {
+
+        redirigirLogin();
+
+        return false;
+
+    }
+
+    if (usuario.rol !== 'admin') {
+
+        denegarAcceso();
+
+        return false;
+
+    }
+
+    const datos = await solicitarDatos(
+        '/usuarios/perfil'
+    );
+
+    if (saliendo) return false;
+
+    const perfil = datos?.usuario;
+
+    if (
+        !perfil ||
+        !Number.isSafeInteger(perfil.id) ||
+        perfil.id !== usuario.id ||
+        typeof perfil.rol !== 'string'
+    ) {
+
+        redirigirLogin();
+
+        return false;
+
+    }
+
+    localStorage.setItem(
+        USER_KEY,
+        JSON.stringify(perfil)
+    );
+
+    if (perfil.rol !== 'admin') {
+
+        denegarAcceso();
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+
 /* ==========================================================================
-   DAR DE BAJA / REACTIVAR
+   COMUNICACIÓN CON EL BACKEND
    ========================================================================== */
 
-async function gestionarEstadoLibro(bookId) {
+async function solicitarDatos(
+    endpoint,
+    opciones = {},
+    autenticada = true
+) {
 
-    const libro = await obtenerLibro(bookId);
+    const headers = new Headers(
+        opciones.headers || {}
+    );
 
-    if (!libro) return;
+    headers.set('Accept', 'application/json');
 
-    const estaActivo = Number(libro.activo) === 1;
+    if (autenticada) {
 
-    const mensaje = estaActivo
-        ? '¿Seguro que quieres dar de baja este libro?'
-        : '¿Quieres reactivar este libro?';
-
-    if (!confirm(mensaje)) return;
-
-    try {
-
-        const response = await fetch(
-            estaActivo
-                ? `http://localhost:3000/api/libros/${bookId}`
-                : `http://localhost:3000/api/libros/${bookId}/reactivar`,
-            {
-                method: estaActivo ? 'DELETE' : 'PATCH',
-                headers: {
-                    Authorization: `Bearer ${obtenerToken()}`
-                }
-            }
+        headers.set(
+            'Authorization',
+            `Bearer ${token}`
         );
 
-        const resultado = await leerRespuesta(response);
+    }
 
-        if (!response.ok) {
-            throw new Error(
-                resultado.error || 'No se ha podido cambiar el estado del libro'
-            );
+    const respuesta = await fetch(
+        `${API_BASE}${endpoint}`,
+        {
+            ...opciones,
+            headers,
+            cache: 'no-store',
+            signal: controladorPeticiones.signal
         }
+    );
 
-        alert(resultado.mensaje || 'Estado actualizado correctamente');
+    const datos = await respuesta.json()
+        .catch(() => null);
 
-        cargarLibros();
+    if (!respuesta.ok) {
 
-    } catch (error) {
+        const error = new Error(
+            typeof datos?.error === 'string'
+                ? datos.error
+                : 'No se ha podido completar la petición.'
+        );
 
-        console.error('Error al cambiar el estado del libro:', error);
-        alert('No se ha podido cambiar el estado del libro.');
+        error.status = respuesta.status;
+
+        throw error;
+
+    }
+
+    if (datos === null) {
+
+        throw new Error(
+            'El servidor ha devuelto una respuesta no válida.'
+        );
+
+    }
+
+    return datos;
+
+}
+
+
+/* ==========================================================================
+   MENSAJES Y GESTIÓN DE ERRORES
+   ========================================================================== */
+
+function mostrarMensaje(
+    id,
+    mensaje,
+    tipo = 'info'
+) {
+
+    const elemento = $(id);
+
+    if (!elemento) return;
+
+    elemento.classList.remove(
+        'is-info',
+        'is-success',
+        'is-error'
+    );
+
+    elemento.classList.add(`is-${tipo}`);
+
+    elemento.textContent = mensaje;
+    elemento.hidden = false;
+
+}
+
+
+function ocultarMensaje(id) {
+
+    const elemento = $(id);
+
+    if (!elemento) return;
+
+    elemento.textContent = '';
+
+    elemento.classList.remove(
+        'is-info',
+        'is-success',
+        'is-error'
+    );
+
+    elemento.hidden = true;
+
+}
+
+
+function gestionarError(
+    error,
+    mensajeId,
+    mensajeAlternativo
+) {
+
+    if (
+        saliendo ||
+        error.name === 'AbortError'
+    ) {
+        return;
+    }
+
+    if (error.status === 401) {
+
+        redirigirLogin();
+
+        return;
+
+    }
+
+    if (error.status === 403) {
+
+        denegarAcceso();
+
+        return;
+
+    }
+
+    let mensaje = mensajeAlternativo;
+
+    if (error instanceof TypeError) {
+
+        mensaje =
+            'No se ha podido conectar con el servidor. ' +
+            'Comprueba que el backend está funcionando.';
+
+    } else if (
+        error.status >= 400 &&
+        error.status < 500
+    ) {
+
+        mensaje = error.message || mensajeAlternativo;
+
+    }
+
+    mostrarMensaje(
+        mensajeId,
+        mensaje,
+        'error'
+    );
+
+    console.error(
+        mensajeAlternativo,
+        error.message
+    );
+
+}
+
+
+/* ==========================================================================
+   ESTADOS DE LA INTERFAZ
+   ========================================================================== */
+
+function actualizarDisponibilidad() {
+
+    const interfazBloqueada =
+        saliendo ||
+        procesando ||
+        cargandoListado ||
+        !sesionVerificada;
+
+    $('newBookButton').disabled =
+        interfazBloqueada ||
+        !catalogosDisponibles ||
+        !listadoDisponible;
+
+    $('booksFiltersFields').disabled =
+        interfazBloqueada;
+
+    $('previousBooksPage').disabled =
+        interfazBloqueada ||
+        !listadoDisponible ||
+        !paginacionActual?.hayAnterior;
+
+    $('nextBooksPage').disabled =
+        interfazBloqueada ||
+        !listadoDisponible ||
+        !paginacionActual?.haySiguiente;
+
+    $('adminBooks')
+        .querySelectorAll('button')
+        .forEach(boton => {
+
+            const requiereCatalogos =
+                boton.dataset.action === 'edit';
+
+            boton.disabled =
+                interfazBloqueada ||
+                !listadoDisponible ||
+                (
+                    requiereCatalogos &&
+                    !catalogosDisponibles
+                );
+
+        });
+
+}
+
+
+function cambiarEstadoOperacion(estado) {
+
+    procesando = estado;
+
+    [
+        $('newBookForm'),
+        $('editBookForm')
+    ].forEach(formulario => {
+
+        formulario.setAttribute(
+            'aria-busy',
+            String(estado)
+        );
+
+        formulario
+            .querySelectorAll(
+                'input, textarea, select, button'
+            )
+            .forEach(elemento => {
+
+                elemento.disabled = estado;
+
+            });
+
+    });
+
+    actualizarDisponibilidad();
+
+}
+
+
+function crearElemento(tag, clase, texto) {
+
+    const elemento = document.createElement(tag);
+
+    if (clase) {
+
+        elemento.className = clase;
+
+    }
+
+    if (texto !== undefined) {
+
+        elemento.textContent = texto;
+
+    }
+
+    return elemento;
+
+}
+
+
+function esIdValido(id) {
+
+    return (
+        /^\d+$/.test(String(id)) &&
+        Number.isSafeInteger(Number(id)) &&
+        Number(id) > 0 &&
+        Number(id) <= MAX_STOCK
+    );
+
+}
+
+
+function desplazarHasta(elemento) {
+
+    const movimientoReducido = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    elemento.scrollIntoView({
+
+        behavior: movimientoReducido
+            ? 'auto'
+            : 'smooth',
+
+        block: 'start'
+
+    });
+
+}
+
+
+/* ==========================================================================
+   BUSCADOR Y FILTROS
+   ========================================================================== */
+
+function obtenerFiltrosFormulario() {
+
+    return {
+
+        buscar: $('booksSearch').value.trim(),
+
+        estado: $('booksStatus').value,
+
+        categoria: $('booksCategory').value,
+
+        orden: $('booksOrder').value,
+
+        page: 1,
+
+        limit: Number($('booksLimit').value)
+
+    };
+
+}
+
+
+function validarFiltros(filtros) {
+
+    const estadosPermitidos = [
+        'todos',
+        'activos',
+        'baja'
+    ];
+
+    const ordenesPermitidos = [
+        'recientes',
+        'titulo',
+        'titulo-desc',
+        'precio',
+        'precio-desc',
+        'stock',
+        'stock-desc'
+    ];
+
+    return (
+
+        typeof filtros.buscar === 'string' &&
+
+        filtros.buscar.length <= 200 &&
+
+        estadosPermitidos.includes(
+            filtros.estado
+        ) &&
+
+        (
+            filtros.categoria === '' ||
+            esIdValido(filtros.categoria)
+        ) &&
+
+        ordenesPermitidos.includes(
+            filtros.orden
+        ) &&
+
+        [10, 20, 50].includes(
+            filtros.limit
+        ) &&
+
+        Number.isSafeInteger(filtros.page) &&
+
+        filtros.page >= 1 &&
+
+        filtros.page <= 1000000
+
+    );
+
+}
+
+
+async function aplicarFiltros(event) {
+
+    event.preventDefault();
+
+    if (
+        saliendo ||
+        procesando ||
+        cargandoListado ||
+        !sesionVerificada
+    ) {
+        return;
+    }
+
+    ocultarMensaje('adminBooksMessage');
+
+    if (!$('booksFiltersForm').reportValidity()) {
+
+        return;
+
+    }
+
+    const filtros = obtenerFiltrosFormulario();
+
+    if (!validarFiltros(filtros)) {
+
+        mostrarMensaje(
+            'adminBooksMessage',
+            'Los filtros seleccionados no son válidos.',
+            'error'
+        );
+
+        return;
+
+    }
+
+    filtrosAplicados = { ...filtros };
+
+    await cargarLibros();
+
+}
+
+
+async function limpiarFiltros() {
+
+    if (
+        saliendo ||
+        procesando ||
+        cargandoListado ||
+        !sesionVerificada
+    ) {
+        return;
+    }
+
+    $('booksFiltersForm').reset();
+
+    $('booksSearch').value = '';
+    $('booksStatus').value = 'todos';
+    $('booksCategory').value = '';
+    $('booksOrder').value = 'recientes';
+    $('booksLimit').value = '10';
+
+    filtrosAplicados = {
+        ...FILTROS_INICIALES
+    };
+
+    ocultarMensaje('adminBooksMessage');
+
+    await cargarLibros();
+
+}
+
+
+async function cambiarPagina(direccion) {
+
+    if (
+        saliendo ||
+        procesando ||
+        cargandoListado ||
+        !sesionVerificada ||
+        !listadoDisponible ||
+        !paginacionActual ||
+        ![-1, 1].includes(direccion)
+    ) {
+        return;
+    }
+
+    const nuevaPagina =
+        paginacionActual.pagina + direccion;
+
+    if (
+        nuevaPagina < 1 ||
+        nuevaPagina > paginacionActual.totalPaginas
+    ) {
+        return;
+    }
+
+    filtrosAplicados.page = nuevaPagina;
+
+    ocultarMensaje('adminBooksMessage');
+
+    const cargado = await cargarLibros();
+
+    if (cargado && !saliendo) {
+
+        desplazarHasta(
+            $('booksResultsInfo')
+        );
+
+    }
+
+}
+
+
+function construirConsultaLibros() {
+
+    const parametros = new URLSearchParams();
+
+    parametros.set(
+        'buscar',
+        filtrosAplicados.buscar
+    );
+
+    parametros.set(
+        'estado',
+        filtrosAplicados.estado
+    );
+
+    parametros.set(
+        'categoria',
+        filtrosAplicados.categoria
+    );
+
+    parametros.set(
+        'orden',
+        filtrosAplicados.orden
+    );
+
+    parametros.set(
+        'page',
+        String(filtrosAplicados.page)
+    );
+
+    parametros.set(
+        'limit',
+        String(filtrosAplicados.limit)
+    );
+
+    return `/libros/admin/paginados?${parametros.toString()}`;
+
+}
+
+
+/* ==========================================================================
+   VALIDACIÓN DE LA RESPUESTA PAGINADA
+   ========================================================================== */
+
+function validarRespuestaPaginada(datos) {
+
+    if (
+        !datos ||
+        !Array.isArray(datos.libros) ||
+        !datos.paginacion
+    ) {
+        return false;
+    }
+
+    const libros = datos.libros;
+    const paginacion = datos.paginacion;
+
+    const librosValidos = libros.every(libro =>
+
+        libro &&
+        esIdValido(libro.id) &&
+        typeof libro.titulo === 'string' &&
+        [0, 1].includes(Number(libro.activo))
+
+    );
+
+    if (!librosValidos) return false;
+
+    const camposNumericos = [
+        'pagina',
+        'limite',
+        'total',
+        'totalPaginas',
+        'desde',
+        'hasta'
+    ];
+
+    if (
+        !camposNumericos.every(campo =>
+            Number.isSafeInteger(paginacion[campo]) &&
+            paginacion[campo] >= 0
+        )
+    ) {
+        return false;
+    }
+
+    if (
+        paginacion.pagina < 1 ||
+        paginacion.totalPaginas < 1 ||
+        paginacion.pagina > paginacion.totalPaginas ||
+        ![10, 20, 50].includes(paginacion.limite) ||
+        paginacion.limite !== filtrosAplicados.limit ||
+        libros.length > paginacion.limite ||
+        libros.length > paginacion.total ||
+        typeof paginacion.hayAnterior !== 'boolean' ||
+        typeof paginacion.haySiguiente !== 'boolean'
+    ) {
+        return false;
+    }
+
+    if (
+        paginacion.totalPaginas !==
+        Math.max(
+            1,
+            Math.ceil(
+                paginacion.total / paginacion.limite
+            )
+        )
+    ) {
+        return false;
+    }
+
+    if (
+        paginacion.hayAnterior !==
+        (paginacion.pagina > 1)
+    ) {
+        return false;
+    }
+
+    if (
+        paginacion.haySiguiente !==
+        (paginacion.pagina < paginacion.totalPaginas)
+    ) {
+        return false;
+    }
+
+    if (paginacion.total === 0) {
+
+        return (
+            libros.length === 0 &&
+            paginacion.desde === 0 &&
+            paginacion.hasta === 0
+        );
+
+    }
+
+    const offset =
+        (paginacion.pagina - 1) *
+        paginacion.limite;
+
+    return (
+
+        libros.length > 0 &&
+
+        paginacion.desde === offset + 1 &&
+
+        paginacion.hasta === offset + libros.length &&
+
+        paginacion.hasta <= paginacion.total
+
+    );
+
+}
+
+
+/* ==========================================================================
+   CONTADOR DE RESULTADOS Y PAGINACIÓN
+   ========================================================================== */
+
+function actualizarPaginacion(paginacion) {
+
+    paginacionActual = { ...paginacion };
+
+    filtrosAplicados.page = paginacion.pagina;
+
+    if (paginacion.total === 0) {
+
+        $('booksResultsCount').textContent =
+            'No se han encontrado libros.';
+
+    } else {
+
+        const etiqueta =
+            paginacion.total === 1
+                ? 'libro'
+                : 'libros';
+
+        $('booksResultsCount').textContent =
+            `Mostrando ${paginacion.desde}–${paginacion.hasta} ` +
+            `de ${paginacion.total} ${etiqueta}`;
+
+    }
+
+    $('booksPageInfo').textContent =
+        `Página ${paginacion.pagina} de ${paginacion.totalPaginas}`;
+
+    $('booksCurrentPage').textContent =
+        String(paginacion.pagina);
+
+    $('booksResultsInfo').hidden = false;
+
+    $('booksPagination').hidden =
+        paginacion.total === 0;
+
+    actualizarDisponibilidad();
+
+}
+
+
+function ocultarPaginacion() {
+
+    paginacionActual = null;
+
+    $('booksResultsInfo').hidden = true;
+    $('booksPagination').hidden = true;
+
+    $('previousBooksPage').disabled = true;
+    $('nextBooksPage').disabled = true;
+
+}
+
+
+/* ==========================================================================
+   PORTADAS
+   ========================================================================== */
+
+function obtenerUrlPortada(portada) {
+
+    if (typeof portada !== 'string') {
+
+        return '';
+
+    }
+
+    const rutaValida =
+        /^\/uploads\/portadas\/[a-zA-Z0-9._-]+\.(?:jpe?g|png)$/i;
+
+    if (!rutaValida.test(portada)) {
+
+        return '';
+
+    }
+
+    return `${SERVER_BASE}${portada}`;
+
+}
+
+
+function crearPortada(libro) {
+
+    const contenedor = crearElemento(
+        'div',
+        'admin-book-cover'
+    );
+
+    function mostrarAlternativa() {
+
+        contenedor.classList.add(
+            'is-unavailable'
+        );
+
+        contenedor.replaceChildren(
+
+            crearElemento(
+                'span',
+                'admin-cover-placeholder',
+                'Portada no disponible'
+            )
+
+        );
+
+    }
+
+    const url = obtenerUrlPortada(
+        libro.portada
+    );
+
+    if (!url) {
+
+        mostrarAlternativa();
+
+        return contenedor;
+
+    }
+
+    const imagen = document.createElement('img');
+
+    imagen.alt =
+        `Portada de ${libro.titulo || 'libro'}`;
+
+    imagen.loading = 'lazy';
+    imagen.decoding = 'async';
+
+    imagen.addEventListener(
+        'error',
+        mostrarAlternativa,
+        { once: true }
+    );
+
+    imagen.src = url;
+
+    contenedor.appendChild(imagen);
+
+    return contenedor;
+
+}
+
+
+function actualizarVistaPortada(portada) {
+
+    const imagen = $('editCoverPreview');
+
+    const url = obtenerUrlPortada(portada);
+
+    imagen.onerror = () => {
+
+        imagen.style.display = 'none';
+        imagen.removeAttribute('src');
+
+    };
+
+    if (url) {
+
+        imagen.src = url;
+        imagen.style.display = 'block';
+
+    } else {
+
+        imagen.removeAttribute('src');
+        imagen.style.display = 'none';
 
     }
 
@@ -406,85 +1174,889 @@ async function gestionarEstadoLibro(bookId) {
 
 
 /* ==========================================================================
-   ACTUALIZAR LIBRO
+   LISTADO PAGINADO DE LIBROS
    ========================================================================== */
 
-async function actualizarLibro(event) {
+async function cargarLibros() {
 
-    event.preventDefault();
+    if (cargandoListado || saliendo) {
 
-    const form = event.currentTarget;
-    const submitButton = form.querySelector('button[type="submit"]');
+        return false;
 
-    if (submitButton) {
-        submitButton.disabled = true;
     }
 
-    const bookId = document.getElementById('editBookId').value;
+    const contenedor = $('adminBooks');
 
-    if (!/^\d+$/.test(bookId)) {
-        alert('El identificador del libro no es válido.');
+    cargandoListado = true;
+    listadoDisponible = false;
 
-        if (submitButton) submitButton.disabled = false;
-        return;
-    }
+    ocultarPaginacion();
 
-    const datosLibro = new FormData();
+    actualizarDisponibilidad();
 
-    datosLibro.append('titulo', document.getElementById('editTitle').value.trim());
-    datosLibro.append('isbn', document.getElementById('editIsbn').value.trim());
-    datosLibro.append('descripcion', document.getElementById('editDescription').value.trim());
-    datosLibro.append('precio', document.getElementById('editPrice').value);
-    datosLibro.append('stock', document.getElementById('editStock').value);
-    datosLibro.append('fecha_publicacion', document.getElementById('editPublicationDate').value);
-    datosLibro.append('autor_id', document.getElementById('editAuthor').value);
-    datosLibro.append('categoria_id', document.getElementById('editCategory').value);
+    $('booksFiltersForm').setAttribute(
+        'aria-busy',
+        'true'
+    );
 
-    const nuevaPortada = document.getElementById('editCover')?.files[0];
+    contenedor.setAttribute(
+        'aria-busy',
+        'true'
+    );
 
-    if (nuevaPortada) {
-        datosLibro.append('portada', nuevaPortada);
-    }
+    contenedor.replaceChildren(
+
+        crearElemento(
+            'p',
+            'admin-loading',
+            'Cargando libros del catálogo...'
+        )
+
+    );
 
     try {
 
-        const response = await fetch(
-            `http://localhost:3000/api/libros/${bookId}`,
-            {
-                method: 'PUT',
-                headers: {
-                    Authorization: `Bearer ${obtenerToken()}`
-                },
-                body: datosLibro
-            }
+        const datos = await solicitarDatos(
+            construirConsultaLibros()
         );
 
-        const resultado = await leerRespuesta(response);
+        if (saliendo) return false;
 
-        if (!response.ok) {
+        if (!validarRespuestaPaginada(datos)) {
+
             throw new Error(
-                resultado.error || 'No se ha podido actualizar el libro'
+                'La respuesta del listado paginado no es válida.'
             );
+
         }
 
-        alert('Libro actualizado correctamente');
+        const libros = datos.libros;
 
-        document.getElementById('adminEditForm').hidden = true;
+        const fragmento =
+            document.createDocumentFragment();
 
-        cargarLibros();
+        if (libros.length === 0) {
+
+            fragmento.appendChild(
+
+                crearElemento(
+                    'p',
+                    'admin-empty',
+                    'No se han encontrado libros que coincidan con los criterios seleccionados.'
+                )
+
+            );
+
+        } else {
+
+            libros.forEach(libro => {
+
+                fragmento.appendChild(
+                    crearTarjetaLibro(libro)
+                );
+
+            });
+
+        }
+
+        contenedor.replaceChildren(fragmento);
+
+        listadoDisponible = true;
+
+        actualizarPaginacion(
+            datos.paginacion
+        );
+
+        return true;
 
     } catch (error) {
 
-        console.error('Error al actualizar el libro:', error);
-        alert(error.message || 'No se ha podido actualizar el libro.');
+        if (saliendo) return false;
+
+        contenedor.replaceChildren();
+
+        ocultarPaginacion();
+
+        gestionarError(
+            error,
+            'adminBooksMessage',
+            'No se han podido cargar los libros.'
+        );
+
+        return false;
 
     } finally {
 
-        if (submitButton) {
-            submitButton.disabled = false;
+        cargandoListado = false;
+
+        $('booksFiltersForm').setAttribute(
+            'aria-busy',
+            'false'
+        );
+
+        contenedor.setAttribute(
+            'aria-busy',
+            'false'
+        );
+
+        actualizarDisponibilidad();
+
+    }
+
+}
+
+
+/* ==========================================================================
+   TARJETAS DE LIBROS
+   ========================================================================== */
+
+function crearTarjetaLibro(libro) {
+
+    const activo = Number(libro.activo) === 1;
+
+    const tarjeta = crearElemento(
+        'article',
+        'admin-book-card'
+    );
+
+    const portada = crearPortada(libro);
+
+    const info = crearElemento(
+        'div',
+        'admin-book-info'
+    );
+
+    const categoria = crearElemento(
+        'p',
+        'admin-book-category',
+        libro.categoria || 'Sin categoría'
+    );
+
+    const estado = crearElemento(
+        'p',
+        `admin-book-status ${activo ? 'active' : 'inactive'}`,
+        activo ? 'Activo' : 'Dado de baja'
+    );
+
+    const titulo = crearElemento(
+        'h2',
+        '',
+        libro.titulo
+    );
+
+    const autor = crearElemento(
+        'p',
+        'admin-book-author',
+        libro.autor || 'Sin autor'
+    );
+
+    const descripcion = crearElemento(
+        'p',
+        'admin-book-description',
+        libro.descripcion || 'Sin descripción'
+    );
+
+    const datos = crearElemento(
+        'div',
+        'admin-book-data'
+    );
+
+    const precio = Number(libro.precio);
+
+    datos.append(
+
+        crearElemento(
+            'span',
+            '',
+            `ISBN: ${libro.isbn || 'No disponible'}`
+        ),
+
+        crearElemento(
+            'span',
+            '',
+            Number.isFinite(precio)
+                ? `${precio.toFixed(2)} €`
+                : 'Precio no disponible'
+        ),
+
+        crearElemento(
+            'span',
+            '',
+            `Stock: ${libro.stock ?? 'No disponible'}`
+        )
+
+    );
+
+    const acciones = crearElemento(
+        'div',
+        'admin-book-actions'
+    );
+
+    const editar = crearElemento(
+        'button',
+        'admin-edit-button',
+        'Editar'
+    );
+
+    editar.type = 'button';
+
+    editar.dataset.id = libro.id;
+    editar.dataset.action = 'edit';
+
+    editar.setAttribute(
+        'aria-label',
+        `Editar ${libro.titulo}`
+    );
+
+    editar.addEventListener('click', () => {
+
+        cargarLibroParaEditar(libro.id);
+
+    });
+
+    const cambiarEstado = crearElemento(
+        'button',
+        activo
+            ? 'admin-delete-button'
+            : 'admin-delete-button admin-reactivate-button',
+        activo ? 'Dar de baja' : 'Reactivar'
+    );
+
+    cambiarEstado.type = 'button';
+
+    cambiarEstado.dataset.id = libro.id;
+    cambiarEstado.dataset.action = 'state';
+
+    cambiarEstado.setAttribute(
+        'aria-label',
+        `${activo ? 'Dar de baja' : 'Reactivar'} ${libro.titulo}`
+    );
+
+    cambiarEstado.addEventListener('click', () => {
+
+        gestionarEstadoLibro(libro.id);
+
+    });
+
+    acciones.append(
+        editar,
+        cambiarEstado
+    );
+
+    info.append(
+        categoria,
+        estado,
+        titulo,
+        autor,
+        descripcion,
+        datos,
+        acciones
+    );
+
+    tarjeta.append(
+        portada,
+        info
+    );
+
+    return tarjeta;
+
+}
+
+
+/* ==========================================================================
+   AUTORES Y CATEGORÍAS
+   ========================================================================== */
+
+function rellenarSelect(
+    select,
+    elementos,
+    textoInicial,
+    obtenerEtiqueta,
+    permitirVacio = false
+) {
+
+    const fragmento =
+        document.createDocumentFragment();
+
+    const inicial = document.createElement('option');
+
+    inicial.value = '';
+    inicial.textContent = textoInicial;
+    inicial.disabled = !permitirVacio;
+    inicial.selected = true;
+    inicial.defaultSelected = true;
+
+    fragmento.appendChild(inicial);
+
+    elementos.forEach(elemento => {
+
+        const opcion = document.createElement('option');
+
+        opcion.value = elemento.id;
+
+        opcion.textContent =
+            obtenerEtiqueta(elemento);
+
+        fragmento.appendChild(opcion);
+
+    });
+
+    select.replaceChildren(fragmento);
+
+    select.value = '';
+
+}
+
+
+async function cargarAutoresYCategorias() {
+
+    catalogosDisponibles = false;
+
+    try {
+
+        const [autores, categorias] =
+            await Promise.all([
+
+                solicitarDatos(
+                    '/autores',
+                    {},
+                    false
+                ),
+
+                solicitarDatos(
+                    '/categorias',
+                    {},
+                    false
+                )
+
+            ]);
+
+        if (saliendo) return false;
+
+        if (
+            !Array.isArray(autores) ||
+            !Array.isArray(categorias) ||
+            !autores.every(autor =>
+                autor &&
+                esIdValido(autor.id) &&
+                typeof autor.nombre === 'string' &&
+                typeof autor.apellidos === 'string'
+            ) ||
+            !categorias.every(categoria =>
+                categoria &&
+                esIdValido(categoria.id) &&
+                typeof categoria.nombre === 'string'
+            )
+        ) {
+
+            throw new Error(
+                'La respuesta de autores o categorías no es válida.'
+            );
+
+        }
+
+        ['newAuthor', 'editAuthor'].forEach(id => {
+
+            rellenarSelect(
+                $(id),
+                autores,
+                'Selecciona un autor',
+                autor => `${autor.nombre} ${autor.apellidos}`
+            );
+
+        });
+
+        ['newCategory', 'editCategory'].forEach(id => {
+
+            rellenarSelect(
+                $(id),
+                categorias,
+                'Selecciona una categoría',
+                categoria => categoria.nombre
+            );
+
+        });
+
+        rellenarSelect(
+            $('booksCategory'),
+            categorias,
+            'Todas las categorías',
+            categoria => categoria.nombre,
+            true
+        );
+
+        $('booksCategory').value =
+            filtrosAplicados.categoria;
+
+        catalogosDisponibles =
+            autores.length > 0 &&
+            categorias.length > 0;
+
+        return catalogosDisponibles;
+
+    } catch (error) {
+
+        gestionarError(
+            error,
+            'adminBooksMessage',
+            'No se han podido cargar los autores o las categorías.'
+        );
+
+        return false;
+
+    } finally {
+
+        actualizarDisponibilidad();
+
+    }
+
+}
+
+
+/* ==========================================================================
+   APERTURA Y CIERRE DE FORMULARIOS
+   ========================================================================== */
+
+function abrirFormularioNuevo() {
+
+    if (
+        cargandoListado ||
+        procesando ||
+        saliendo ||
+        !sesionVerificada ||
+        !catalogosDisponibles ||
+        !listadoDisponible
+    ) {
+        return;
+    }
+
+    if (!$('newBookFormContainer').hidden) {
+
+        $('newTitle').focus();
+
+        return;
+
+    }
+
+    cerrarFormularioEdicion(false);
+
+    $('newBookForm').reset();
+
+    ocultarMensaje('adminBooksMessage');
+    ocultarMensaje('newBookMessage');
+
+    $('newBookFormContainer').hidden = false;
+
+    $('newBookButton').setAttribute(
+        'aria-expanded',
+        'true'
+    );
+
+    desplazarHasta(
+        $('newBookFormContainer')
+    );
+
+    $('newTitle').focus({
+        preventScroll: true
+    });
+
+}
+
+
+function cerrarFormularioNuevo(
+    devolverFoco = true
+) {
+
+    if (procesando) return;
+
+    $('newBookForm').reset();
+
+    $('newBookFormContainer').hidden = true;
+
+    $('newBookButton').setAttribute(
+        'aria-expanded',
+        'false'
+    );
+
+    ocultarMensaje('newBookMessage');
+
+    if (devolverFoco) {
+
+        $('newBookButton').focus();
+
+    }
+
+}
+
+
+function cerrarFormularioEdicion(
+    devolverFoco = false
+) {
+
+    if (procesando) return;
+
+    const id = $('editBookId').value;
+
+    $('editBookForm').reset();
+
+    $('editBookId').value = '';
+
+    $('adminEditForm').hidden = true;
+
+    actualizarVistaPortada('');
+
+    ocultarMensaje('editBookMessage');
+
+    if (devolverFoco && esIdValido(id)) {
+
+        const boton = $('adminBooks').querySelector(
+            `button[data-action="edit"][data-id="${Number(id)}"]`
+        );
+
+        boton?.focus();
+
+    }
+
+}
+
+
+/* ==========================================================================
+   OBTENER UN LIBRO
+   ========================================================================== */
+
+async function obtenerLibro(id) {
+
+    if (!esIdValido(id)) {
+
+        throw new Error(
+            'El identificador del libro no es válido.'
+        );
+
+    }
+
+    const libro = await solicitarDatos(
+        `/libros/${Number(id)}/admin`
+    );
+
+    if (
+        !libro ||
+        Number(libro.id) !== Number(id) ||
+        typeof libro.titulo !== 'string' ||
+        ![0, 1].includes(Number(libro.activo))
+    ) {
+
+        throw new Error(
+            'Los datos del libro no son válidos.'
+        );
+
+    }
+
+    return libro;
+
+}
+
+
+/* ==========================================================================
+   CARGAR LIBRO PARA EDITAR
+   ========================================================================== */
+
+async function cargarLibroParaEditar(id) {
+
+    if (
+        cargandoListado ||
+        procesando ||
+        saliendo ||
+        !sesionVerificada ||
+        !catalogosDisponibles ||
+        !listadoDisponible
+    ) {
+        return;
+    }
+
+    cerrarFormularioNuevo(false);
+    cerrarFormularioEdicion(false);
+
+    ocultarMensaje('adminBooksMessage');
+
+    cambiarEstadoOperacion(true);
+
+    mostrarMensaje(
+        'adminBooksMessage',
+        'Cargando datos del libro...'
+    );
+
+    try {
+
+        const libro = await obtenerLibro(id);
+
+        if (saliendo) return;
+
+        $('editBookId').value = libro.id;
+        $('editTitle').value = libro.titulo ?? '';
+        $('editIsbn').value = libro.isbn ?? '';
+
+        $('editDescription').value =
+            libro.descripcion ?? '';
+
+        $('editPrice').value = libro.precio ?? '';
+        $('editStock').value = libro.stock ?? '';
+
+        $('editPublicationDate').value =
+            typeof libro.fecha_publicacion === 'string'
+                ? libro.fecha_publicacion.split('T')[0]
+                : '';
+
+        $('editAuthor').value =
+            libro.autor_id ?? '';
+
+        $('editCategory').value =
+            libro.categoria_id ?? '';
+
+        $('editCover').value = '';
+
+        actualizarVistaPortada(libro.portada);
+
+        $('adminEditForm').hidden = false;
+
+        ocultarMensaje('adminBooksMessage');
+
+        if (
+            !$('editAuthor').value ||
+            !$('editCategory').value
+        ) {
+
+            mostrarMensaje(
+                'editBookMessage',
+                'El autor o la categoría actual no está disponible. Selecciona una opción válida antes de guardar.',
+                'error'
+            );
+
+        }
+
+    } catch (error) {
+
+        gestionarError(
+            error,
+            'adminBooksMessage',
+            'No se ha podido cargar el libro para editarlo.'
+        );
+
+    } finally {
+
+        cambiarEstadoOperacion(false);
+
+        if (
+            !saliendo &&
+            !$('adminEditForm').hidden
+        ) {
+
+            desplazarHasta($('adminEditForm'));
+
+            $('editTitle').focus({
+                preventScroll: true
+            });
+
         }
 
     }
+
+}
+
+
+/* ==========================================================================
+   VALIDACIÓN DE FORMULARIOS
+   ========================================================================== */
+
+function validarFecha(fecha) {
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
+
+        return false;
+
+    }
+
+    if (Number(fecha.slice(0, 4)) < 1000) {
+
+        return false;
+
+    }
+
+    const valor = new Date(
+        `${fecha}T00:00:00Z`
+    );
+
+    return (
+        !Number.isNaN(valor.getTime()) &&
+        valor.toISOString().slice(0, 10) === fecha
+    );
+
+}
+
+
+function validarFormulario(prefijo) {
+
+    const titulo = $(`${prefijo}Title`).value.trim();
+
+    const isbn = $(`${prefijo}Isbn`)
+        .value
+        .trim()
+        .replace(/[-\s]/g, '');
+
+    const descripcion =
+        $(`${prefijo}Description`).value.trim();
+
+    const precio = $(`${prefijo}Price`).value;
+
+    const stock = $(`${prefijo}Stock`).value;
+
+    const fecha =
+        $(`${prefijo}PublicationDate`).value;
+
+    const autor = $(`${prefijo}Author`).value;
+
+    const categoria =
+        $(`${prefijo}Category`).value;
+
+    const portada =
+        $(`${prefijo}Cover`).files[0];
+
+    if (!titulo || titulo.length > 200) {
+
+        return {
+            error: 'El título es obligatorio y no puede superar los 200 caracteres.'
+        };
+
+    }
+
+    if (!/^(?:\d{10}|\d{13})$/.test(isbn)) {
+
+        return {
+            error: 'El ISBN debe tener 10 o 13 dígitos.'
+        };
+
+    }
+
+    if (!descripcion) {
+
+        return {
+            error: 'La descripción es obligatoria.'
+        };
+
+    }
+
+    if (
+        new TextEncoder()
+            .encode(descripcion).length > 65535
+    ) {
+
+        return {
+            error: 'La descripción supera el tamaño máximo permitido.'
+        };
+
+    }
+
+    if (
+        !/^\d+(?:\.\d{1,2})?$/.test(precio) ||
+        !Number.isFinite(Number(precio)) ||
+        Number(precio) < 0 ||
+        Number(precio) > MAX_PRICE
+    ) {
+
+        return {
+            error: 'Introduce un precio válido con un máximo de dos decimales.'
+        };
+
+    }
+
+    if (
+        !/^\d+$/.test(stock) ||
+        !Number.isSafeInteger(Number(stock)) ||
+        Number(stock) < 0 ||
+        Number(stock) > MAX_STOCK
+    ) {
+
+        return {
+            error: 'El stock debe ser un número entero válido y no negativo.'
+        };
+
+    }
+
+    if (!validarFecha(fecha)) {
+
+        return {
+            error: 'Introduce una fecha de publicación válida.'
+        };
+
+    }
+
+    if (!esIdValido(autor)) {
+
+        return {
+            error: 'Selecciona un autor válido.'
+        };
+
+    }
+
+    if (!esIdValido(categoria)) {
+
+        return {
+            error: 'Selecciona una categoría válida.'
+        };
+
+    }
+
+    if (prefijo === 'new' && !portada) {
+
+        return {
+            error: 'Debes seleccionar una portada.'
+        };
+
+    }
+
+    if (portada) {
+
+        if (
+            !COVER_TYPES.includes(portada.type) ||
+            !/\.(?:jpe?g|png)$/i.test(portada.name)
+        ) {
+
+            return {
+                error: 'La portada debe ser una imagen JPG o PNG.'
+            };
+
+        }
+
+        if (
+            portada.size === 0 ||
+            portada.size > MAX_COVER_SIZE
+        ) {
+
+            return {
+                error: 'La portada debe contener datos y no puede superar los 5 MB.'
+            };
+
+        }
+
+    }
+
+    const datos = new FormData();
+
+    datos.append('titulo', titulo);
+    datos.append('isbn', isbn);
+    datos.append('descripcion', descripcion);
+    datos.append('precio', precio);
+    datos.append('stock', stock);
+    datos.append('fecha_publicacion', fecha);
+    datos.append('autor_id', autor);
+    datos.append('categoria_id', categoria);
+
+    if (portada) {
+
+        datos.append('portada', portada);
+
+    }
+
+    return { datos };
 
 }
 
@@ -497,69 +2069,189 @@ async function crearLibro(event) {
 
     event.preventDefault();
 
-    const form = event.currentTarget;
-    const submitButton = form.querySelector('button[type="submit"]');
+    await guardarLibro('new');
 
-    if (submitButton) {
-        submitButton.disabled = true;
+}
+
+
+/* ==========================================================================
+   ACTUALIZAR LIBRO
+   ========================================================================== */
+
+async function actualizarLibro(event) {
+
+    event.preventDefault();
+
+    await guardarLibro('edit');
+
+}
+
+
+/* ==========================================================================
+   GUARDAR LIBRO
+   ========================================================================== */
+
+async function guardarLibro(prefijo) {
+
+    if (
+        cargandoListado ||
+        procesando ||
+        saliendo ||
+        !sesionVerificada ||
+        !catalogosDisponibles
+    ) {
+        return;
     }
 
-    const datosLibro = new FormData();
+    const creando = prefijo === 'new';
 
-    datosLibro.append('titulo', document.getElementById('newTitle').value.trim());
-    datosLibro.append('isbn', document.getElementById('newIsbn').value.trim());
-    datosLibro.append('descripcion', document.getElementById('newDescription').value.trim());
-    datosLibro.append('precio', document.getElementById('newPrice').value);
-    datosLibro.append('stock', document.getElementById('newStock').value);
-    datosLibro.append('fecha_publicacion', document.getElementById('newPublicationDate').value);
-    datosLibro.append('autor_id', document.getElementById('newAuthor').value);
-    datosLibro.append('categoria_id', document.getElementById('newCategory').value);
+    const formulario = creando
+        ? $('newBookForm')
+        : $('editBookForm');
 
-    const portada = document.getElementById('newCover')?.files[0];
+    const boton = creando
+        ? $('createBookButton')
+        : $('updateBookButton');
 
-    if (portada) {
-        datosLibro.append('portada', portada);
+    const mensajeId = creando
+        ? 'newBookMessage'
+        : 'editBookMessage';
+
+    const id = creando
+        ? null
+        : $('editBookId').value;
+
+    ocultarMensaje(mensajeId);
+    ocultarMensaje('adminBooksMessage');
+
+    if (!formulario.reportValidity()) return;
+
+    if (!creando && !esIdValido(id)) {
+
+        mostrarMensaje(
+            mensajeId,
+            'El identificador del libro no es válido.',
+            'error'
+        );
+
+        return;
+
     }
+
+    const validacion = validarFormulario(prefijo);
+
+    if (validacion.error) {
+
+        mostrarMensaje(
+            mensajeId,
+            validacion.error,
+            'error'
+        );
+
+        return;
+
+    }
+
+    const textoOriginal = boton.textContent;
+
+    let guardado = false;
+
+    cambiarEstadoOperacion(true);
+
+    boton.textContent = creando
+        ? 'Creando libro...'
+        : 'Guardando cambios...';
 
     try {
 
-        const response = await fetch(
-            'http://localhost:3000/api/libros',
+        const resultado = await solicitarDatos(
+
+            creando
+                ? '/libros'
+                : `/libros/${Number(id)}`,
+
             {
-                method: 'POST',
-                headers: {
-                    Authorization: `Bearer ${obtenerToken()}`
-                },
-                body: datosLibro
+                method: creando ? 'POST' : 'PUT',
+                body: validacion.datos
             }
+
         );
 
-        const resultado = await leerRespuesta(response);
+        if (saliendo) return;
 
-        if (!response.ok) {
+        if (
+            typeof resultado.mensaje !== 'string' ||
+            (
+                creando &&
+                !esIdValido(resultado.libroId)
+            )
+        ) {
+
             throw new Error(
-                resultado.error || 'No se ha podido crear el libro'
+                'La respuesta del servidor no es válida.'
             );
+
         }
 
-        alert('Libro creado correctamente');
+        guardado = true;
 
-        form.reset();
+        const listadoActualizado =
+            await cargarLibros();
 
-        const container = document.getElementById('newBookFormContainer');
-        if (container) container.hidden = true;
+        if (saliendo) return;
 
-        cargarLibros();
+        if (listadoActualizado) {
+
+            mostrarMensaje(
+                'adminBooksMessage',
+                creando
+                    ? 'Libro creado correctamente.'
+                    : 'Libro actualizado correctamente.',
+                'success'
+            );
+
+        } else {
+
+            mostrarMensaje(
+                'adminBooksMessage',
+                'El libro se ha guardado, pero no se ha podido actualizar el listado. Recarga la página.',
+                'error'
+            );
+
+        }
 
     } catch (error) {
 
-        console.error('Error al crear el libro:', error);
-        alert(error.message || 'No se ha podido crear el libro.');
+        gestionarError(
+            error,
+            mensajeId,
+            creando
+                ? 'No se ha podido crear el libro.'
+                : 'No se ha podido actualizar el libro.'
+        );
 
     } finally {
 
-        if (submitButton) {
-            submitButton.disabled = false;
+        boton.textContent = textoOriginal;
+
+        cambiarEstadoOperacion(false);
+
+        if (guardado && !saliendo) {
+
+            if (creando) {
+
+                cerrarFormularioNuevo(false);
+
+            } else {
+
+                cerrarFormularioEdicion(false);
+
+            }
+
+            desplazarHasta(
+                $('adminBooksMessage')
+            );
+
         }
 
     }
@@ -568,88 +2260,112 @@ async function crearLibro(event) {
 
 
 /* ==========================================================================
-   AUTORES Y CATEGORÍAS
+   DAR DE BAJA Y REACTIVAR
    ========================================================================== */
 
-async function cargarAutoresYCategorias() {
+async function gestionarEstadoLibro(id) {
+
+    if (
+        cargandoListado ||
+        procesando ||
+        saliendo ||
+        !sesionVerificada ||
+        !listadoDisponible
+    ) {
+        return;
+    }
+
+    ocultarMensaje('adminBooksMessage');
+
+    cambiarEstadoOperacion(true);
+
+    let estadoActualizado = false;
 
     try {
 
-        const [autoresResponse, categoriasResponse] = await Promise.all([
-            fetch('http://localhost:3000/api/autores'),
-            fetch('http://localhost:3000/api/categorias')
-        ]);
+        const libro = await obtenerLibro(id);
 
-        if (!autoresResponse.ok || !categoriasResponse.ok) {
-            throw new Error('No se han podido obtener autores o categorías');
+        if (saliendo) return;
+
+        const activo = Number(libro.activo) === 1;
+
+        const mensaje = activo
+            ? `¿Seguro que quieres dar de baja "${libro.titulo}"?`
+            : `¿Quieres reactivar "${libro.titulo}"?`;
+
+        if (!window.confirm(mensaje)) {
+
+            return;
+
         }
 
-        const autores = await autoresResponse.json();
-        const categorias = await categoriasResponse.json();
+        await solicitarDatos(
 
-        const authorSelect = document.getElementById('editAuthor');
-        const categorySelect = document.getElementById('editCategory');
-        const newAuthorSelect = document.getElementById('newAuthor');
-        const newCategorySelect = document.getElementById('newCategory');
+            activo
+                ? `/libros/${Number(id)}`
+                : `/libros/${Number(id)}/reactivar`,
 
-        if (!Array.isArray(autores) || !Array.isArray(categorias)) {
-            throw new Error('La respuesta de autores o categorías no es válida');
+            {
+                method: activo ? 'DELETE' : 'PATCH'
+            }
+
+        );
+
+        if (saliendo) return;
+
+        estadoActualizado = true;
+
+        const listadoActualizado =
+            await cargarLibros();
+
+        if (saliendo) return;
+
+        if (listadoActualizado) {
+
+            mostrarMensaje(
+                'adminBooksMessage',
+                activo
+                    ? 'Libro dado de baja correctamente.'
+                    : 'Libro reactivado correctamente.',
+                'success'
+            );
+
+        } else {
+
+            mostrarMensaje(
+                'adminBooksMessage',
+                'El estado del libro se ha actualizado, pero no se ha podido recargar el listado. Recarga la página.',
+                'error'
+            );
+
         }
 
-        if (authorSelect) authorSelect.replaceChildren();
-        if (categorySelect) categorySelect.replaceChildren();
-        if (newAuthorSelect) newAuthorSelect.replaceChildren();
-        if (newCategorySelect) newCategorySelect.replaceChildren();
-
-        autores.forEach(autor => {
-
-            const label = `${autor.nombre} ${autor.apellidos}`;
-
-            if (authorSelect) {
-                const option = document.createElement('option');
-                option.value = autor.id;
-                option.textContent = label;
-                authorSelect.appendChild(option);
-            }
-
-            if (newAuthorSelect) {
-                const option = document.createElement('option');
-                option.value = autor.id;
-                option.textContent = label;
-                newAuthorSelect.appendChild(option);
-            }
-
-        });
-
-        categorias.forEach(categoria => {
-
-            if (categorySelect) {
-                const option = document.createElement('option');
-                option.value = categoria.id;
-                option.textContent = categoria.nombre;
-                categorySelect.appendChild(option);
-            }
-
-            if (newCategorySelect) {
-                const option = document.createElement('option');
-                option.value = categoria.id;
-                option.textContent = categoria.nombre;
-                newCategorySelect.appendChild(option);
-            }
-
-        });
+        desplazarHasta(
+            $('adminBooksMessage')
+        );
 
     } catch (error) {
 
-        console.error('Error al cargar autores y categorías:', error);
+        gestionarError(
+            error,
+            'adminBooksMessage',
+            'No se ha podido cambiar el estado del libro.'
+        );
+
+    } finally {
+
+        cambiarEstadoOperacion(false);
+
+        if (
+            estadoActualizado &&
+            !saliendo &&
+            Number($('editBookId').value) === Number(id)
+        ) {
+
+            cerrarFormularioEdicion(false);
+
+        }
 
     }
-
-    // Botón cancelar edición
-    document.getElementById('cancelEdit').addEventListener('click', () => {
-        document.getElementById('adminEditForm').hidden = true;
-        document.getElementById('editBookForm').reset();
-        document.getElementById('editCoverPreview').style.display = 'none';
-    });
 
 }

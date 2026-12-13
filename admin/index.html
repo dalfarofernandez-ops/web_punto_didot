@@ -1,9 +1,12 @@
+
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 
     <title>Panel de administración | Punto Didot</title>
 
@@ -22,9 +25,16 @@
                 <span>Administración</span>
             </div>
 
-            <nav class="admin-nav" aria-label="Navegación de administración">
+            <nav
+                class="admin-nav"
+                aria-label="Navegación de administración"
+            >
 
-                <a href="index.html" class="active">
+                <a
+                    href="index.html"
+                    class="active"
+                    aria-current="page"
+                >
                     Dashboard
                 </a>
 
@@ -72,28 +82,37 @@
         </aside>
 
 
-        <main class="admin-main">
+        <main
+            class="admin-main"
+            id="adminMain"
+            aria-labelledby="dashboardTitle"
+        >
 
             <header class="admin-header">
 
                 <div>
+
                     <p class="admin-eyebrow">
                         Panel de control
                     </p>
 
-                    <h1>
+                    <h1 id="dashboardTitle">
                         Dashboard
                     </h1>
+
                 </div>
 
             </header>
 
 
-            <section class="admin-content">
+            <section
+                class="admin-content"
+                aria-labelledby="dashboardWelcomeTitle"
+            >
 
                 <div class="admin-welcome">
 
-                    <h2>
+                    <h2 id="dashboardWelcomeTitle">
                         Bienvenido al panel de administración
                     </h2>
 
@@ -105,11 +124,30 @@
                 </div>
 
 
-                <div class="admin-stats">
+                <p
+                    id="dashboardMessage"
+                    class="admin-dashboard-message"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    hidden
+                ></p>
 
-                    <article class="admin-stat-card">
 
-                        <span>
+                <div
+                    class="admin-stats"
+                    id="dashboardStats"
+                    role="group"
+                    aria-label="Estadísticas generales de Punto Didot"
+                    aria-busy="false"
+                >
+
+                    <article
+                        class="admin-stat-card"
+                        aria-labelledby="totalBooksLabel"
+                    >
+
+                        <span id="totalBooksLabel">
                             Libros
                         </span>
 
@@ -119,9 +157,13 @@
 
                     </article>
 
-                    <article class="admin-stat-card">
 
-                        <span>
+                    <article
+                        class="admin-stat-card"
+                        aria-labelledby="totalUsersLabel"
+                    >
+
+                        <span id="totalUsersLabel">
                             Usuarios
                         </span>
 
@@ -131,9 +173,13 @@
 
                     </article>
 
-                    <article class="admin-stat-card">
 
-                        <span>
+                    <article
+                        class="admin-stat-card"
+                        aria-labelledby="totalOrdersLabel"
+                    >
+
+                        <span id="totalOrdersLabel">
                             Pedidos
                         </span>
 

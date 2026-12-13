@@ -113,7 +113,7 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "WebPage",
+        "@type": "ContactPage",
         "name": "Contacto",
         "url": "https://www.puntodidot.com/contacto.html",
         "description": "Ponte en contacto con PuntoDidot Editorial para hablar sobre tu proyecto."
@@ -156,7 +156,7 @@
             <li><a href="libreria.html">Librería</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="faq.html">FAQ</a></li>
-            <li><a href="contacto.html" class="active">Contacto</a></li>
+            <li><a href="contacto.html" class="active" aria-current="page">Contacto</a></li>
             <li id="userNav"></li>
 
         </ul>
@@ -187,22 +187,24 @@
         <a href="index.html">Inicio</a>
         <a href="publica.html">Publica con nosotros</a>
         <a href="servicios.html">Servicios</a>
-        <a href="funcionamiento.html">¡Funcionamiento¡</a>
+        <a href="funcionamiento.html">Funcionamiento</a>
         <a href="tarifas.html">Tarifas</a>
         <a href="libreria.html">Librería</a>
         <a href="blog.html">Blog</a>
         <a href="faq.html">FAQ</a>
-        <a href="contacto.html">Contacto</a>
+        <a href="contacto.html" aria-current="page">Contacto</a>
         <div id="mobileUserNav"></div>
 
     </nav>
 
 
+    <main id="contenido-principal">
+
     <!-- HERO DE PÁGINA -->
 
     <section
         class="page-hero contact-hero"
-        aria-label="Contacto"
+        aria-labelledby="contacto-title"
     >
 
         <div class="hero-bg"></div>
@@ -234,7 +236,7 @@
                 </p>
 
 
-                <h1 class="hero-title">
+                <h1 id="contacto-title" class="hero-title">
                     Cuéntanos tu proyecto,
                     <br>
                     te escuchamos
@@ -244,7 +246,7 @@
 
                 <p class="hero-subtitle">
                     Escríbenos sobre tu manuscrito o cualquier duda que tengas.
-                    Te responderemos personalmente en menos de 48 horas.
+                    Te responderemos personalmente en un plazo aproximado de 48 horas laborables.
                 </p>
 
             </div>
@@ -285,7 +287,7 @@
 
     <section
         class="contact-section"
-        aria-label="Formulario de contacto"
+        aria-labelledby="contact-form-title"
     >
 
         <p class="section-eyebrow">
@@ -293,7 +295,7 @@
         </p>
 
 
-        <h2 class="section-title">
+        <h2 id="contact-form-title" class="section-title">
             Envíanos tu mensaje
         </h2>
 
@@ -313,7 +315,7 @@
 
     <div class="contact-form reveal">
 
-        <form id="contactForm">
+        <form id="contactForm" aria-describedby="contact-privacy-note">
 
             <!-- Nombre + email -->
 
@@ -384,7 +386,7 @@
                 <div class="form-group">
 
                     <label for="genero">
-                        Género de tu obra
+                        Género de tu obra (opcional)
                     </label>
 
                     <select id="genero" name="genero">
@@ -508,10 +510,10 @@
 
             <!-- Nota legal -->
 
-            <p class="form-note">
+            <p class="form-note" id="contact-privacy-note">
 
-                Tus datos únicamente se utilizarán para responder
-                a tu consulta y nunca serán compartidos con terceros.
+                Utilizaremos tus datos para gestionar y responder a tu consulta.
+                Consulta nuestra política de privacidad para más información.
 
             </p>
 
@@ -523,6 +525,7 @@
         <div
             class="form-success"
             id="formSuccess"
+            tabindex="-1"
             role="status"
             aria-live="polite"
             hidden
@@ -854,7 +857,7 @@
 
     <section
         class="map-section"
-        aria-label="Ubicación de PuntoDidot Editorial"
+        aria-labelledby="contact-map-title"
     >
 
         <p class="section-eyebrow">
@@ -862,7 +865,7 @@
         </p>
 
 
-        <h2 class="section-title">
+        <h2 id="contact-map-title" class="section-title">
             Nuestra oficina en Madrid
         </h2>
 
@@ -903,189 +906,88 @@
     </section>
 
 
+    </main>
+
     <!-- =========================================================
          FOOTER
     ========================================================== -->
 
     <footer role="contentinfo">
-
-        <div class="footer-grid">
-
-
-            <!-- Marca -->
-
-            <div class="footer-brand">
-
-                <a
-                    href="index.html"
-                    class="footer-logo"
-                >
-
-                    <img
-                        src="assets/img/logos/logo_didot_footer_transparente.webp"
-                        alt="Logo de PuntoDidot Editorial"
-                    >
-
-                </a>
-
-
-                <p>
-                    Editorial especializada en autoedición profesional.
-                    Acompañamos a escritores durante todo el proceso de
-                    publicación respetando siempre sus derechos de autor.
-                </p>
-
-            </div>
-
-
-            <!-- Editorial -->
-
-            <div class="footer-col">
-
-                <h5>
-                    Editorial
-                </h5>
-
-                <ul>
-
-                    <li>
-                        <a href="publica.html">
-                            Publica con nosotros
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="servicios.html">
-                            Servicios editoriales
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="funcionamiento.html">
-                            Cómo funciona
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="tarifas.html">
-                            Tarifas
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Recursos -->
-
-            <div class="footer-col">
-
-                <h5>
-                    Recursos
-                </h5>
-
-                <ul>
-
-                    <li>
-                        <a href="blog.html">
-                            Blog
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="libreria.html">
-                            Librería
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="faq.html">
-                            Preguntas frecuentes
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="contacto.html">
-                            Contacto
-                        </a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-
-            <!-- Redes -->
-
-            <div class="footer-col">
-
-                <h5>
-                    Síguenos
-                </h5>
-
-                <ul>
-
-                    <li>
-
-                        <a
-                            href="https://www.facebook.com/EdicionesPuntoDidot/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            Facebook
-                        </a>
-
-                    </li>
-
-                    <li>
-
-                        <a
-                            href="https://x.com/puntodidot_edi"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            X (Twitter)
-                        </a>
-
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-
-        <!-- Footer inferior -->
-
-        <div class="footer-bottom">
-
-            <p>
-                © 2026 PuntoDidot Editorial.
-                Todos los derechos reservados.
-            </p>
-
-
-            <div class="footer-legal">
-
-                <a href="aviso-legal.html">
-                    Aviso legal
-                </a>
-
-                <a href="privacidad.html">
-                    Política de privacidad
-                </a>
-
-                <a href="cookies.html">
-                    Política de cookies
-                </a>
-
-            </div>
-
-        </div>
-
-    </footer>
+      <div class="footer-grid">
+          <div class="footer-brand">
+              <a href="index.html" class="footer-logo">
+                  <img
+                      src="assets/img/logos/logo_didot_footer_transparente.webp"
+                      alt="Logo de PuntoDidot Editorial">
+              </a>
+              <p>
+                  Editorial especializada en autoedición profesional.
+                  Acompañamos a escritores durante todo el proceso de publicación respetando siempre sus derechos de autor.
+              </p>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Editorial
+              </h5>
+              <ul>
+                  <li><a href="publica.html">Publica con nosotros</a></li>
+                  <li><a href="servicios.html">Servicios editoriales</a></li>
+                  <li><a href="funcionamiento.html">Cómo funciona</a></li>
+                  <li><a href="tarifas.html">Tarifas</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Recursos
+              </h5>
+              <ul>
+                  <li><a href="blog.html">Blog</a></li>
+                  <li><a href="libreria.html">Librería</a></li>
+                  <li><a href="faq.html">Preguntas frecuentes</a></li>
+                  <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+              </ul>
+          </div>
+          <div class="footer-col">
+              <h5>
+                  Síguenos
+              </h5>
+              <ul>
+                  <li>
+                      <a
+                          href="https://www.facebook.com/EdicionesPuntoDidot"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          Facebook
+                      </a>
+                  </li>
+                  <li>
+                      <a
+                          href="https://x.com/puntodidot_edi"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          X (Twitter)
+                      </a>
+                  </li>
+              </ul>
+          </div>
+      </div>
+      <div class="footer-bottom">
+          <p>
+              © 2026 PuntoDidot Editorial. Todos los derechos reservados.
+          </p>
+          <div class="footer-legal">
+              <a href="aviso-legal.html">
+                  Aviso legal
+              </a>
+              <a href="privacidad.html">
+                  Política de privacidad
+              </a>
+              <a href="cookies.html">
+                  Política de cookies
+              </a>
+          </div>
+      </div>
+  </footer>
 
 
     <!-- =========================================================

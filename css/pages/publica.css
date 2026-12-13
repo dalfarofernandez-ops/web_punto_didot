@@ -5,17 +5,72 @@
 
 
 /* ==========================================================================
-   PROCESO EDITORIAL
+   01 · PORTADA PRINCIPAL
    ========================================================================== */
 
-.process-section {
+.publica-main .page-hero {
+    padding: 120px 5% 56px;
+}
+
+.publica-main .page-hero .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    max-width: var(--container-wide);
+    gap: clamp(32px, 5vw, 72px);
+    margin-inline: auto;
+}
+
+.publica-main .page-hero .page-hero-content {
+    width: 100%;
+    max-width: 640px;
+    min-width: 0;
+}
+
+.publica-main .page-hero .hero-title {
+    margin-bottom: var(--space-lg);
+    font-size: clamp(2.8rem, 4vw, 4rem);
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+.publica-main .page-hero .hero-subtitle {
+    max-width: 600px;
+    margin-bottom: var(--space-xl);
+    color: rgba(245, 240, 232, .85);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.publica-main .page-hero .breadcrumb,
+.publica-main .page-hero .breadcrumb a {
+    color: rgba(245, 240, 232, .8);
+}
+
+.publica-main .page-hero .hero-grid > .hero-anim {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    align-self: center;
+}
+
+.publica-main .hero-actions a {
+    text-align: center;
+}
+
+/* ==========================================================================
+   02 · PROCESO EDITORIAL
+   ========================================================================== */
+
+.publica-main .publica-process-section {
   background: var(--crema);
 }
 
 
-.process-grid {
+.publica-main .publica-process-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 
   gap: var(--space-lg);
 
@@ -23,7 +78,7 @@
 }
 
 
-.process-card {
+.publica-main .publica-process-card {
   position: relative;
 
   padding: 36px var(--space-lg);
@@ -40,14 +95,14 @@
 }
 
 
-.process-card:hover {
+.publica-main .publica-process-card:hover {
   transform: translateY(-4px);
 
   box-shadow: var(--shadow-lg);
 }
 
 
-.process-num {
+.publica-main .publica-process-num {
   margin-bottom: 18px;
 
   color: var(--dorado);
@@ -61,7 +116,7 @@
 }
 
 
-.process-card h3 {
+.publica-main .publica-process-card h3 {
   margin-bottom: 10px;
 
   font-size: 1.05rem;
@@ -69,7 +124,7 @@
 }
 
 
-.process-card p {
+.publica-main .publica-process-card p {
   color: var(--gris);
 
   font-size: 0.9rem;
@@ -82,14 +137,14 @@
    Servicios editoriales con fotografías
    ========================================================================== */
 
-.includes-section {
+.publica-main .includes-section {
   background: var(--blanco);
 
   text-align: center;
 }
 
 
-.includes-section .section-eyebrow {
+.publica-main .includes-section .section-eyebrow {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,7 +153,7 @@
 }
 
 
-.includes-section .section-title::after {
+.publica-main .includes-section .section-title::after {
   content: "";
   display: block;
 
@@ -111,7 +166,7 @@
 }
 
 
-.includes-section .section-subtitle {
+.publica-main .includes-section .section-subtitle {
   max-width: 800px;
 
   margin: 24px auto 0;
@@ -121,19 +176,19 @@
 }
 
 
-.includes-section .includes-grid {
+.publica-main .includes-section .includes-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 28px;
 
-  max-width: 1400px;
+  max-width: var(--container-wide);
 
   margin: 48px auto 0;
 }
 
 
-.includes-section .includes-card {
+.publica-main .includes-section .includes-card {
   display: flex;
   flex-direction: column;
 
@@ -144,9 +199,9 @@
   background: var(--blanco);
 
   border: 1px solid #d8cebd;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 
-  box-shadow: 0 4px 16px rgba(15, 27, 45, .05);
+  box-shadow: var(--shadow-sm);
 
   text-align: left;
 
@@ -156,16 +211,16 @@
 }
 
 
-.includes-section .includes-card:hover {
+.publica-main .includes-section .includes-card:hover {
   transform: none;
 
   border-color: #d8cebd;
 
-  box-shadow: 0 4px 16px rgba(15, 27, 45, .05);
+  box-shadow: var(--shadow-sm);
 }
 
 
-.includes-section .includes-image {
+.publica-main .includes-section .includes-image {
   display: block;
 
   width: 100%;
@@ -180,14 +235,14 @@
 }
 
 
-.includes-section .includes-content {
+.publica-main .includes-section .includes-content {
   flex: 1;
 
   padding: 28px;
 }
 
 
-.includes-section .includes-content h3 {
+.publica-main .includes-section .includes-content h3 {
   margin-bottom: 12px;
 
   color: var(--noche2);
@@ -199,7 +254,7 @@
 }
 
 
-.includes-section .includes-content p {
+.publica-main .includes-section .includes-content p {
   margin: 0;
 
   color: var(--gris);
@@ -213,9 +268,9 @@
    SERVICIOS EDITORIALES - RESPONSIVE
    ========================================================== */
 
-@media (max-width: 992px) {
+@media (max-width: 1024px) {
 
-  .includes-section .includes-grid {
+  .publica-main .includes-section .includes-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 24px;
@@ -224,20 +279,20 @@
 }
 
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
 
-  .includes-section .includes-grid {
+  .publica-main .includes-section .includes-grid {
     grid-template-columns: 1fr;
 
     gap: 24px;
     margin-top: 32px;
   }
 
-  .includes-section .includes-content {
+  .publica-main .includes-section .includes-content {
     padding: 22px;
   }
 
-  .includes-section .includes-content h3 {
+  .publica-main .includes-section .includes-content h3 {
     font-size: 1.2rem;
   }
 
@@ -248,7 +303,7 @@
    COMPROMISOS EDITORIALES
    ========================================================================== */
 
-.commit-section {
+.publica-main .commit-section {
   position: relative;
 
   overflow: hidden;
@@ -257,7 +312,7 @@
 }
 
 
-.commit-section::before {
+.publica-main .commit-section::before {
   content: "";
 
   position: absolute;
@@ -274,12 +329,12 @@
 }
 
 
-.commit-grid {
+.publica-main .commit-grid {
   position: relative;
   z-index: 1;
 
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: var(--space-xl);
 
@@ -287,12 +342,12 @@
 }
 
 
-.commit-card {
+.publica-main .commit-card {
   text-align: left;
 }
 
 
-.commit-num {
+.publica-main .commit-num {
   margin-bottom: 14px;
 
   color: var(--dorado);
@@ -303,7 +358,7 @@
 }
 
 
-.commit-card h3 {
+.publica-main .commit-card h3 {
   margin-bottom: 10px;
 
   color: var(--crema);
@@ -313,21 +368,21 @@
 }
 
 
-.commit-card p {
-  color: rgba(245, 240, 232, 0.55);
+.publica-main .commit-card p {
+  color: rgba(245, 240, 232, 0.85);
 
   font-size: 0.9rem;
   line-height: 1.7;
 }
 
 
-.commit-section .section-title {
+.publica-main .commit-section .section-title {
   color: var(--crema);
 }
 
 
-.commit-section .section-subtitle {
-  color: rgba(245, 240, 232, 0.6);
+.publica-main .commit-section .section-subtitle {
+  color: rgba(245, 240, 232, 0.85);
 }
 
 
@@ -335,7 +390,7 @@
    GÉNEROS EDITORIALES
    ========================================================================== */
 
-.genres-section {
+.publica-main .genres-section {
   background: var(--crema);
 
   padding-top: 80px;
@@ -345,7 +400,7 @@
 }
 
 
-.genres-section .section-eyebrow {
+.publica-main .genres-section .section-eyebrow {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -354,7 +409,7 @@
 }
 
 
-.genres-section .section-title::after {
+.publica-main .genres-section .section-title::after {
   content: "";
   display: block;
 
@@ -367,7 +422,7 @@
 }
 
 
-.genres-section .section-subtitle {
+.publica-main .genres-section .section-subtitle {
   max-width: 800px;
 
   margin: 24px auto 0;
@@ -377,109 +432,139 @@
 }
 
 
-.genres-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-
-  gap: 16px;
-
-  max-width: 1200px;
-
-  margin: 48px auto 0;
+/* Grupos editoriales: composición abierta, sin tarjetas ni sombras. */
+.publica-main .publica-genres-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-xl);
+    max-width: var(--container);
+    margin: 48px auto 0;
+    text-align: left;
 }
 
-
-.genres-wrap .genre-pill {
-  position: relative;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 70px;
-  padding: 18px 16px;
-
-  background: rgba(255, 255, 255, .45);
-  color: var(--noche2);
-
-  border: 2px solid var(--dorado);
-  border-radius: 4px;
-
-  font-family: "Playfair Display", serif;
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.4;
-
-  text-align: center;
-  white-space: normal;
-
-  cursor: default;
-
-  box-shadow: none;
-  transform: none;
-  transition: none;
-
-  flex: 0 0 calc((100% - 48px) / 4);
-  box-sizing: border-box;
-  min-width: 0;
+.publica-main .publica-genre-group {
+    min-width: 0;
+    border-top: 1px solid var(--dorado);
+    padding-top: var(--space-lg);
 }
 
-
-.genres-wrap .genre-pill:hover {
-  background: rgba(255, 255, 255, .45);
-  color: var(--noche2);
-
-  border-color: var(--dorado);
-
-  box-shadow: none;
-  transform: none;
-
-  cursor: default;
+.publica-main .publica-genre-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #94732e;
+    margin-bottom: var(--space-lg);
+    font-size: .85rem;
 }
 
-
-/* ==========================================================
-   ADAPTACIÓN RESPONSIVE
-   ========================================================== */
-
-@media (max-width: 992px) {
-
-  .genres-wrap .genre-pill {
-    flex-basis: calc((100% - 32px) / 3);
-  }
-
+.publica-main .publica-genre-group h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--noche2);
+    margin-bottom: var(--space-lg);
 }
 
+.publica-main .publica-genre-group ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
 
-@media (max-width: 768px) {
-
-  .genres-section {
-    padding-top: 56px;
-    padding-bottom: 56px;
-  }
-
-  .genres-wrap {
+.publica-main .publica-genre-group li {
+    display: flex;
+    align-items: baseline;
     gap: 12px;
-    margin-top: 32px;
-  }
-
-  .genres-wrap .genre-pill {
-    flex-basis: calc((100% - 12px) / 2);
-
-    min-height: 75px;
-    padding: 18px 12px;
-
+    margin-bottom: 10px;
+    color: var(--gris);
     font-size: .95rem;
-  }
-
+    line-height: 1.6;
 }
 
+.publica-main .publica-genre-group li::before {
+    content: "";
+    flex: 0 0 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--dorado);
+    align-self: flex-start;
+    margin-top: .65em;
+}
 
-@media (max-width: 400px) {
+.publica-main .publica-genres-note {
+    max-width: var(--container);
+    margin: 40px auto 0;
+    padding-top: var(--space-xl);
+    border-top: 1px solid #d8cebd;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--noche2);
+    line-height: 1.6;
+}
 
-  .genres-wrap .genre-pill {
-    flex-basis: 100%;
-  }
+@media (max-width: 1024px) {
+    .publica-main .publica-genres-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--space-2xl);
+    }
+}
 
+@media (max-width: 640px) {
+    .publica-main .genres-section {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+    .publica-main .publica-genres-grid {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 32px;
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVE · TABLET Y MÓVIL
+   ========================================================================== */
+
+.publica-main .publica-process-grid,
+.publica-main .commit-grid {
+    max-width: var(--container-wide);
+    margin-inline: auto;
+}
+
+@media (max-width: 1024px) {
+    .publica-main .page-hero { padding: 110px 5% 56px; }
+    .publica-main .page-hero .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 760px;
+        gap: var(--space-2xl);
+    }
+    .publica-main .page-hero .page-hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+    .publica-main .page-hero .breadcrumb,
+    .publica-main .page-hero .hero-eyebrow,
+    .publica-main .page-hero .hero-actions { justify-content: center; }
+    .publica-main .page-hero .hero-subtitle { margin-inline: auto; }
+    .publica-main .page-hero .hero-grid > .hero-anim { max-width: 360px; order: -1; }
+    .publica-main .publica-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .publica-main .commit-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .publica-main .page-hero { padding: 100px 5% 40px; }
+    .publica-main .page-hero .hero-grid { gap: var(--space-xl); }
+    .publica-main .page-hero .hero-grid > .hero-anim { max-width: 260px; }
+    .publica-main .page-hero .hero-title { font-size: clamp(2.2rem, 8vw, 3rem); }
+    .publica-main .page-hero .hero-title br { display: none; }
+    .publica-main .page-hero .hero-eyebrow::before { display: none; }
+    .publica-main .hero-actions { flex-direction: column; align-items: stretch; }
+    .publica-main .publica-process-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .publica-main .reveal { opacity: 1; transform: none; transition: none; }
+    .publica-main .publica-process-card { transition: none; }
+    .publica-main .publica-process-card:hover { transform: none; }
 }

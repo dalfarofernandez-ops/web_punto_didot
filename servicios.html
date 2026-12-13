@@ -80,7 +80,7 @@
     <ul class="nav-links" role="list">
       <li><a href="index.html">Inicio</a></li>
       <li><a href="publica.html" class="cta-nav">Publica con nosotros</a></li>
-      <li><a href="servicios.html" class="active">Servicios</a></li>
+      <li><a href="servicios.html" class="active" aria-current="page">Servicios</a></li>
       <li><a href="funcionamiento.html">Funcionamiento</a></li>
       <li><a href="tarifas.html">Tarifas</a></li>
       <li><a href="libreria.html">Librería</a></li>
@@ -89,7 +89,7 @@
       <li><a href="contacto.html">Contacto</a></li>
       <li id="userNav"></li>
     </ul>
-    <button class="hamburger" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
+    <button class="hamburger" id="menuBtn" type="button" aria-controls="mobileMenu" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
@@ -98,7 +98,7 @@
   <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
     <a href="index.html" onclick="closeMobile()">Inicio</a>
     <a href="publica.html" onclick="closeMobile()">Publica con nosotros</a>
-    <a href="servicios.html" onclick="closeMobile()">Servicios</a>
+    <a href="servicios.html" aria-current="page" onclick="closeMobile()">Servicios</a>
     <a href="funcionamiento.html" onclick="closeMobile()">Funcionamiento</a>
     <a href="tarifas.html" onclick="closeMobile()">Tarifas</a>
     <a href="libreria.html" onclick="closeMobile()">Librería</a>
@@ -108,13 +108,13 @@
     <div id="mobileUserNav"></div>
   </nav>
 
-  <main>
+  <main id="contenido-principal" class="servicios-main">
 
 <!-- HERO DE PÁGINA -->
 <section class="page-hero" aria-labelledby="servicios-title">
 
-  <div class="hero-bg"></div>
-  <div class="hero-lines"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-lines" aria-hidden="true"></div>
 
   <div class="hero-grid hero-grid-tight">
 
@@ -182,23 +182,23 @@
 </section>
   
   <!-- SERVICIOS DETALLADOS -->
-  <section class="services-section" aria-label="Nuestros servicios">
+  <section class="servicios-services-section" aria-labelledby="servicios-detallados-title">
     <p class="section-eyebrow">Qué ofrecemos</p>
-    <h2 class="section-title">Servicios editoriales para cada etapa de tu libro</h2>
+    <h2 id="servicios-detallados-title" class="section-title">Servicios editoriales para cada etapa de tu libro</h2>
     <p class="section-subtitle">Cada servicio está diseñado para cuidar un aspecto concreto de tu libro, con profesionales especializados en cada fase del proceso editorial.</p>
 
-    <div class="service-row reveal">
+    <div class="servicios-service-row reveal">
       <div>
         <span class="service-tag">01 · Edición</span>
         <h3>Corrección profesional</h3>
-        <p class="service-desc">Revisamos tu manuscrito con criterios editoriales profesionales para mejorar la claridad, la corrección lingüística y la experiencia de lectura, respetando siempre tu estilo como autor.</p>
-        <ul class="service-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Corrección ortotipográfica y gramatical</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Corrección de estilo y fluidez narrativa</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Informe editorial sobre estructura y ritmo</li>
+        <p class="servicios-service-desc">Revisamos tu manuscrito con criterios editoriales profesionales para mejorar la claridad, la corrección lingüística y la experiencia de lectura, respetando siempre tu estilo como autor.</p>
+        <ul class="servicios-service-list">
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Corrección ortotipográfica y gramatical</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Corrección de estilo y fluidez narrativa</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Informe editorial sobre estructura y ritmo</li>
         </ul>
       </div>
-      <div class="service-visual">
+      <div class="servicios-service-visual">
         <img
           src="assets/img/servicios/correccion.webp"
           alt="Manuscrito con anotaciones de corrección profesional"
@@ -210,18 +210,18 @@
       </div>
     </div>
 
-    <div class="service-row reverse reveal">
+    <div class="servicios-service-row reverse reveal">
       <div>
         <span class="service-tag">02 · Diseño</span>
         <h3>Maquetación interior</h3>
-        <p class="service-desc">Maquetamos el interior de tu libro siguiendo criterios editoriales profesionales, cuidando la lectura tanto en papel como en formato digital.</p>
-        <ul class="service-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Maquetación para impresión y ebook</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tipografías y estilos adaptados al género</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Índices, capitulares y elementos gráficos</li>
+        <p class="servicios-service-desc">Maquetamos el interior de tu libro siguiendo criterios editoriales profesionales, cuidando la lectura tanto en papel como en formato digital.</p>
+        <ul class="servicios-service-list">
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Maquetación para impresión y ebook</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tipografías y estilos adaptados al género</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Índices, capitulares y elementos gráficos</li>
         </ul>
       </div>
-      <div class="service-visual">
+      <div class="servicios-service-visual">
         <img
           src="assets/img/servicios/maquetacion.webp"
           alt="Libro abierto con retículas y elementos de maquetación editorial"
@@ -233,18 +233,18 @@
       </div>
     </div>
 
-    <div class="service-row reveal">
+    <div class="servicios-service-row reveal">
       <div>
         <span class="service-tag">03 · Diseño</span>
         <h3>Diseño de portada</h3>
-        <p class="service-desc">La portada es el primer contacto entre tu libro y el lector. Creamos cubiertas originales que transmiten la personalidad de tu obra y despiertan interés desde el primer vistazo.</p>
-        <ul class="service-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Propuestas de cubierta originales</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Rondas de revisión incluidas</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Contraportada y lomo para impresión</li>
+        <p class="servicios-service-desc">La portada es el primer contacto entre tu libro y el lector. Creamos cubiertas originales que transmiten la personalidad de tu obra y despiertan interés desde el primer vistazo.</p>
+        <ul class="servicios-service-list">
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Propuestas de cubierta originales</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Rondas de revisión incluidas</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Contraportada y lomo para impresión</li>
         </ul>
       </div>
-      <div class="service-visual">
+      <div class="servicios-service-visual">
         <img
           src="assets/img/servicios/diseno-portada.webp"
           alt="Diseño artístico de una portada con acabados dorados"
@@ -256,18 +256,18 @@
       </div>
     </div>
 
-    <div class="service-row reverse reveal">
+    <div class="servicios-service-row reverse reveal">
       <div>
         <span class="service-tag">04 · Trámites</span>
-        <h3>ISBN y registro legal</h3>
-        <p class="service-desc">Gestionamos todos los trámites editoriales necesarios para que tu libro tenga identidad legal y comercial.</p>
-        <ul class="service-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Asignación de ISBN</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Depósito legal</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Ficha técnica y metadatos editoriales</li>
+        <h3>ISBN y depósito legal</h3>
+        <p class="servicios-service-desc">Gestionamos el ISBN, el depósito legal y los trámites editoriales que correspondan para la correcta identificación y publicación de tu libro.</p>
+        <ul class="servicios-service-list">
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Asignación de ISBN</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Depósito legal</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Ficha técnica y metadatos editoriales</li>
         </ul>
       </div>
-      <div class="service-visual">
+      <div class="servicios-service-visual">
         <img
           src="assets/img/servicios/isbn.webp"
           alt="Documentación relacionada con el ISBN y el registro editorial"
@@ -279,18 +279,18 @@
       </div>
     </div>
 
-    <div class="service-row reveal">
+    <div class="servicios-service-row reveal">
       <div>
         <span class="service-tag">05 · Distribución</span>
         <h3>Distribución digital y física</h3>
-        <p class="service-desc">Hacemos que tu libro llegue a los principales canales de venta nacionales e internacionales, tanto en formato digital como impreso.</p>
-        <ul class="service-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Presencia en grandes librerías online</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Venta en formato ebook y papel bajo demanda</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Distribución internacional</li>
+        <p class="servicios-service-desc">Hacemos que tu libro llegue a los principales canales de venta nacionales e internacionales, tanto en formato digital como impreso.</p>
+        <ul class="servicios-service-list">
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Presencia en grandes librerías online</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Venta en formato ebook y papel bajo demanda</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Distribución internacional</li>
         </ul>
       </div>
-      <div class="service-visual">
+      <div class="servicios-service-visual">
         <img
           src="assets/img/servicios/distribucion-digital.webp"
           alt="Distribución de libros en formato digital y físico"
@@ -302,18 +302,18 @@
       </div>
     </div>
 
-    <div class="service-row reverse reveal">
+    <div class="servicios-service-row reverse reveal">
       <div>
         <span class="service-tag">06 · Difusión</span>
         <h3>Marketing y lanzamiento</h3>
-        <p class="service-desc">Te ayudamos a preparar el lanzamiento de tu libro con acciones de promoción adaptadas a tu público.</p>
-        <ul class="service-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Estrategia de lanzamiento personalizada</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Materiales para redes sociales</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Nota de prensa y contacto con medios</li>
+        <p class="servicios-service-desc">Te ayudamos a preparar el lanzamiento de tu libro con acciones de promoción adaptadas a tu público.</p>
+        <ul class="servicios-service-list">
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Estrategia de lanzamiento personalizada</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Materiales para redes sociales</li>
+          <li><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Nota de prensa y contacto con medios</li>
         </ul>
       </div>
-      <div class="service-visual">
+      <div class="servicios-service-visual">
         <img
           src="assets/img/servicios/marketing.webp"
           alt="Promoción editorial y lanzamiento de un libro"
@@ -327,13 +327,13 @@
   </section>
 
   <!-- EXTRAS -->
-  <section class="extras-section" aria-label="Servicios adicionales">
+  <section class="servicios-extras-section" aria-labelledby="servicios-complementarios-title">
 
     <p class="section-eyebrow">
       Servicios adicionales
     </p>
 
-    <h2 class="section-title">
+    <h2 id="servicios-complementarios-title" class="section-title">
       Servicios editoriales complementarios
     </h2>
 
@@ -342,13 +342,13 @@
       para ampliar el alcance y la calidad de tu libro.
     </p>
 
-    <div class="extras-grid">
+    <div class="servicios-extras-grid">
 
       <!-- ILUSTRACIÓN -->
-      <div class="extra-card reveal">
+      <div class="servicios-extra-card reveal">
 
         <img
-          class="extra-image"
+          class="servicios-extra-image"
           src="assets/img/servicios/ilustracion.webp"
           alt="Paleta de pintura y pinceles dorados"
           width="320"
@@ -357,7 +357,7 @@
           decoding="async"
         >
 
-        <h4>Ilustración</h4>
+        <h3>Ilustración</h3>
 
         <p>
           Ilustraciones originales para cubierta,
@@ -367,10 +367,10 @@
       </div>
 
       <!-- AUDIOLIBRO -->
-      <div class="extra-card reveal">
+      <div class="servicios-extra-card reveal">
 
         <img
-          class="extra-image"
+          class="servicios-extra-image"
           src="assets/img/servicios/audiolibro.webp"
           alt="Auriculares y micrófono de estudio dorados"
           width="320"
@@ -379,7 +379,7 @@
           decoding="async"
         >
 
-        <h4>Audiolibro</h4>
+        <h3>Audiolibro</h3>
 
         <p>
           Narración profesional de tu obra
@@ -389,10 +389,10 @@
       </div>
 
       <!-- TRADUCCIÓN -->
-      <div class="extra-card reveal">
+      <div class="servicios-extra-card reveal">
 
         <img
-          class="extra-image"
+          class="servicios-extra-image"
           src="assets/img/servicios/traduccion.webp"
           alt="Ilustración dorada de traducción e idiomas"
           width="320"
@@ -401,7 +401,7 @@
           decoding="async"
         >
 
-        <h4>Traducción</h4>
+        <h3>Traducción</h3>
 
         <p>
           Traducción profesional de tu libro
@@ -411,10 +411,10 @@
       </div>
 
       <!-- WEB DE AUTOR -->
-      <div class="extra-card reveal">
+      <div class="servicios-extra-card reveal">
 
         <img
-          class="extra-image"
+          class="servicios-extra-image"
           src="assets/img/servicios/web-autor.webp"
           alt="Pantalla con una página web de autor"
           width="320"
@@ -423,7 +423,7 @@
           decoding="async"
         >
 
-        <h4>Web de autor</h4>
+        <h3>Web de autor</h3>
 
         <p>
           Página personal sencilla para presentarte
@@ -437,13 +437,13 @@
   </section>
 
   <!-- FORMATOS -->
-  <section class="formats-section" aria-label="Formatos disponibles">
+  <section class="servicios-formats-section" aria-labelledby="formatos-title">
 
     <p class="section-eyebrow">
       Formatos
     </p>
 
-    <h2 class="section-title">
+    <h2 id="formatos-title" class="section-title">
       Tu libro en el formato que elijas
     </h2>
 
@@ -452,13 +452,13 @@
       o tiradas físicas, adaptándonos a las necesidades de cada autor.
     </p>
 
-    <div class="formats-grid">
+    <div class="servicios-formats-grid">
 
       <!-- EBOOK -->
-      <div class="format-card reveal">
+      <div class="servicios-format-card reveal">
 
         <img
-          class="format-image"
+          class="servicios-format-image"
           src="assets/img/servicios/ebook.webp"
           alt="Lector electrónico con acabados dorados"
           width="480"
@@ -474,19 +474,19 @@
           disponible en las principales tiendas digitales.
         </p>
 
-        <ul class="format-list">
+        <ul class="servicios-format-list">
           <li>Formato ePub y Kindle</li>
-          <li>Publicación en pocas semanas</li>
+          <li>Plazos adaptados a tu proyecto editorial</li>
           <li>Distribución internacional</li>
         </ul>
 
       </div>
 
       <!-- IMPRESIÓN BAJO DEMANDA -->
-      <div class="format-card reveal">
+      <div class="servicios-format-card reveal">
 
         <img
-          class="format-image"
+          class="servicios-format-image"
           src="assets/img/servicios/impresion-bajo-demanda.webp"
           alt="Máquina de impresión editorial con acabados dorados"
           width="480"
@@ -502,19 +502,19 @@
           sin necesidad de tiradas mínimas ni almacenamiento.
         </p>
 
-        <ul class="format-list">
+        <ul class="servicios-format-list">
           <li>Tapa blanda o tapa dura</li>
-          <li>Sin stock ni inversión inicial</li>
+          <li>Sin necesidad de invertir en una tirada inicial</li>
           <li>Disponible en librerías online</li>
         </ul>
 
       </div>
 
       <!-- TIRADA FÍSICA -->
-      <div class="format-card reveal">
+      <div class="servicios-format-card reveal">
 
         <img
-          class="format-image"
+          class="servicios-format-image"
           src="assets/img/servicios/tirada-fisica.webp"
           alt="Colección de libros encuadernados en azul noche y dorado"
           width="480"
@@ -530,7 +530,7 @@
           presentaciones, ferias del libro o venta directa.
         </p>
 
-        <ul class="format-list">
+        <ul class="servicios-format-list">
           <li>Lotes desde cantidades reducidas</li>
           <li>Ideal para presentaciones y eventos</li>
           <li>Mismo acabado editorial profesional</li>
@@ -543,13 +543,13 @@
   </section>
 
   <!-- CTA FINAL -->
-  <section class="cta-final" aria-label="Empieza tu publicación">
+  <section class="cta-final" aria-labelledby="servicios-cta-title">
     <div class="cta-final-content reveal">
       <p class="section-eyebrow">¿Empezamos?</p>
-      <h2>Empieza hoy a publicar tu libro</h2>
+      <h2 id="servicios-cta-title">Empieza hoy a publicar tu libro</h2>
       <p>Cuéntanos cómo es tu proyecto y te recomendaremos los servicios editoriales que mejor se adapten a tu libro, sin compromiso.</p>
       <div class="hero-actions">
-        <a href="publica.html" class="btn-primary">Cuéntanos tu proyecto</a>
+        <a href="contacto.html" class="btn-primary">Cuéntanos tu proyecto</a>
         <a href="tarifas.html" class="btn-secondary">Ver tarifas</a>
       </div>
     </div>

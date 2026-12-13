@@ -13,7 +13,7 @@ footer{
 
   background:#080F18;
 
-  border-top:1px solid rgba(201,168,76,.10);
+  border-top:1px solid rgba(201,168,76,.15);
 }
 
 
@@ -53,12 +53,6 @@ footer{
   width:auto;
   height:25px;
 
-  opacity:.85;
-
-  transition:opacity .25s ease;
-}
-
-.footer-logo:hover img{
   opacity:1;
 }
 
@@ -75,7 +69,7 @@ footer{
 .footer-brand p{
   max-width:280px;
 
-  color:rgba(245,240,232,.35);
+  color:rgba(245,240,232,.80);
 
   font-size:.85rem;
   line-height:1.75;
@@ -106,7 +100,7 @@ footer{
 }
 
 .footer-col a{
-  color:rgba(245,240,232,.40);
+  color:rgba(245,240,232,.85);
 
   font-size:.85rem;
 
@@ -116,7 +110,7 @@ footer{
 }
 
 .footer-col a:hover{
-  color:var(--crema);
+  color:var(--dorado);
 }
 
 
@@ -133,11 +127,11 @@ footer{
 
   padding-top:var(--space-lg);
 
-  border-top:1px solid rgba(245,240,232,.06);
+  border-top:1px solid rgba(245,240,232,.15);
 }
 
 .footer-bottom p{
-  color:rgba(245,240,232,.25);
+  color:rgba(245,240,232,.70);
 
   font-size:.78rem;
 }
@@ -148,7 +142,7 @@ footer{
 }
 
 .footer-legal a{
-  color:rgba(245,240,232,.25);
+  color:rgba(245,240,232,.75);
 
   font-size:.78rem;
 
@@ -158,5 +152,72 @@ footer{
 }
 
 .footer-legal a:hover{
-  color:rgba(245,240,232,.50);
+  color:var(--crema);
+}
+
+
+/* ==========================================================================
+   ACCESIBILIDAD · NAVEGACIÓN POR TECLADO
+   ========================================================================== */
+
+.footer-logo:focus-visible,
+.footer-col a:focus-visible,
+.footer-legal a:focus-visible{
+  outline:2px solid var(--dorado);
+  outline-offset:4px;
+  border-radius:2px;
+}
+
+
+/* ==========================================================================
+   FOOTER SIMPLIFICADO · CHECKOUT, LOGIN Y REGISTRO
+   ========================================================================== */
+
+footer.footer-simple{
+  padding:var(--space-xl) 5% var(--space-lg);
+  text-align:center;
+}
+
+.footer-simple .footer-logo{
+  width:fit-content;
+  max-width:100%;
+  margin:0 auto var(--space-lg);
+  justify-content:center;
+}
+
+.footer-simple .footer-bottom{
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:var(--space-sm);
+}
+
+.footer-simple .footer-legal{
+  position:static;
+  inset:auto;
+  z-index:auto;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:var(--space-sm) var(--space-lg);
+
+  width:100%;
+  height:auto;
+  padding:0;
+
+  background:transparent;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+
+  border:none;
+  box-shadow:none;
+  transition:none;
+}
+
+@media (prefers-reduced-motion: reduce){
+  .footer-simple .footer-legal a{
+    transition:none;
+  }
 }

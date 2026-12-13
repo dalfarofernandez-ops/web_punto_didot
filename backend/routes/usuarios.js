@@ -17,6 +17,26 @@ const loginLimiter = rateLimit({
     }
 });
 
+/* ==========================================================================
+   LIMITADOR DE REGISTRO
+   ========================================================================== */
+
+const registerLimiter = rateLimit({
+
+    windowMs: 15 * 60 * 1000,
+
+    limit: 5,
+
+    standardHeaders: true,
+
+    legacyHeaders: false,
+
+    message: {
+        error: 'Demasiados intentos de registro. Inténtalo de nuevo dentro de 15 minutos.'
+    }
+
+});
+
 router.get('/',verificarToken,verificarAdmin,async (req, res) => {
     const { rol } = req.query;
 
@@ -366,96 +386,186 @@ router.patch('/:id/reactivar', verificarToken, verificarAdmin, async (req, res) 
 
 });
 
-router.post('/', async (req, res) => {
+
+/* ==========================================================================
+   REGISTRO DE USUARIOS
+   Creación de cuentas de cliente
+   ========================================================================== */
+
+router.post('/', registerLimiter, async (req, res) => {
 
     try {
+
+        /* 01 · VALIDAR LOS DATOS RECIBIDOS */
 
         const {
             nombre,
             apellidos,
             email,
             password
-        } = req.body;
+        } = req.body ?? {};
 
         if (
             typeof nombre !== 'string' ||
             typeof apellidos !== 'string' ||
             typeof email !== 'string' ||
-            typeof password !== 'string' ||
-            !nombre.trim() ||
-            !apellidos.trim() ||
-            !email.trim() ||
-            !password ||
-            password.length < 8 ||
-            Buffer.byteLength(password, 'utf8') > 72
+            typeof password !== 'string'
         ) {
+
             return res.status(400).json({
                 error: 'Todos los campos son obligatorios y deben ser válidos'
             });
+
         }
 
+        /* 02 · NORMALIZAR LOS DATOS */
+
+        const nombreNormalizado = nombre.trim();
+        const apellidosNormalizados = apellidos.trim();
         const emailNormalizado = email.trim().toLowerCase();
+
+        if (
+            !nombreNormalizado ||
+            !apellidosNormalizados ||
+            !emailNormalizado ||
+            !password
+        ) {
+
+            return res.status(400).json({
+                error: 'Todos los campos son obligatorios'
+            });
+
+        }
+
+        /* 03 · VALIDAR LONGITUDES */
+
+        if (nombreNormalizado.length > 100) {
+
+            return res.status(400).json({
+                error: 'El nombre no puede superar los 100 caracteres'
+            });
+
+        }
+
+        if (apellidosNormalizados.length > 150) {
+
+            return res.status(400).json({
+                error: 'Los apellidos no pueden superar los 150 caracteres'
+            });
+
+        }
+
+        if (emailNormalizado.length > 150) {
+
+            return res.status(400).json({
+                error: 'El correo electrónico no puede superar los 150 caracteres'
+            });
+
+        }
+
+        /* 04 · VALIDAR EL EMAIL */
 
         const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
         if (!formatoEmail.test(emailNormalizado)) {
+
             return res.status(400).json({
                 error: 'El formato del email no es válido'
             });
+
         }
 
-        if (
-            nombre.trim().length > 100 ||
-            apellidos.trim().length > 100
-        ) {
+        /* 05 · VALIDAR LA CONTRASEÑA */
+
+        if (password.length < 8) {
+
             return res.status(400).json({
-                error: 'El nombre y los apellidos no pueden superar los 100 caracteres'
+                error: 'La contraseña debe tener al menos 8 caracteres'
             });
+
         }
+
+        if (Buffer.byteLength(password, 'utf8') > 72) {
+
+            return res.status(400).json({
+                error: 'La contraseña no puede superar los 72 bytes'
+            });
+
+        }
+
+        /* 06 · COMPROBAR SI EL EMAIL YA EXISTE */
 
         const [usuarios] = await pool.query(
-            'SELECT id FROM usuarios WHERE email = ?',
+            `
+            SELECT id
+            FROM usuarios
+            WHERE email = ?
+            LIMIT 1
+            `,
             [emailNormalizado]
         );
 
         if (usuarios.length > 0) {
+
             return res.status(409).json({
-                error: 'Ya existe un usuario con ese email'
+                error: 'Ya existe una cuenta registrada con ese correo electrónico'
             });
+
         }
 
-        const passwordHash =
-            await bcrypt.hash(password, 10);
+        /* 07 · GENERAR EL HASH DE LA CONTRASEÑA */
 
-        const [resultado] = await pool.query(`
-            INSERT INTO usuarios
-                (nombre, apellidos, email, password)
-            VALUES
-                (?, ?, ?, ?)
-        `, [
-            nombre.trim(),
-            apellidos.trim(),
-            emailNormalizado,
-            passwordHash
-        ]);
+        const passwordHash = await bcrypt.hash(password, 10);
 
-        res.status(201).json({
+        /* 08 · CREAR LA CUENTA */
+
+        const [resultado] = await pool.query(
+            `
+            INSERT INTO usuarios (
+                nombre,
+                apellidos,
+                email,
+                password,
+                rol,
+                activo
+            )
+            VALUES (?, ?, ?, ?, 'cliente', 1)
+            `,
+            [
+                nombreNormalizado,
+                apellidosNormalizados,
+                emailNormalizado,
+                passwordHash
+            ]
+        );
+
+        /* 09 · CONFIRMAR EL REGISTRO */
+
+        res.set('Cache-Control', 'no-store');
+
+        return res.status(201).json({
             mensaje: 'Usuario registrado correctamente',
             usuarioId: resultado.insertId
         });
 
     } catch (error) {
 
-        console.error('Error al registrar usuario:', error);
+        /* 10 · GESTIONAR ERRORES */
 
-        // El correo ya existe (índice UNIQUE)
         if (error.code === 'ER_DUP_ENTRY') {
+
             return res.status(409).json({
                 error: 'Ya existe una cuenta registrada con ese correo electrónico'
             });
+
         }
 
-        res.status(500).json({
+        console.error(
+            'Error al registrar usuario:',
+            error.code || error.name
+        );
+
+        return res.status(500).json({
             error: 'No se ha podido registrar el usuario'
         });
 
@@ -463,31 +573,40 @@ router.post('/', async (req, res) => {
 
 });
 
+
+/* ==========================================================================
+   INICIO DE SESIÓN
+   Autenticación mediante bcrypt y JWT
+   ========================================================================== */
+
 router.post('/login', loginLimiter, async (req, res) => {
 
     try {
 
-        const {
-            email,
-            password
-        } = req.body;
+        /* 01 · VALIDAR CREDENCIALES */
 
-        // Comprobar que los datos sean válidos
+        const { email, password } = req.body ?? {};
+
         if (
             typeof email !== 'string' ||
             typeof password !== 'string' ||
             !email.trim() ||
-            !password ||
-            password.length < 8 ||
-            Buffer.byteLength(password, 'utf8') > 72
+            !password
         ) {
             return res.status(400).json({
-                error: 'Email y contraseña son obligatorios y deben ser válidos'
+                error: 'Email y contraseña son obligatorios'
             });
         }
 
-        // Normalizar y validar el email
+        /* 02 · NORMALIZAR EL EMAIL */
+
         const emailNormalizado = email.trim().toLowerCase();
+
+        if (emailNormalizado.length > 150) {
+            return res.status(400).json({
+                error: 'El email no puede superar los 150 caracteres'
+            });
+        }
 
         const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -497,8 +616,32 @@ router.post('/login', loginLimiter, async (req, res) => {
             });
         }
 
-        // Buscar únicamente usuarios activos
-        const [usuarios] = await pool.query(`
+        /* 03 · VALIDAR LONGITUD DE LA CONTRASEÑA */
+
+        if (
+            password.length < 8 ||
+            Buffer.byteLength(password, 'utf8') > 72
+        ) {
+            return res.status(401).json({
+                error: 'Email o contraseña incorrectos'
+            });
+        }
+
+        /* 04 · COMPROBAR CONFIGURACIÓN JWT */
+
+        if (!process.env.JWT_SECRET) {
+
+            console.error('JWT_SECRET no está configurado');
+
+            return res.status(500).json({
+                error: 'Error interno del servidor'
+            });
+        }
+
+        /* 05 · BUSCAR USUARIO ACTIVO */
+
+        const [usuarios] = await pool.query(
+            `
             SELECT
                 id,
                 nombre,
@@ -509,38 +652,36 @@ router.post('/login', loginLimiter, async (req, res) => {
             FROM usuarios
             WHERE email = ?
             AND activo = 1
-        `, [emailNormalizado]);
+            LIMIT 1
+            `,
+            [emailNormalizado]
+        );
 
-        if (usuarios.length === 0) {
+        const usuario = usuarios[0];
+
+        /* 06 · VERIFICAR CONTRASEÑA */
+
+        if (!usuario) {
+
             return res.status(401).json({
                 error: 'Email o contraseña incorrectos'
             });
         }
 
-        const usuario = usuarios[0];
-
-        // Comparar la contraseña con el hash almacenado
         const passwordCorrecta = await bcrypt.compare(
             password,
             usuario.password
         );
 
         if (!passwordCorrecta) {
+
             return res.status(401).json({
                 error: 'Email o contraseña incorrectos'
             });
         }
 
-        // Comprobar que existe el secreto JWT
-        if (!process.env.JWT_SECRET) {
-            console.error('JWT_SECRET no está configurado');
+        /* 07 · GENERAR TOKEN JWT */
 
-            return res.status(500).json({
-                error: 'Error interno del servidor'
-            });
-        }
-
-        // Generar el token JWT
         const token = jwt.sign(
             {
                 id: usuario.id,
@@ -548,14 +689,20 @@ router.post('/login', loginLimiter, async (req, res) => {
             },
             process.env.JWT_SECRET,
             {
+                algorithm: 'HS256',
                 expiresIn: '2h'
             }
         );
 
-        // Devolver los datos del usuario
-        res.json({
+        /* 08 · EVITAR ALMACENAMIENTO EN CACHÉ */
+
+        res.set('Cache-Control', 'no-store');
+
+        /* 09 · DEVOLVER SESIÓN */
+
+        return res.status(200).json({
             mensaje: 'Inicio de sesión correcto',
-            token: token,
+            token,
             usuario: {
                 id: usuario.id,
                 nombre: usuario.nombre,
@@ -569,7 +716,7 @@ router.post('/login', loginLimiter, async (req, res) => {
 
         console.error('Error al iniciar sesión:', error);
 
-        res.status(500).json({
+        return res.status(500).json({
             error: 'No se ha podido iniciar sesión'
         });
 
@@ -577,31 +724,68 @@ router.post('/login', loginLimiter, async (req, res) => {
 
 });
 
+
+/* ==========================================================================
+   ACTUALIZAR PERFIL DEL USUARIO AUTENTICADO
+   ========================================================================== */
+
 router.patch('/perfil', verificarToken, async (req, res) => {
 
     try {
-        const { nombre, apellidos, email } = req.body;
+
+        const { nombre, apellidos, email } = req.body ?? {};
+
+        /* 01 · VALIDAR TIPOS DE DATOS */
 
         if (
             typeof nombre !== 'string' ||
             typeof apellidos !== 'string' ||
-            typeof email !== 'string' ||
-            !nombre.trim() ||
-            !apellidos.trim() ||
-            !email.trim()
+            typeof email !== 'string'
         ) {
             return res.status(400).json({
                 error: 'Nombre, apellidos y email son obligatorios y deben ser válidos'
             });
         }
 
-        if (nombre.trim().length > 100 || apellidos.trim().length > 100) {
+        /* 02 · NORMALIZAR DATOS */
+
+        const nombreNormalizado = nombre.trim();
+        const apellidosNormalizados = apellidos.trim();
+        const emailNormalizado = email.trim().toLowerCase();
+
+        /* 03 · VALIDAR CAMPOS OBLIGATORIOS */
+
+        if (
+            !nombreNormalizado ||
+            !apellidosNormalizados ||
+            !emailNormalizado
+        ) {
             return res.status(400).json({
-                error: 'El nombre y los apellidos no pueden superar los 100 caracteres'
+                error: 'Todos los campos son obligatorios'
             });
         }
 
-        const emailNormalizado = email.trim().toLowerCase();
+        /* 04 · VALIDAR LONGITUDES */
+
+        if (nombreNormalizado.length > 100) {
+            return res.status(400).json({
+                error: 'El nombre no puede superar los 100 caracteres'
+            });
+        }
+
+        if (apellidosNormalizados.length > 150) {
+            return res.status(400).json({
+                error: 'Los apellidos no pueden superar los 150 caracteres'
+            });
+        }
+
+        if (emailNormalizado.length > 150) {
+            return res.status(400).json({
+                error: 'El email no puede superar los 150 caracteres'
+            });
+        }
+
+        /* 05 · VALIDAR FORMATO DEL EMAIL */
 
         const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -611,10 +795,20 @@ router.patch('/perfil', verificarToken, async (req, res) => {
             });
         }
 
-        // Comprobar que el email no pertenece a otro usuario
+        /* 06 · COMPROBAR EMAIL DUPLICADO */
+
         const [usuarios] = await pool.query(
-            'SELECT id FROM usuarios WHERE email = ? AND id != ?',
-            [emailNormalizado, req.usuario.id]
+            `
+            SELECT id
+            FROM usuarios
+            WHERE email = ?
+            AND id != ?
+            LIMIT 1
+            `,
+            [
+                emailNormalizado,
+                req.usuario.id
+            ]
         );
 
         if (usuarios.length > 0) {
@@ -623,19 +817,47 @@ router.patch('/perfil', verificarToken, async (req, res) => {
             });
         }
 
-        // Actualizar únicamente los datos permitidos del perfil
+        /* 07 · ACTUALIZAR PERFIL */
+
         const [resultado] = await pool.query(
-            `UPDATE usuarios
-            SET nombre = ?, apellidos = ?, email = ?
-            WHERE id = ? AND activo = 1`,
-            [nombre.trim(), apellidos.trim(), emailNormalizado, req.usuario.id]
+            `
+            UPDATE usuarios
+            SET
+                nombre = ?,
+                apellidos = ?,
+                email = ?
+            WHERE id = ?
+            AND activo = 1
+            `,
+            [
+                nombreNormalizado,
+                apellidosNormalizados,
+                emailNormalizado,
+                req.usuario.id
+            ]
         );
 
         if (resultado.affectedRows === 0) {
-            return res.status(401).json({
-                error: 'Usuario no encontrado o desactivado'
-            });
+
+            const [usuariosActivos] = await pool.query(
+                `
+                SELECT id
+                FROM usuarios
+                WHERE id = ?
+                AND activo = 1
+                LIMIT 1
+                `,
+                [req.usuario.id]
+            );
+
+            if (usuariosActivos.length === 0) {
+                return res.status(401).json({
+                    error: 'Usuario no encontrado o desactivado'
+                });
+            }
         }
+
+        /* 08 · RESPUESTA CORRECTA */
 
         res.json({
             mensaje: 'Perfil actualizado correctamente'
@@ -643,18 +865,23 @@ router.patch('/perfil', verificarToken, async (req, res) => {
 
     } catch (error) {
 
-        console.error('Error al actualizar el perfil:', error);
+        /* 09 · GESTIÓN DE ERRORES */
 
-        // Email duplicado detectado por el índice UNIQUE
         if (error.code === 'ER_DUP_ENTRY') {
             return res.status(409).json({
                 error: 'Ese email ya está registrado'
             });
         }
 
+        console.error(
+            'Error al actualizar el perfil:',
+            error
+        );
+
         res.status(500).json({
             error: 'No se ha podido actualizar el perfil'
         });
+
     }
 
 });

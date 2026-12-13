@@ -1210,3 +1210,1059 @@ button {
     }
 
 }
+
+
+/* =========================================================
+   MEJORAS GENERALES DE ACCESIBILIDAD
+   ========================================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* NAVEGACIÓN MEDIANTE TECLADO */
+
+.admin-nav a:focus-visible,
+.admin-sidebar-footer a:focus-visible,
+.admin-sidebar-footer button:focus-visible {
+    outline: 2px solid var(--admin-gold);
+    outline-offset: 3px;
+}
+
+
+/* ESTADO DESHABILITADO DEL CIERRE DE SESIÓN */
+
+#adminLogout:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+#dashboardStats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#dashboardStats .admin-stat-card {
+    min-width: 0;
+}
+
+#dashboardStats .admin-stat-card strong {
+    overflow-wrap: anywhere;
+}
+
+
+/* MENSAJES DEL DASHBOARD */
+
+.admin-dashboard-message {
+    margin: 0 0 25px;
+    padding: 16px 20px;
+    border: 1px solid var(--admin-border);
+    border-left: 3px solid var(--admin-gold);
+    border-radius: 6px;
+    background: var(--admin-white);
+    color: var(--admin-text);
+    font-size: .85rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* ESTADO DE ERROR */
+
+.admin-dashboard-message.is-error {
+    border-color: #e8b4b4;
+    border-left-color: #b91c1c;
+    background: #fdf2f2;
+    color: #991b1b;
+}
+
+
+/* ESTADO DE CONFIRMACIÓN */
+
+.admin-dashboard-message.is-success {
+    border-color: #c5dfcc;
+    border-left-color: #287345;
+    background: #e3f4e8;
+    color: #287345;
+}
+
+
+/* ESTADO DE CARGA */
+
+#dashboardStats[aria-busy="true"] .admin-stat-card strong {
+    color: var(--admin-muted);
+}
+
+
+/* =========================================================
+   RESPONSIVE DEL DASHBOARD
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    #dashboardStats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .admin-dashboard-message {
+        padding: 14px 16px;
+    }
+
+}
+
+
+/* =========================================================
+   MOVIMIENTO REDUCIDO
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-nav a,
+    .admin-sidebar-footer a,
+    .admin-sidebar-footer button,
+    .admin-dashboard-message,
+    #dashboardStats .admin-stat-card {
+        transition: none;
+        animation: none;
+    }
+
+}
+
+
+/* ==========================================================================
+   ADMINISTRACIÓN DE LIBROS - BOTÓN NUEVO LIBRO
+   ========================================================================== */
+
+#newBookButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 48px;
+    padding: 14px 24px;
+
+    background-color: var(--admin-gold);
+    color: var(--admin-navy);
+
+    border: 1px solid var(--admin-gold);
+    border-radius: 5px;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Símbolo de adición */
+
+#newBookButton::before {
+    content: "+";
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* Estado hover */
+
+#newBookButton:hover:not(:disabled) {
+    background-color: #b8963d;
+    border-color: #b8963d;
+    box-shadow: 0 4px 12px rgba(15, 27, 45, 0.12);
+}
+
+/* Navegación mediante teclado */
+
+#newBookButton:focus-visible {
+    outline: 2px solid var(--admin-navy);
+    outline-offset: 4px;
+}
+
+/* Estado deshabilitado */
+
+#newBookButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 650px) {
+
+    .admin-page-intro:has(#newBookButton) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    #newBookButton {
+        width: 100%;
+        min-height: 48px;
+    }
+}
+
+/* Accesibilidad: movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #newBookButton {
+        transition: none;
+    }
+}
+
+
+/* ==========================================================================
+   ADMINISTRACIÓN DE LIBROS - MEJORAS DE INTERFAZ
+   ========================================================================== */
+
+
+/* ========================================
+   MENSAJES DE ESTADO
+======================================== */
+
+.admin-books-message {
+    margin: 0 0 25px;
+    padding: 16px 20px;
+
+    border: 1px solid var(--admin-border);
+    border-left: 3px solid var(--admin-gold);
+    border-radius: 6px;
+
+    background: var(--admin-white);
+    color: var(--admin-text);
+
+    font-size: .85rem;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.admin-books-message.is-success {
+    background: #e3f4e8;
+    border-color: #c5dfcc;
+    border-left-color: #287345;
+    color: #287345;
+}
+
+.admin-books-message.is-error {
+    background: #fdf2f2;
+    border-color: #e8b4b4;
+    border-left-color: #b91c1c;
+    color: #991b1b;
+}
+
+.admin-books-message.is-info {
+    background: var(--admin-white);
+    border-left-color: var(--admin-gold);
+    color: var(--admin-text);
+}
+
+
+/* ========================================
+   ESTADOS DEL LISTADO
+======================================== */
+
+#adminBooks[aria-busy="true"] {
+    cursor: progress;
+}
+
+#adminBooks .admin-loading,
+#adminBooks .admin-empty,
+#adminBooks .admin-error {
+    margin: 0;
+    padding: 25px;
+
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+
+    background: var(--admin-white);
+
+    font-size: .85rem;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+#adminBooks .admin-loading {
+    color: var(--admin-muted);
+}
+
+#adminBooks .admin-error {
+    background: #fdf2f2;
+    border-color: #e8b4b4;
+    color: #991b1b;
+}
+
+
+/* ========================================
+   TARJETAS DE LIBROS
+======================================== */
+
+#adminBooks .admin-book-card {
+    min-width: 0;
+    grid-template-columns: 120px minmax(0, 1fr);
+}
+
+#adminBooks .admin-book-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#adminBooks .admin-book-data span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#adminBooks .admin-book-actions {
+    flex-wrap: wrap;
+}
+
+
+/* ========================================
+   PORTADAS NO DISPONIBLES
+======================================== */
+
+#adminBooks .admin-book-cover.is-unavailable {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--admin-cream);
+    border: 1px solid var(--admin-border);
+
+    box-shadow: none;
+}
+
+#adminBooks .admin-cover-placeholder {
+    padding: 10px;
+
+    color: var(--admin-muted);
+
+    font-size: .7rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#editCoverPreview {
+    max-width: 100%;
+    border-radius: 4px;
+    object-fit: contain;
+}
+
+
+/* ========================================
+   FORMULARIOS
+======================================== */
+
+#newBookFormContainer,
+#adminEditForm {
+    min-width: 0;
+}
+
+#newBookForm .admin-form-row,
+#editBookForm .admin-form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#newBookForm .admin-form-group,
+#editBookForm .admin-form-group {
+    min-width: 0;
+}
+
+#newBookForm input,
+#newBookForm textarea,
+#newBookForm select,
+#editBookForm input,
+#editBookForm textarea,
+#editBookForm select {
+    max-width: 100%;
+    min-width: 0;
+}
+
+#newBookForm small,
+#editBookForm small {
+    color: var(--admin-muted);
+    font-size: .75rem;
+    line-height: 1.6;
+}
+
+#newBookForm .admin-edit-actions,
+#editBookForm .admin-edit-actions {
+    flex-wrap: wrap;
+}
+
+
+/* ========================================
+   ACCESIBILIDAD - FOCO VISIBLE
+======================================== */
+
+#newBookForm input:focus-visible,
+#newBookForm textarea:focus-visible,
+#newBookForm select:focus-visible,
+#newBookForm button:focus-visible,
+#editBookForm input:focus-visible,
+#editBookForm textarea:focus-visible,
+#editBookForm select:focus-visible,
+#editBookForm button:focus-visible,
+#adminBooks button:focus-visible {
+    outline: 2px solid var(--admin-navy);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   ESTADOS DESHABILITADOS
+======================================== */
+
+#newBookForm button:disabled,
+#editBookForm button:disabled,
+#adminBooks button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#newBookForm input:disabled,
+#newBookForm textarea:disabled,
+#newBookForm select:disabled,
+#editBookForm input:disabled,
+#editBookForm textarea:disabled,
+#editBookForm select:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+#newBookForm button:disabled:hover,
+#editBookForm button:disabled:hover,
+#adminBooks button:disabled:hover {
+    box-shadow: none;
+}
+
+
+/* ========================================
+   BOTÓN REACTIVAR LIBRO
+======================================== */
+
+#adminBooks .admin-reactivate-button {
+    border-color: #327f5a;
+    background: transparent;
+    color: #327f5a;
+}
+
+#adminBooks .admin-reactivate-button:hover:not(:disabled) {
+    background: #327f5a;
+    border-color: #327f5a;
+    color: var(--admin-white);
+}
+
+
+/* ========================================
+   RESPONSIVE - MÓVILES
+======================================== */
+
+@media (max-width: 650px) {
+
+    #adminBooks .admin-book-card {
+        grid-template-columns: 80px minmax(0, 1fr);
+    }
+
+    #newBookFormContainer,
+    #adminEditForm {
+        padding: 20px;
+    }
+
+    #newBookForm .admin-form-row,
+    #editBookForm .admin-form-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    #newBookForm .admin-edit-actions,
+    #editBookForm .admin-edit-actions {
+        flex-direction: column;
+    }
+
+    #newBookForm .admin-edit-actions button,
+    #editBookForm .admin-edit-actions button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    #adminBooks .admin-book-actions button {
+        min-height: 44px;
+    }
+
+    .admin-books-message {
+        padding: 14px 16px;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE - MÓVILES PEQUEÑOS
+======================================== */
+
+@media (max-width: 400px) {
+
+    #adminBooks .admin-book-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    #adminBooks .admin-book-cover {
+        width: 100px;
+        height: 150px;
+    }
+
+    #adminBooks .admin-book-actions button {
+        flex: 1 1 100%;
+    }
+}
+
+
+/* ========================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #newBookForm *,
+    #editBookForm *,
+    #adminBooks *,
+    .admin-books-message {
+        animation: none;
+        transition: none;
+        scroll-behavior: auto;
+    }
+}
+
+/* ========================================
+   SINOPSIS RESUMIDA - TARJETAS DE LIBROS
+======================================== */
+
+#adminBooks .admin-book-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+
+/* ==========================================================================
+   ADMINISTRACIÓN DE LIBROS - BUSCADOR, FILTROS Y PAGINACIÓN
+   ========================================================================== */
+
+
+/* ========================================
+   CONTENEDOR DE FILTROS
+======================================== */
+
+.admin-books-filters {
+    min-width: 0;
+    margin-bottom: 25px;
+    padding: 28px 30px;
+
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+
+    background: var(--admin-white);
+
+    box-shadow: 0 5px 20px rgba(15, 27, 45, .04);
+}
+
+.admin-books-filters h2 {
+    margin: 0 0 25px;
+
+    color: var(--admin-navy);
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+
+
+/* ========================================
+   FORMULARIO DE FILTROS
+======================================== */
+
+#booksFiltersForm {
+    margin: 0;
+}
+
+#booksFiltersFields {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+
+    border: none;
+}
+
+
+/* ========================================
+   CAMPO DE BÚSQUEDA
+======================================== */
+
+.admin-books-filters .admin-filter-search {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.admin-books-filters .admin-filter-search label,
+.admin-books-filters .admin-filter-group label {
+    color: var(--admin-text);
+
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+}
+
+#booksSearch {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 12px 15px;
+
+    border: 1px solid #d6dbe2;
+    border-radius: 5px;
+
+    background: var(--admin-white);
+    color: var(--admin-text);
+
+    font-family: inherit;
+    font-size: .9rem;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+#booksSearch::placeholder {
+    color: #657286;
+    opacity: 1;
+}
+
+
+/* ========================================
+   DISTRIBUCIÓN DE FILTROS
+======================================== */
+
+.admin-books-filters .admin-filters-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-books-filters .admin-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.admin-books-filters .admin-filter-group select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #d6dbe2;
+    border-radius: 5px;
+
+    background: var(--admin-white);
+    color: var(--admin-text);
+
+    font-family: inherit;
+    font-size: .85rem;
+
+    cursor: pointer;
+
+    transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+/* ========================================
+   ESTADOS DE LOS CAMPOS
+======================================== */
+
+#booksSearch:hover:not(:disabled),
+.admin-books-filters select:hover:not(:disabled) {
+    border-color: var(--admin-gold);
+}
+
+#booksSearch:focus,
+.admin-books-filters select:focus {
+    border-color: var(--admin-gold);
+
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, .12);
+}
+
+
+/* ========================================
+   BOTONES DEL BUSCADOR
+======================================== */
+
+.admin-books-filters .admin-filter-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--admin-border);
+}
+
+.admin-books-filters .admin-filter-submit,
+.admin-books-filters .admin-filter-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 12px 22px;
+
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
+}
+
+
+/* BOTÓN BUSCAR LIBROS */
+
+.admin-books-filters .admin-filter-submit {
+    border: 1px solid var(--admin-navy);
+
+    background: var(--admin-navy);
+    color: var(--admin-white);
+}
+
+.admin-books-filters .admin-filter-submit:hover:not(:disabled) {
+    background: var(--admin-navy-dark);
+    border-color: var(--admin-navy-dark);
+
+    box-shadow: 0 4px 12px rgba(15, 27, 45, .12);
+}
+
+
+/* BOTÓN LIMPIAR FILTROS */
+
+.admin-books-filters .admin-filter-clear {
+    border: 1px solid var(--admin-gold);
+
+    background: var(--admin-white);
+    color: var(--admin-navy);
+}
+
+.admin-books-filters .admin-filter-clear:hover:not(:disabled) {
+    background: var(--admin-gold);
+    color: var(--admin-navy);
+}
+
+
+/* ========================================
+   CONTADOR DE RESULTADOS
+======================================== */
+
+.admin-books-results {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+
+    margin: 0 0 20px;
+    padding: 0 2px;
+
+    color: #657286;
+
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+.admin-books-results p {
+    margin: 0;
+}
+
+#booksResultsCount {
+    color: var(--admin-text);
+    font-weight: 600;
+}
+
+#booksPageInfo {
+    font-size: .8rem;
+}
+
+
+/* ========================================
+   PAGINACIÓN
+======================================== */
+
+.admin-books-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-top: 30px;
+    padding: 25px 0 0;
+
+    border-top: 1px solid var(--admin-border);
+}
+
+
+/* BOTONES ANTERIOR Y SIGUIENTE */
+
+.admin-books-pagination .admin-pagination-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 44px;
+    padding: 10px 18px;
+
+    border: 1px solid var(--admin-border);
+    border-radius: 5px;
+
+    background: var(--admin-white);
+    color: var(--admin-navy);
+
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        border-color .2s ease,
+        color .2s ease;
+}
+
+.admin-books-pagination .admin-pagination-button span {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.admin-books-pagination .admin-pagination-button:hover:not(:disabled) {
+    border-color: var(--admin-gold);
+    background: var(--admin-gold);
+    color: var(--admin-navy);
+}
+
+
+/* PÁGINA ACTUAL */
+
+.admin-books-pagination .admin-pagination-current {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 14px;
+
+    border: 1px solid var(--admin-navy);
+    border-radius: 5px;
+
+    background: var(--admin-navy);
+    color: var(--admin-white);
+
+    font-size: .85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ========================================
+   ACCESIBILIDAD - FOCO VISIBLE
+======================================== */
+
+.admin-books-filters input:focus-visible,
+.admin-books-filters select:focus-visible,
+.admin-books-filters button:focus-visible,
+.admin-books-pagination button:focus-visible {
+    outline: 2px solid var(--admin-navy);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   CONTROLES DESHABILITADOS
+======================================== */
+
+.admin-books-filters input:disabled,
+.admin-books-filters select:disabled {
+    background: #f4f5f7;
+    color: #657286;
+
+    opacity: .8;
+    cursor: not-allowed;
+}
+
+.admin-books-filters button:disabled,
+.admin-books-pagination button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+
+/* ========================================
+   RESPONSIVE - ESCRITORIOS PEQUEÑOS
+   Y TABLETS
+======================================== */
+
+@media (max-width: 1200px) {
+
+    .admin-books-filters .admin-filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE - MÓVILES
+======================================== */
+
+@media (max-width: 650px) {
+
+    .admin-books-filters {
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+
+    .admin-books-filters h2 {
+        margin-bottom: 20px;
+        font-size: 1.35rem;
+    }
+
+    #booksFiltersFields {
+        gap: 18px;
+    }
+
+    .admin-books-filters .admin-filters-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    #booksSearch,
+    .admin-books-filters .admin-filter-group select {
+        font-size: 1rem;
+    }
+
+    .admin-books-filters .admin-filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .admin-books-filters .admin-filter-actions button {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .admin-books-results {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .admin-books-pagination {
+        gap: 10px;
+        margin-top: 25px;
+        padding-top: 20px;
+    }
+
+    .admin-books-pagination .admin-pagination-button {
+        padding: 10px 12px;
+        font-size: .8rem;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVE - MÓVILES PEQUEÑOS
+======================================== */
+
+@media (max-width: 400px) {
+
+    .admin-books-filters {
+        padding: 16px;
+    }
+
+    .admin-books-pagination {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .admin-books-pagination .admin-pagination-button {
+        min-width: 0;
+        padding: 10px 6px;
+        gap: 5px;
+    }
+
+}
+
+
+/* ========================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-books-filters *,
+    .admin-books-pagination * {
+        animation: none;
+        transition: none;
+        scroll-behavior: auto;
+    }
+
+}

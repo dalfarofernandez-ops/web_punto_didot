@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 
     <title>Mi perfil | Punto Didot</title>
 
@@ -13,18 +15,13 @@
 <body>
 
     <main>
-
-        <section class="login-section">
+        <section class="login-section" aria-labelledby="profileTitle">
 
             <div class="login-container">
 
-                <p class="section-eyebrow">
-                    Punto Didot
-                </p>
+                <p class="section-eyebrow">Punto Didot</p>
 
-                <h1>
-                    Mi perfil
-                </h1>
+                <h1 id="profileTitle">Mi perfil</h1>
 
                 <p class="login-intro">
                     Consulta y actualiza tus datos personales.
@@ -33,48 +30,39 @@
                 <form id="profileForm">
 
                     <div class="login-field">
-
-                        <label for="profileName">
-                            Nombre
-                        </label>
+                        <label for="profileName">Nombre</label>
 
                         <input
                             type="text"
                             id="profileName"
                             name="nombre"
+                            autocomplete="given-name"
                             required
                         >
-
                     </div>
 
                     <div class="login-field">
-
-                        <label for="profileSurname">
-                            Apellidos
-                        </label>
+                        <label for="profileSurname">Apellidos</label>
 
                         <input
                             type="text"
                             id="profileSurname"
                             name="apellidos"
+                            autocomplete="family-name"
                             required
                         >
-
                     </div>
 
                     <div class="login-field">
-
-                        <label for="profileEmail">
-                            Correo electrónico
-                        </label>
+                        <label for="profileEmail">Correo electrónico</label>
 
                         <input
                             type="email"
                             id="profileEmail"
                             name="email"
+                            autocomplete="email"
                             required
                         >
-
                     </div>
 
                     <p
@@ -82,7 +70,7 @@
                         class="login-message"
                         role="status"
                         aria-live="polite"
-                        hidden
+                        aria-atomic="true"
                     ></p>
 
                     <button
@@ -96,21 +84,109 @@
                 </form>
 
                 <p class="login-register">
-                    <a href="libreria.html">
-                        Volver a la librería
+                    <a
+                        href="libreria.html"
+                        class="login-submit profile-back-button"
+                    >
+                        ← Volver a la librería
                     </a>
                 </p>
 
             </div>
 
         </section>
-
     </main>
 
-    <script
-        type="module"
-        src="js/perfil.js"
-    ></script>
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="footer-logo">
+                    <img
+                        src="assets/img/logos/logo_didot_footer_transparente.webp"
+                        alt="Logo de Punto Didot Editorial"
+                    >
+                </a>
+
+                <p>
+                    Editorial especializada en autoedición profesional.
+                    Acompañamos a escritores durante todo el proceso
+                    de publicación respetando siempre sus derechos de autor.
+                </p>
+
+            </div>
+
+            <div class="footer-col">
+                <h5>Editorial</h5>
+
+                <ul>
+                    <li><a href="publica.html">Publica con nosotros</a></li>
+                    <li><a href="servicios.html">Servicios editoriales</a></li>
+                    <li><a href="funcionamiento.html">Cómo funciona</a></li>
+                    <li><a href="tarifas.html">Tarifas</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Recursos</h5>
+
+                <ul>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="libreria.html">Librería</a></li>
+                    <li><a href="faq.html">Preguntas frecuentes</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Síguenos</h5>
+
+                <ul>
+                    <li>
+                        <a
+                            href="https://www.facebook.com/EdicionesPuntoDidot"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Facebook
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://x.com/puntodidot_edi"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            X (Twitter)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 PuntoDidot Editorial. Todos los derechos reservados.
+            </p>
+
+            <div class="footer-legal">
+                <a href="aviso-legal.html">Aviso legal</a>
+                <a href="privacidad.html">Política de privacidad</a>
+                <a href="cookies.html">Política de cookies</a>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script type="module" src="js/perfil.js"></script>
 
 </body>
 

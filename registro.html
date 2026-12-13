@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
 
     <title>Crear cuenta | Punto Didot</title>
 
@@ -14,7 +16,10 @@
 
     <main>
 
-        <section class="register-section">
+        <section
+            class="register-section"
+            aria-labelledby="registerTitle"
+        >
 
             <div class="register-container">
 
@@ -22,7 +27,7 @@
                     Punto Didot
                 </p>
 
-                <h1>
+                <h1 id="registerTitle">
                     Crear cuenta
                 </h1>
 
@@ -31,7 +36,7 @@
                     y disfrutar de una experiencia personalizada.
                 </p>
 
-                <form id="registerForm">
+                <form id="registerForm" method="post">
 
                     <div class="register-field">
 
@@ -43,6 +48,8 @@
                             type="text"
                             id="nombre"
                             name="nombre"
+                            autocomplete="given-name"
+                            maxlength="100"
                             required
                         >
 
@@ -58,6 +65,8 @@
                             type="text"
                             id="apellidos"
                             name="apellidos"
+                            autocomplete="family-name"
+                            maxlength="150"
                             required
                         >
 
@@ -73,6 +82,10 @@
                             type="email"
                             id="email"
                             name="email"
+                            autocomplete="email"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            maxlength="150"
                             required
                         >
 
@@ -88,6 +101,8 @@
                             type="password"
                             id="password"
                             name="password"
+                            autocomplete="new-password"
+                            minlength="8"
                             required
                         >
 
@@ -96,11 +111,15 @@
                     <p
                         id="registerMessage"
                         class="register-message"
+                        role="status"
+                        aria-live="polite"
+                        aria-atomic="true"
                         hidden
                     ></p>
 
                     <button
                         type="submit"
+                        id="registerSubmitButton"
                         class="register-submit"
                     >
                         Crear cuenta
@@ -120,6 +139,31 @@
         </section>
 
     </main>
+
+    <footer class="footer-simple">
+
+        <a href="index.html" class="footer-logo">
+            <img
+                src="assets/img/logos/logo_didot_footer_transparente.webp"
+                alt="Logo de PuntoDidot Editorial"
+            >
+        </a>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 PuntoDidot Editorial. Todos los derechos reservados.
+            </p>
+
+            <nav class="footer-legal" aria-label="Información legal">
+                <a href="aviso-legal.html">Aviso legal</a>
+                <a href="privacidad.html">Política de privacidad</a>
+                <a href="cookies.html">Política de cookies</a>
+            </nav>
+
+        </div>
+
+    </footer>
 
     <script
         type="module"

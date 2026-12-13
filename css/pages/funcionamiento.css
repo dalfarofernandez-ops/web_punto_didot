@@ -13,7 +13,6 @@
 .process-section{
   background:var(--crema);
 }
-
 .process-section .section-heading{
   text-align:center;
 }
@@ -409,109 +408,58 @@
 }
 
 
-/* CUADRÍCULA */
-
+/* Filosofía: composición editorial abierta */
 .advantages-section .advantages-grid{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-
+  grid-template-columns:repeat(4,minmax(0,1fr));
   max-width:1200px;
-
-  gap:28px;
+  gap:32px;
   margin:48px auto 0;
 }
-
-
-/* TARJETAS */
-
 .advantages-section .advantage-card{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-
-  padding:32px;
-
-  background:var(--blanco);
-
-  border:1px solid rgba(201,168,76,.55);
-  border-radius:var(--radius-lg);
-
-  box-shadow:0 6px 20px rgba(15,27,45,.04);
-
+  min-width:0;
+  padding:26px 0 0;
+  border-top:1px solid var(--dorado);
   text-align:left;
 }
-
-
-/* ICONOS */
-
 .advantages-section .advantage-icon{
   display:flex;
   align-items:center;
-  justify-content:center;
-
-  width:64px;
-  height:64px;
-
   margin-bottom:22px;
-
-  background:rgba(201,168,76,.10);
-
-  border:1px solid rgba(201,168,76,.25);
-  border-radius:14px;
 }
-
 .advantages-section .advantage-icon svg{
   width:32px;
   height:32px;
-
   stroke:var(--dorado);
 }
-
-
-/* TEXTOS */
-
 .advantages-section .advantage-card h3{
   margin-bottom:12px;
-
   color:var(--texto);
-
   font-family:"Playfair Display",serif;
-  font-size:1.4rem;
-  font-weight:700;
+  font-size:1.35rem;
   line-height:1.3;
 }
-
 .advantages-section .advantage-card p{
   margin:0;
-
   color:var(--gris);
-
   font-size:.95rem;
   line-height:1.8;
 }
-
-
-/* ==========================================================
-   RESPONSIVE · NUESTRA FILOSOFÍA
-   ========================================================== */
-
-@media (max-width:768px){
-
-  .advantages-section .advantages-grid{
-    grid-template-columns:1fr;
-
-    gap:20px;
-    margin-top:32px;
-  }
-
-  .advantages-section .advantage-card{
-    padding:26px;
-  }
-
-  .advantages-section .section-title br{
-    display:none;
-  }
-
+.advantages-section .philosophy-note{
+  max-width:1200px;
+  margin:48px auto 0;
+  padding-top:32px;
+  border-top:1px solid var(--perla);
+  color:var(--texto);
+  font:italic 1.15rem/1.6 "Playfair Display",serif;
+  text-align:center;
+}
+@media(max-width:1024px){
+  .advantages-section .advantages-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:600px){
+  .advantages-section .advantages-grid{grid-template-columns:1fr;gap:28px;margin-top:32px;}
+  .advantages-section .philosophy-note{margin-top:32px;}
 }
 
 /* ==========================================================
@@ -684,4 +632,84 @@
     display:none;
   }
 
+}
+
+/* PORTADA · alineada con Servicios */
+.funcionamiento-main .page-hero {
+    padding: 120px 5% 56px;
+}
+
+.funcionamiento-main .page-hero .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    max-width: var(--container-wide);
+    gap: clamp(32px, 5vw, 72px);
+    margin-inline: auto;
+}
+
+.funcionamiento-main .page-hero .page-hero-content {
+    width: 100%;
+    max-width: 640px;
+    min-width: 0;
+}
+
+.funcionamiento-main .page-hero .hero-title {
+    margin-bottom: var(--space-lg);
+    font-size: clamp(2.5rem, 3.8vw, 4rem);
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+.funcionamiento-main .page-hero .hero-subtitle {
+    max-width: 600px;
+    margin-bottom: var(--space-xl);
+    color: rgba(245, 240, 232, .85);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.funcionamiento-main .page-hero .breadcrumb,
+.funcionamiento-main .page-hero .breadcrumb a {
+    color: rgba(245, 240, 232, .8);
+}
+
+.funcionamiento-main .page-hero .hero-grid > .hero-anim-logo {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    align-self: center;
+}
+
+.funcionamiento-main .hero-actions a {
+    text-align: center;
+}
+
+@media (max-width: 1024px) {
+    .funcionamiento-main .page-hero { padding: 110px 5% 56px; }
+    .funcionamiento-main .page-hero .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 760px;
+        gap: var(--space-2xl);
+    }
+    .funcionamiento-main .page-hero .page-hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+    .funcionamiento-main .page-hero .breadcrumb,
+    .funcionamiento-main .page-hero .hero-eyebrow,
+    .funcionamiento-main .page-hero .hero-actions { justify-content: center; }
+    .funcionamiento-main .page-hero .hero-subtitle { margin-inline: auto; }
+    .funcionamiento-main .page-hero .hero-grid > .hero-anim-logo { max-width: 360px; order: -1; }
+}
+
+@media (max-width: 640px) {
+    .funcionamiento-main .page-hero { padding: 100px 5% 40px; }
+    .funcionamiento-main .page-hero .hero-grid { gap: var(--space-xl); }
+    .funcionamiento-main .page-hero .hero-grid > .hero-anim-logo { max-width: 260px; }
+    .funcionamiento-main .page-hero .hero-title { font-size: clamp(2rem, 8vw, 3rem); }
+    .funcionamiento-main .page-hero .hero-title br { display: none; }
+    .funcionamiento-main .page-hero .hero-eyebrow::before { display: none; }
+    .funcionamiento-main .hero-actions { flex-direction: column; align-items: stretch; }
 }

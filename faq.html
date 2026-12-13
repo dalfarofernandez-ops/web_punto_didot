@@ -206,7 +206,7 @@
             </p>
 
             <h2 class="section-title">
-                Explora nuestras preguntas frecuentes por categorías
+                Explora las preguntas por categorías
             </h2>
 
             <p class="section-subtitle">
@@ -347,29 +347,23 @@
     </p>
     <div class="faq-search-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="faqSearch" placeholder="Busca una pregunta: ISBN, derechos, distribución, tarifas..." aria-label="Buscar pregunta" />
+      <input type="search" id="faqSearch" placeholder="Busca una pregunta: ISBN, derechos, distribución, tarifas..." aria-label="Buscar pregunta" />
     </div>
-    <div class="faq-cats-wrap">
-      <a href="#derechos" class="faq-cat-pill">Derechos de autor</a>
-      <a href="#proceso" class="faq-cat-pill">El proceso</a>
-      <a href="#tarifas-faq" class="faq-cat-pill">Tarifas y pagos</a>
-      <a href="#distribucion" class="faq-cat-pill">Distribución y ventas</a>
-      <a href="#manuscrito" class="faq-cat-pill">Tu manuscrito</a>
-    </div>
+    <p id="faqSearchStatus" class="faq-search-status" role="status" aria-live="polite"></p>
   </section>
 
   <!-- GRUPOS DE PREGUNTAS -->
   <section class="faq-section" aria-label="Listado de preguntas frecuentes">
 
     <div class="faq-group" id="derechos">
-        <h3 class="faq-group-title">
+        <h2 class="faq-group-title">
             <span class="faq-group-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/>
                 </svg>
             </span>
             Derechos de autor
-        </h3>
+        </h2>
 
         <div class="faq-item reveal" id="faq-derechos">
             <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-derechos">
@@ -452,7 +446,7 @@
     </div>
 
     <div class="faq-group" id="proceso">
-        <h3 class="faq-group-title">
+        <h2 class="faq-group-title">
             <span class="faq-group-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"/>
@@ -460,7 +454,7 @@
                 </svg>
             </span>
             El proceso de publicación
-        </h3>
+        </h2>
 
         <div class="faq-item reveal" id="faq-plazo">
 
@@ -577,7 +571,7 @@
 
     <div class="faq-group" id="tarifas-faq">
 
-        <h3 class="faq-group-title">
+        <h2 class="faq-group-title">
             <span class="faq-group-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="11" width="18" height="11" rx="2"/>
@@ -585,7 +579,7 @@
                 </svg>
             </span>
             Tarifas y pagos
-        </h3>
+        </h2>
 
         <div class="faq-item reveal" id="faq-pago">
             <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-pago">
@@ -690,7 +684,7 @@
 
     <div class="faq-group" id="distribucion">
 
-        <h3 class="faq-group-title">
+        <h2 class="faq-group-title">
             <span class="faq-group-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="9"/>
@@ -699,7 +693,7 @@
                 </svg>
             </span>
             Distribución y ventas
-        </h3>
+        </h2>
 
         <div class="faq-item reveal" id="faq-distribucion">
             <button class="faq-question" type="button" aria-expanded="false" aria-controls="answer-distribucion">
@@ -805,7 +799,7 @@
 
     <div class="faq-group" id="manuscrito">
 
-        <h3 class="faq-group-title">
+        <h2 class="faq-group-title">
             <span class="faq-group-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 20h9"/>
@@ -813,7 +807,7 @@
                 </svg>
             </span>
             Sobre tu manuscrito
-        </h3>
+        </h2>
 
         <div class="faq-item reveal" id="faq-terminado">
             <button
@@ -986,7 +980,7 @@
 
 
     <!-- CTA FINAL -->
-    <section class="cta-final editorial-cta" aria-labelledby="cta-final">
+    <section class="cta-final editorial-cta faq-cta" aria-labelledby="cta-final">
 
         <div class="cta-final-content reveal">
 

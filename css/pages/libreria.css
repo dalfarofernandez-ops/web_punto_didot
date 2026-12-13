@@ -1047,3 +1047,84 @@
   }
 
 }
+
+/* PORTADA · alineada con Tarifas, Servicios y Funcionamiento */
+.libreria-hero {
+    padding: 120px 5% 56px;
+}
+
+.libreria-hero .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    max-width: var(--container-wide);
+    gap: clamp(32px, 5vw, 72px);
+    margin-inline: auto;
+}
+
+.libreria-hero .page-hero-content {
+    width: 100%;
+    max-width: 640px;
+    min-width: 0;
+}
+
+.libreria-hero .hero-title {
+    margin-bottom: var(--space-lg);
+    font-size: clamp(2.2rem, 3.1vw, 3.25rem);
+    line-height: 1.12;
+    text-wrap: balance;
+    max-width: 100%;
+}
+
+.libreria-hero .hero-subtitle {
+    max-width: 600px;
+    margin-bottom: var(--space-xl);
+    color: rgba(245, 240, 232, .85);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.libreria-hero .breadcrumb,
+.libreria-hero .breadcrumb a {
+    color: rgba(245, 240, 232, .8);
+}
+
+.libreria-hero .hero-grid > .hero-anim-logo {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    align-self: center;
+}
+
+.libreria-hero .hero-actions a {
+    text-align: center;
+}
+
+@media (max-width: 1024px) {
+    .libreria-hero { padding: 110px 5% 56px; }
+    .libreria-hero .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 760px;
+        gap: var(--space-2xl);
+    }
+    .libreria-hero .page-hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+    .libreria-hero .breadcrumb,
+    .libreria-hero .hero-eyebrow,
+    .libreria-hero .hero-actions { justify-content: center; }
+    .libreria-hero .hero-subtitle { margin-inline: auto; }
+    .libreria-hero .hero-grid > .hero-anim-logo { max-width: 360px; order: -1; }
+}
+
+@media (max-width: 640px) {
+    .libreria-hero { padding: 100px 5% 40px; }
+    .libreria-hero .hero-grid { gap: var(--space-xl); }
+    .libreria-hero .hero-grid > .hero-anim-logo { max-width: 260px; }
+    .libreria-hero .hero-title { font-size: clamp(2rem, 8vw, 3rem); }
+    .libreria-hero .hero-title br { display: none; }
+    .libreria-hero .hero-eyebrow::before { display: none; }
+    .libreria-hero .hero-actions { flex-direction: column; align-items: stretch; }
+}

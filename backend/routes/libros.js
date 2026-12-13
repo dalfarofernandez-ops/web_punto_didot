@@ -1,351 +1,961 @@
 const express = require('express');
 const router = express.Router();
 const pool = require('../db');
-const multer = require('multer');
-const path = require('path');
-const fs = require('fs/promises');
-const sharp = require('sharp');
-const storage = multer.diskStorage({
+const fs = require('node:fs/promises');
 
-    destination: (req, file, cb) => {
-        cb(null, path.join(__dirname, '../uploads/portadas'));
-    },
-
-    filename: (req, file, cb) => {
-        const extension = path.extname(file.originalname).toLowerCase();
-        const nombreUnico = `portada-${Date.now()}-${Math.round(Math.random() * 1E9)}${extension}`;
-
-        cb(null, nombreUnico);
-    }
-
-});
-
-const upload = multer({
-    storage: storage,
-
-    limits: {
-        fileSize: 5 * 1024 * 1024
-    },
-
-    fileFilter: (req, file, cb) => {
-
-        const formatosPermitidos = ['image/jpeg', 'image/png'];
-
-        if (formatosPermitidos.includes(file.mimetype)) {
-            cb(null, true);
-        } else {
-            cb(new Error('Solo se permiten imágenes JPG o PNG'));
-        }
-
-    }
-});
-
-const subirPortada = (req, res, next) => {
-    upload.single('portada')(req, res, async (error) => {
-
-        if (error instanceof multer.MulterError) {
-            return res.status(400).json({
-                error: error.code === 'LIMIT_FILE_SIZE'
-                    ? 'La imagen no puede superar los 5 MB'
-                    : 'Error al subir la imagen'
-            });
-        }
-
-        if (error) {
-            return res.status(400).json({
-                error: error.message
-            });
-        }
-
-        // Si no se ha seleccionado una imagen, continuamos.
-        // Permite editar libros conservando su portada.
-        if (!req.file) {
-            return next();
-        }
-
-        const archivoOriginal = req.file.path;
-        const archivoTemporal = `${archivoOriginal}.procesado`;
-
-        try {
-
-            // Leer los metadatos reales de la imagen
-            const metadata = await sharp(archivoOriginal).metadata();
-
-            // Comprobar formato real
-            if (!['jpeg', 'png'].includes(metadata.format)) {
-                await fs.unlink(archivoOriginal);
-
-                return res.status(400).json({
-                    error: 'El archivo debe ser una imagen JPG o PNG válida'
-                });
-            }
-
-            // Comprobar dimensiones y evitar imágenes excesivamente grandes
-            if (
-                !metadata.width ||
-                !metadata.height ||
-                metadata.width * metadata.height > 25000000
-            ) {
-                await fs.unlink(archivoOriginal);
-
-                return res.status(400).json({
-                    error: 'Las dimensiones de la imagen no son válidas o son demasiado grandes'
-                });
-            }
-
-            // Decodificar y reconstruir la imagen
-            if (metadata.format === 'jpeg') {
-
-                await sharp(archivoOriginal)
-                    .rotate()
-                    .resize({
-                        width: 1200,
-                        height: 1600,
-                        fit: 'inside',
-                        withoutEnlargement: true
-                    })
-                    .jpeg({
-                        quality: 85,
-                        mozjpeg: true
-                    })
-                    .toFile(archivoTemporal);
-
-            } else {
-
-                await sharp(archivoOriginal)
-                    .rotate()
-                    .resize({
-                        width: 1200,
-                        height: 1600,
-                        fit: 'inside',
-                        withoutEnlargement: true
-                    })
-                    .png({
-                        compressionLevel: 9
-                    })
-                    .toFile(archivoTemporal);
-
-            }
-
-            // Sustituir la subida original por la imagen procesada
-            await fs.unlink(archivoOriginal);
-            await fs.rename(archivoTemporal, archivoOriginal);
-
-            // Actualizar el MIME según el formato procesado
-            req.file.mimetype = metadata.format === 'jpeg'
-                ? 'image/jpeg'
-                : 'image/png';
-
-            req.file.size = (await fs.stat(archivoOriginal)).size;
-
-            next();
-
-        } catch (error) {
-
-            // Limpiar archivos en caso de error
-            for (const ruta of [archivoOriginal, archivoTemporal]) {
-                try {
-                    await fs.unlink(ruta);
-                } catch (errorArchivo) {
-                    if (errorArchivo.code !== 'ENOENT') {
-                        console.error('Error al eliminar archivo:', errorArchivo);
-                    }
-                }
-            }
-
-            console.error('Error al procesar la imagen:', error);
-
-            return res.status(400).json({
-                error: 'La imagen no es válida o no se ha podido procesar'
-            });
-
-        }
-
-    });
-};
+const {
+    clasificarErrorDB,
+    esErrorDisponibilidad,
+    esErrorConcurrencia
+} = require('../utils/errores-db');
 
 const {
     verificarToken,
     verificarAdmin
 } = require('../middleware/auth');
 
-router.get('/', async (req, res) => {
-    try {
-        const [rows] = await pool.query(`
-            SELECT
-                l.id,
-                l.titulo,
-                l.isbn,
-                l.descripcion,
-                l.precio,
-                l.stock,
-                l.portada,
-                l.fecha_publicacion,
-                l.autor_id,
-                CONCAT(a.nombre, ' ', a.apellidos) AS autor,
-                c.nombre AS categoria
-            FROM libros l
-            JOIN autores a ON a.id = l.autor_id
-            JOIN categorias c ON c.id = l.categoria_id
-            WHERE l.activo = 1
-            ORDER BY l.id
-        `);
+const {
+    subirPortada,
+    eliminarPortadaSubida,
+    eliminarPortada,
+    obtenerRutaPortada
+} = require('../middleware/portadas');
 
-        res.json(rows);
+// ==========================================================================
+// CONSTANTES Y VALIDACIONES
+// ==========================================================================
 
-    } catch (error) {
-        console.error('Error al obtener libros:', error);
-
-        res.status(500).json({
-            error: 'No se han podido obtener los libros'
-        });
-    }
+const LIMITES_LIBRO = Object.freeze({
+    TITULO: 200,
+    DESCRIPCION: 65535,
+    PRECIO: 99999999.99,
+    STOCK: 2147483647,
+    ID: 2147483647
 });
 
-router.get('/admin',verificarToken,verificarAdmin,async (req, res) => {
-    try {
-        const [rows] = await pool.query(`
-            SELECT
-                l.id,
-                l.titulo,
-                l.isbn,
-                l.descripcion,
-                l.precio,
-                l.stock,
-                l.portada,
-                l.fecha_publicacion,
-                l.activo,
-                l.autor_id,
-                l.categoria_id,
-                CONCAT(a.nombre, ' ', a.apellidos) AS autor,
-                c.nombre AS categoria
-            FROM libros l
-            JOIN autores a ON a.id = l.autor_id
-            JOIN categorias c ON c.id = l.categoria_id
-            ORDER BY l.id
-        `);
+const esIdValido = (valor) => {
 
-        res.json(rows);
+    if (
+        typeof valor !== 'string' &&
+        typeof valor !== 'number'
+    ) {
+        return false;
+    }
+
+    if (!/^\d+$/.test(String(valor))) {
+        return false;
+    }
+
+    const numero = Number(valor);
+
+    return (
+        Number.isSafeInteger(numero) &&
+        numero > 0 &&
+        numero <= LIMITES_LIBRO.ID
+    );
+
+};
+
+const impedirCache = (req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    next();
+};
+
+const responderErrorDB = (
+    res,
+    error,
+    mensaje
+) => {
+
+    const clasificacion = clasificarErrorDB(error);
+
+    res.set('Cache-Control', 'no-store');
+
+    if (clasificacion.estadoHttp === 503) {
+
+        return res.status(503).json({
+            error: clasificacion.mensaje
+        });
+
+    }
+
+    if (esErrorConcurrencia(error)) {
+
+        return res.status(409).json({
+            error: clasificacion.mensaje
+        });
+
+    }
+
+    return res.status(500).json({
+        error: mensaje
+    });
+
+};
+
+const cerrarConexion = (conexion, descartar) => {
+
+    if (!conexion) {
+        return;
+    }
+
+    try {
+
+        if (descartar) {
+            conexion.destroy();
+        } else {
+            conexion.release();
+        }
 
     } catch (error) {
-        console.error('Error al obtener los libros para administración:', error);
 
-        res.status(500).json({
-            error: 'No se han podido obtener los libros'
-        });
+        console.error(
+            'Error al cerrar conexion:',
+            error.code || error.message
+        );
+
+        try {
+
+            conexion.destroy();
+
+        } catch (errorDestruccion) {
+
+            console.error(
+                'Error al descartar conexion:',
+                errorDestruccion.code ||
+                errorDestruccion.message
+            );
+
+        }
+
     }
-});
 
-// Crear un libro desde administración
-router.post('/', verificarToken, verificarAdmin, subirPortada, async (req, res) => {
+};
 
-    // Elimina la portada subida si la creación del libro falla
-    const eliminarPortadaSubida = async () => {
-        if (req.file?.path) {
-            try {
-                await fs.unlink(req.file.path);
-            } catch (error) {
-                if (error.code !== 'ENOENT') {
-                    console.error('No se pudo eliminar la portada subida:', error);
-                }
-            }
+const esFechaValida = (valor) => {
+
+    if (
+        typeof valor !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(valor)
+    ) {
+        return false;
+    }
+
+    const [anio, mes, dia] = valor.split('-').map(Number);
+
+    if (
+        anio < 1000 ||
+        anio > 9999 ||
+        mes < 1 ||
+        mes > 12 ||
+        dia < 1 ||
+        dia > 31
+    ) {
+        return false;
+    }
+
+    const fecha = new Date(Date.UTC(anio, mes - 1, dia));
+
+    return (
+        fecha.getUTCFullYear() === anio &&
+        fecha.getUTCMonth() === mes - 1 &&
+        fecha.getUTCDate() === dia
+    );
+
+};
+
+// ==========================================================================
+// VALIDAR Y NORMALIZAR LOS DATOS DE UN LIBRO
+// ==========================================================================
+
+const validarDatosLibro = (
+    datos,
+    archivo,
+    { portadaObligatoria = false } = {}
+) => {
+
+    if (
+        !datos ||
+        typeof datos !== 'object' ||
+        Array.isArray(datos)
+    ) {
+        return {
+            valido: false,
+            error: 'Los datos del libro no son válidos'
+        };
+    }
+
+    const {
+        titulo,
+        isbn,
+        descripcion,
+        precio,
+        stock,
+        fecha_publicacion,
+        autor_id,
+        categoria_id
+    } = datos;
+
+    // Título.
+
+    if (
+        typeof titulo !== 'string' ||
+        !titulo.trim()
+    ) {
+        return {
+            valido: false,
+            error: 'El título es obligatorio'
+        };
+    }
+
+    const tituloNormalizado = titulo.trim();
+
+    if (tituloNormalizado.length > LIMITES_LIBRO.TITULO) {
+        return {
+            valido: false,
+            error: 'El título no puede superar los 200 caracteres'
+        };
+    }
+
+    // ISBN.
+
+    if (
+        typeof isbn !== 'string' ||
+        !isbn.trim()
+    ) {
+        return {
+            valido: false,
+            error: 'El ISBN es obligatorio'
+        };
+    }
+
+    const isbnNormalizado = isbn
+        .trim()
+        .replace(/[-\s]/g, '');
+
+    if (!/^(?:\d{10}|\d{13})$/.test(isbnNormalizado)) {
+        return {
+            valido: false,
+            error: 'El ISBN debe tener 10 o 13 dígitos'
+        };
+    }
+
+    // Descripción.
+
+    if (
+        typeof descripcion !== 'string' ||
+        !descripcion.trim()
+    ) {
+        return {
+            valido: false,
+            error: 'La descripción es obligatoria'
+        };
+    }
+
+    const descripcionNormalizada = descripcion.trim();
+
+    if (
+        Buffer.byteLength(descripcionNormalizada, 'utf8') >
+        LIMITES_LIBRO.DESCRIPCION
+    ) {
+        return {
+            valido: false,
+            error: 'La descripción supera el tamaño máximo permitido'
+        };
+    }
+
+    // Precio.
+
+    if (
+        typeof precio !== 'string' ||
+        !/^\d+(?:\.\d{1,2})?$/.test(precio.trim())
+    ) {
+        return {
+            valido: false,
+            error: 'El precio debe ser un número válido con un máximo de dos decimales'
+        };
+    }
+
+    const precioNumero = Number(precio.trim());
+
+    if (
+        !Number.isFinite(precioNumero) ||
+        precioNumero < 0 ||
+        precioNumero > LIMITES_LIBRO.PRECIO
+    ) {
+        return {
+            valido: false,
+            error: 'El precio está fuera del rango permitido'
+        };
+    }
+
+    // Stock.
+
+    if (
+        typeof stock !== 'string' ||
+        !/^\d+$/.test(stock.trim())
+    ) {
+        return {
+            valido: false,
+            error: 'El stock debe ser un número entero igual o superior a cero'
+        };
+    }
+
+    const stockNumero = Number(stock.trim());
+
+    if (
+        !Number.isSafeInteger(stockNumero) ||
+        stockNumero < 0 ||
+        stockNumero > LIMITES_LIBRO.STOCK
+    ) {
+        return {
+            valido: false,
+            error: 'El stock está fuera del rango permitido'
+        };
+    }
+
+    // Fecha de publicación.
+
+    if (!esFechaValida(fecha_publicacion)) {
+        return {
+            valido: false,
+            error: 'La fecha de publicación no es válida'
+        };
+    }
+
+    // Autor.
+
+    if (!esIdValido(autor_id)) {
+        return {
+            valido: false,
+            error: 'El autor seleccionado no es válido'
+        };
+    }
+
+    // Categoría.
+
+    if (!esIdValido(categoria_id)) {
+        return {
+            valido: false,
+            error: 'La categoría seleccionada no es válida'
+        };
+    }
+
+    // Portada.
+
+    if (portadaObligatoria && !archivo) {
+        return {
+            valido: false,
+            error: 'La portada del libro es obligatoria'
+        };
+    }
+
+    return {
+        valido: true,
+        datos: {
+            titulo: tituloNormalizado,
+            isbn: isbnNormalizado,
+            descripcion: descripcionNormalizada,
+            precio: precioNumero,
+            stock: stockNumero,
+            fecha_publicacion,
+            autor_id: Number(autor_id),
+            categoria_id: Number(categoria_id)
         }
     };
 
+};
+
+// ==========================================================================
+// OBTENER LIBROS DEL CATÁLOGO PÚBLICO
+// ==========================================================================
+
+router.get('/', async (req, res) => {
+
     try {
 
-        const {
-            titulo,
-            isbn,
-            descripcion,
-            precio,
-            stock,
-            fecha_publicacion,
-            autor_id,
-            categoria_id
-        } = req.body;
+        const [rows] = await pool.query(`
 
-        const precioNumero = Number(precio);
-        const stockNumero = Number(stock);
+            SELECT
+                l.id,
+                l.titulo,
+                l.isbn,
+                l.descripcion,
+                l.precio,
+                l.stock,
+                l.portada,
+                DATE_FORMAT(
+                    l.fecha_publicacion,
+                    '%Y-%m-%d'
+                ) AS fecha_publicacion,
+                l.autor_id,
+                CONCAT(a.nombre, ' ', a.apellidos) AS autor,
+                c.nombre AS categoria
 
-        if (
-            typeof titulo !== 'string' ||
-            !titulo.trim() ||
-            titulo.trim().length > 200 ||
-            typeof isbn !== 'string' ||
-            !isbn.trim() ||
-            typeof descripcion !== 'string' ||
-            !req.file ||
-            (fecha_publicacion !== undefined &&
-                fecha_publicacion !== null &&
-                fecha_publicacion !== '' &&
-                (typeof fecha_publicacion !== 'string' ||
-                    !/^\d{4}-\d{2}-\d{2}$/.test(fecha_publicacion))) ||
-            precio === undefined ||
-            typeof precio !== 'string' ||
-            precio.trim() === '' ||
-            !Number.isFinite(precioNumero) ||
-            precioNumero < 0 ||
-            stock === undefined ||
-            typeof stock !== 'string' ||
-            stock.trim() === '' ||
-            !Number.isInteger(stockNumero) ||
-            stockNumero < 0 ||
-            !Number.isInteger(Number(autor_id)) ||
-            Number(autor_id) <= 0 ||
-            !Number.isInteger(Number(categoria_id)) ||
-            Number(categoria_id) <= 0
-        ) {
-            await eliminarPortadaSubida();
+            FROM libros l
 
-            return res.status(400).json({
-                error: 'Los datos del libro no son válidos'
-            });
+            STRAIGHT_JOIN autores a
+                ON a.id = l.autor_id
+
+            STRAIGHT_JOIN categorias c
+                ON c.id = l.categoria_id
+
+            WHERE l.activo = 1
+
+            ORDER BY l.id
+
+        `);
+
+        res.json(rows);
+
+    } catch (error) {
+
+        console.error('Error al obtener libros:', error);
+
+        return responderErrorDB(res, error, 'No se han podido obtener los libros');
+
+    }
+
+});
+
+// ==========================================================================
+// OBTENER TODOS LOS LIBROS DESDE ADMINISTRACIÓN
+// ==========================================================================
+
+router.get(
+    '/admin',
+    impedirCache,
+    verificarToken,
+    verificarAdmin,
+    async (req, res) => {
+
+        try {
+
+            const [rows] = await pool.query(`
+
+                SELECT
+                    l.id,
+                    l.titulo,
+                    l.isbn,
+                    l.descripcion,
+                    l.precio,
+                    l.stock,
+                    l.portada,
+                    DATE_FORMAT(
+                        l.fecha_publicacion,
+                        '%Y-%m-%d'
+                    ) AS fecha_publicacion,
+                    l.activo,
+                    l.autor_id,
+                    l.categoria_id,
+                    CONCAT(a.nombre, ' ', a.apellidos) AS autor,
+                    c.nombre AS categoria
+
+                FROM libros l
+
+                STRAIGHT_JOIN autores a
+                    ON a.id = l.autor_id
+
+                STRAIGHT_JOIN categorias c
+                    ON c.id = l.categoria_id
+
+                ORDER BY l.id
+
+            `);
+
+            res.json(rows);
+
+        } catch (error) {
+
+            console.error(
+                'Error al obtener libros para administración:',
+                error
+            );
+
+            return responderErrorDB(res, error, 'No se han podido obtener los libros');
+
         }
 
-        const isbnNormalizado = isbn.trim().replace(/[-\s]/g, '');
+    }
+);
 
-        if (!/^(?:\d{10}|\d{13})$/.test(isbnNormalizado)) {
-            await eliminarPortadaSubida();
+// ==========================================================================
+// LISTADO ADMINISTRATIVO CON BÚSQUEDA, FILTROS Y PAGINACIÓN
+// ==========================================================================
 
-            return res.status(400).json({
-                error: 'El ISBN debe tener 10 o 13 dígitos'
+router.get(
+    '/admin/paginados',
+    impedirCache,
+    verificarToken,
+    verificarAdmin,
+    async (req, res) => {
+
+        let conexion;
+        let transaccionIniciada = false;
+        let descartarConexion = false;
+
+        try {
+
+            const {
+                buscar = '',
+                estado = 'todos',
+                categoria = '',
+                orden = 'recientes',
+                page = '1',
+                limit = '10'
+            } = req.query;
+
+            const parametros = [
+                buscar,
+                estado,
+                categoria,
+                orden,
+                page,
+                limit
+            ];
+
+            if (!parametros.every(
+                valor => typeof valor === 'string'
+            )) {
+                return res.status(400).json({
+                    error: 'Los parámetros de búsqueda no son válidos'
+                });
+            }
+
+            const busqueda = buscar.trim();
+
+            if (busqueda.length > 200) {
+                return res.status(400).json({
+                    error: 'La búsqueda no puede superar los 200 caracteres'
+                });
+            }
+
+            const pagina = Number(page);
+            const limite = Number(limit);
+
+            if (
+                !/^\d+$/.test(page) ||
+                !Number.isSafeInteger(pagina) ||
+                pagina < 1 ||
+                pagina > 1000000
+            ) {
+                return res.status(400).json({
+                    error: 'El número de página no es válido'
+                });
+            }
+
+            if (!['10', '20', '50'].includes(limit)) {
+                return res.status(400).json({
+                    error: 'El límite debe ser de 10, 20 o 50 libros'
+                });
+            }
+
+            if (!['todos', 'activos', 'baja'].includes(estado)) {
+                return res.status(400).json({
+                    error: 'El filtro de estado no es válido'
+                });
+            }
+
+            if (
+                categoria !== '' &&
+                !esIdValido(categoria)
+            ) {
+                return res.status(400).json({
+                    error: 'La categoría no es válida'
+                });
+            }
+
+            // Ordenaciones permitidas.
+
+            const ordenaciones = new Map([
+                ['recientes', 'l.fecha_registro DESC, l.id DESC'],
+                ['titulo', 'l.titulo ASC, l.id ASC'],
+                ['titulo-desc', 'l.titulo DESC, l.id ASC'],
+                ['precio', 'l.precio ASC, l.id ASC'],
+                ['precio-desc', 'l.precio DESC, l.id ASC'],
+                ['stock', 'l.stock ASC, l.id ASC'],
+                ['stock-desc', 'l.stock DESC, l.id ASC']
+            ]);
+
+            if (!ordenaciones.has(orden)) {
+                return res.status(400).json({
+                    error: 'La ordenación no es válida'
+                });
+            }
+
+            const condiciones = [];
+            const valores = [];
+
+            // Búsqueda literal y parametrizada.
+
+            if (busqueda) {
+
+                const textoSeguro = busqueda.replace(
+                    /[!%_]/g,
+                    caracter => `!${caracter}`
+                );
+
+                const patron = `%${textoSeguro}%`;
+
+                condiciones.push(`
+                    (
+                        l.titulo LIKE ? ESCAPE '!'
+                        OR l.isbn LIKE ? ESCAPE '!'
+                        OR CONCAT(
+                            a.nombre,
+                            ' ',
+                            a.apellidos
+                        ) LIKE ? ESCAPE '!'
+                    )
+                `);
+
+                valores.push(patron, patron, patron);
+
+            }
+
+            // Filtro por estado.
+
+            if (estado === 'activos') {
+                condiciones.push('l.activo = ?');
+                valores.push(1);
+            }
+
+            if (estado === 'baja') {
+                condiciones.push('l.activo = ?');
+                valores.push(0);
+            }
+
+            // Filtro por categoría.
+
+            if (categoria !== '') {
+                condiciones.push('l.categoria_id = ?');
+                valores.push(Number(categoria));
+            }
+
+            const where = condiciones.length
+                ? `WHERE ${condiciones.join(' AND ')}`
+                : '';
+
+            const relaciones = `
+                FROM libros l
+                JOIN autores a
+                    ON a.id = l.autor_id
+                JOIN categorias c
+                    ON c.id = l.categoria_id
+            `;
+
+            // NUEVO: transacción de lectura consistente.
+
+            conexion = await pool.getConnection();
+
+            try {
+
+                await conexion.query(
+                    'SET TRANSACTION ISOLATION LEVEL REPEATABLE READ'
+                );
+
+                await conexion.query(
+                    'START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY'
+                );
+
+                transaccionIniciada = true;
+
+            } catch (error) {
+
+                descartarConexion = true;
+                throw error;
+
+            }
+
+            const finalizarLectura = async () => {
+
+                try {
+
+                    await conexion.commit();
+                    transaccionIniciada = false;
+
+                } catch (error) {
+
+                    descartarConexion = true;
+                    throw error;
+
+                }
+
+            };
+
+            // Obtener el número total de libros.
+
+            const [conteo] = await conexion.execute(`
+
+                SELECT COUNT(*) AS total
+
+                ${relaciones}
+
+                ${where}
+
+            `, valores);
+
+            const total = Number(conteo[0].total);
+
+            // Evitar consultas innecesarias sin resultados.
+
+            if (total === 0) {
+
+                await finalizarLectura();
+
+                return res.status(200).json({
+                    libros: [],
+                    paginacion: {
+                        pagina: 1,
+                        limite,
+                        total: 0,
+                        totalPaginas: 1,
+                        desde: 0,
+                        hasta: 0,
+                        hayAnterior: false,
+                        haySiguiente: false
+                    }
+                });
+
+            }
+
+            // Calcular la página válida.
+
+            const totalPaginas = Math.max(
+                1,
+                Math.ceil(total / limite)
+            );
+
+            const paginaActual = Math.min(
+                pagina,
+                totalPaginas
+            );
+
+            const offset = (paginaActual - 1) * limite;
+
+            // STRAIGHT_JOIN únicamente cuando está justificado.
+
+            const usarStraightJoin =
+                condiciones.length === 0 &&
+                orden === 'recientes';
+
+            const relacionesListado = usarStraightJoin
+                ? `
+                    FROM libros l
+                    STRAIGHT_JOIN autores a
+                        ON a.id = l.autor_id
+                    STRAIGHT_JOIN categorias c
+                        ON c.id = l.categoria_id
+                `
+                : relaciones;
+
+            // NUEVO: recuperar únicamente los 10 campos necesarios.
+
+            const [libros] = await conexion.execute(`
+
+                SELECT
+                    l.id,
+                    l.titulo,
+                    l.isbn,
+                    LEFT(l.descripcion, 600) AS descripcion,
+                    l.precio,
+                    l.stock,
+                    l.portada,
+                    l.activo,
+                    CONCAT(
+                        a.nombre,
+                        ' ',
+                        a.apellidos
+                    ) AS autor,
+                    c.nombre AS categoria
+
+                ${relacionesListado}
+
+                ${where}
+
+                ORDER BY ${ordenaciones.get(orden)}
+
+                LIMIT ? OFFSET ?
+
+            `, [
+                ...valores,
+                limite,
+                offset
+            ]);
+
+            // Finalizar la transacción antes de responder.
+
+            await finalizarLectura();
+
+            return res.status(200).json({
+                libros,
+                paginacion: {
+                    pagina: paginaActual,
+                    limite,
+                    total,
+                    totalPaginas,
+                    desde: libros.length > 0
+                        ? offset + 1
+                        : 0,
+                    hasta: offset + libros.length,
+                    hayAnterior: paginaActual > 1,
+                    haySiguiente: paginaActual < totalPaginas
+                }
             });
+
+        } catch (error) {
+
+            if (transaccionIniciada && conexion) {
+
+                try {
+
+                    await conexion.rollback();
+
+                } catch (rollbackError) {
+
+                    descartarConexion = true;
+
+                    console.error(
+                        'Error al revertir lectura:',
+                        rollbackError.code || rollbackError.message
+                    );
+
+                }
+
+            }
+
+            if (error.fatal) {
+                descartarConexion = true;
+            }
+
+            console.error(
+                'Error al obtener libros paginados:',
+                error.code || error.message
+            );
+
+            return responderErrorDB(res, error, 'No se han podido obtener los libros del catálogo');
+
+        } finally {
+
+            cerrarConexion(
+                conexion,
+                descartarConexion
+            );
+
         }
 
-        const [librosExistentes] = await pool.query(
-            'SELECT id FROM libros WHERE isbn = ?',
-            [isbnNormalizado]
-        );
+    }
+);
 
-        if (librosExistentes.length > 0) {
-            await eliminarPortadaSubida();
+// ==========================================================================
+// CREAR UN LIBRO
+// ==========================================================================
 
-            return res.status(409).json({
-                error: 'Ya existe un libro con ese ISBN'
-            });
-        }
+router.post(
+    '/',
+    impedirCache,
+    verificarToken,
+    verificarAdmin,
+    subirPortada,
+    async (req, res) => {
 
-        const [autores] = await pool.query(
-            'SELECT id FROM autores WHERE id = ? AND activo = 1',
-            [Number(autor_id)]
-        );
+        let libroCreado = false;
+        let insertIntentado = false;
 
-        const [categorias] = await pool.query(
-            'SELECT id FROM categorias WHERE id = ? AND activo = 1',
-            [Number(categoria_id)]
-        );
+        try {
 
-        if (autores.length === 0 || categorias.length === 0) {
-            await eliminarPortadaSubida();
+            const validacion = validarDatosLibro(
+                req.body,
+                req.file,
+                {
+                    portadaObligatoria: true
+                }
+            );
 
-            return res.status(400).json({
-                error: 'El autor o la categoría no existen o están inactivos'
-            });
-        }
+            if (!validacion.valido) {
 
-        const [resultado] = await pool.query(`
-            INSERT INTO libros (
+                await eliminarPortadaSubida(req.file);
+
+                return res.status(400).json({
+                    error: validacion.error
+                });
+
+            }
+
+            const {
+                titulo,
+                isbn,
+                descripcion,
+                precio,
+                stock,
+                fecha_publicacion,
+                autor_id,
+                categoria_id
+            } = validacion.datos;
+
+            // Comprobar autor y categoría en una sola consulta.
+
+            const [relaciones] = await pool.execute(`
+
+                SELECT
+                    EXISTS (
+                        SELECT 1
+                        FROM autores
+                        WHERE id = ?
+                          AND activo = 1
+                    ) AS autorValido,
+
+                    EXISTS (
+                        SELECT 1
+                        FROM categorias
+                        WHERE id = ?
+                          AND activo = 1
+                    ) AS categoriaValida
+
+            `, [
+                autor_id,
+                categoria_id
+            ]);
+
+            if (
+                Number(relaciones[0]?.autorValido) !== 1 ||
+                Number(relaciones[0]?.categoriaValida) !== 1
+            ) {
+
+                await eliminarPortadaSubida(req.file);
+
+                return res.status(400).json({
+                    error: 'El autor o la categoría no existen o están inactivos'
+                });
+
+            }
+
+            const portada =
+                `/uploads/portadas/${req.file.filename}`;
+
+            // NUEVO: la restricción UNIQUE garantiza el ISBN único.
+            // Se elimina el SELECT independiente de comprobación.
+
+            insertIntentado = true;
+
+            const [resultado] = await pool.execute(`
+
+                INSERT INTO libros (
+                    titulo,
+                    isbn,
+                    descripcion,
+                    precio,
+                    stock,
+                    portada,
+                    fecha_publicacion,
+                    autor_id,
+                    categoria_id,
+                    activo
+                )
+
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+
+            `, [
                 titulo,
                 isbn,
                 descripcion,
@@ -355,99 +965,177 @@ router.post('/', verificarToken, verificarAdmin, subirPortada, async (req, res) 
                 fecha_publicacion,
                 autor_id,
                 categoria_id
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `, [
-            titulo.trim(),
-            isbnNormalizado,
-            descripcion.trim(),
-            precioNumero,
-            stockNumero,
-            `/uploads/portadas/${req.file.filename}`,
-            fecha_publicacion || null,
-            Number(autor_id),
-            Number(categoria_id)
-        ]);
+            ]);
 
-        return res.status(201).json({
-            mensaje: 'Libro creado correctamente',
-            libroId: resultado.insertId
-        });
+            libroCreado = true;
 
-    } catch (error) {
-        console.error('Error al crear el libro:', error);
+            return res.status(201).json({
+                mensaje: 'Libro creado correctamente',
+                libroId: resultado.insertId
+            });
 
-        await eliminarPortadaSubida();
+        } catch (error) {
 
-        return res.status(500).json({
-            error: 'No se ha podido crear el libro'
-        });
+            const rechazoConfirmado = [
+
+                'ER_DUP_ENTRY',
+                'ER_NO_REFERENCED_ROW_2',
+                'ER_LOCK_DEADLOCK',
+                'ER_LOCK_WAIT_TIMEOUT'
+
+            ].includes(error.code);
+
+            const resultadoIncierto =
+
+                insertIntentado &&
+                !libroCreado &&
+                !rechazoConfirmado;
+
+            if (resultadoIncierto) {
+
+                console.error(
+                    'Resultado incierto al crear libro:',
+                    {
+                        portada: req.file?.filename,
+                        codigo: error.code || 'DESCONOCIDO'
+                    }
+                );
+
+                return res.status(500).json({
+
+                    error: 'No se ha podido confirmar la creación del libro. Recarga el catálogo y comprueba el ISBN antes de volver a intentarlo.'
+
+                });
+
+            }
+
+            if (!libroCreado) {
+                await eliminarPortadaSubida(req.file);
+            }
+
+            if (error.code === 'ER_DUP_ENTRY') {
+                return res.status(409).json({
+                    error: 'Ya existe un libro con ese ISBN'
+                });
+            }
+
+            if (error.code === 'ER_NO_REFERENCED_ROW_2') {
+                return res.status(400).json({
+                    error: 'El autor o la categoría no existen o están inactivos'
+                });
+            }
+
+            console.error(
+                'Error al crear el libro:',
+                error.code || error.message
+            );
+
+            return responderErrorDB(
+                res,
+                error,
+                'No se ha podido crear el libro'
+            );
+
+        }
+
     }
+);
 
-});
+// ==========================================================================
+// OBTENER UN LIBRO DESDE ADMINISTRACIÓN
+// ==========================================================================
 
-// Obtener un libro por ID desde administración
-router.get('/:id/admin', verificarToken, verificarAdmin, async (req, res) => {
+router.get(
+    '/:id/admin',
+    impedirCache,
+    verificarToken,
+    verificarAdmin,
+    async (req, res) => {
 
-    const libroId = Number(req.params.id);
-
-    if (!Number.isInteger(libroId) || libroId <= 0) {
-        return res.status(400).json({
-            error: 'El identificador del libro no es válido'
-        });
-    }
-
-    try {
-        const [rows] = await pool.query(`
-            SELECT
-                l.id,
-                l.titulo,
-                l.isbn,
-                l.descripcion,
-                l.precio,
-                l.stock,
-                l.portada,
-                l.fecha_publicacion,
-                l.activo,
-                l.autor_id,
-                l.categoria_id,
-                CONCAT(a.nombre, ' ', a.apellidos) AS autor,
-                c.nombre AS categoria
-            FROM libros l
-            JOIN autores a ON a.id = l.autor_id
-            JOIN categorias c ON c.id = l.categoria_id
-            WHERE l.id = ?
-        `, [libroId]);
-
-        if (rows.length === 0) {
-            return res.status(404).json({
-                error: 'Libro no encontrado'
+        if (!esIdValido(req.params.id)) {
+            return res.status(400).json({
+                error: 'El identificador del libro no es válido'
             });
         }
 
-        res.json(rows[0]);
+        const libroId = Number(req.params.id);
 
-    } catch (error) {
-        console.error('Error al obtener el libro desde administración:', error);
+        try {
 
-        res.status(500).json({
-            error: 'No se ha podido obtener el libro'
-        });
+            const [rows] = await pool.execute(`
+
+                SELECT
+                    l.id,
+                    l.titulo,
+                    l.isbn,
+                    l.descripcion,
+                    l.precio,
+                    l.stock,
+                    l.portada,
+                    DATE_FORMAT(
+                        l.fecha_publicacion,
+                        '%Y-%m-%d'
+                    ) AS fecha_publicacion,
+                    l.activo,
+                    l.autor_id,
+                    l.categoria_id,
+                    CONCAT(a.nombre, ' ', a.apellidos) AS autor,
+                    c.nombre AS categoria
+
+                FROM libros l
+
+                JOIN autores a
+                    ON a.id = l.autor_id
+
+                JOIN categorias c
+                    ON c.id = l.categoria_id
+
+                WHERE l.id = ?
+
+                LIMIT 1
+
+            `, [libroId]);
+
+            if (rows.length === 0) {
+                return res.status(404).json({
+                    error: 'Libro no encontrado'
+                });
+            }
+
+            return res.json(rows[0]);
+
+        } catch (error) {
+
+            console.error(
+                'Error al obtener el libro para administración:',
+                error
+            );
+
+            return responderErrorDB(res, error, 'No se ha podido obtener el libro');
+
+        }
+
     }
-});
+);
+
+// ==========================================================================
+// OBTENER UN LIBRO DEL CATÁLOGO PÚBLICO
+// ==========================================================================
 
 router.get('/:id', async (req, res) => {
 
-    const libroId = Number(req.params.id);
-
-    if (!Number.isInteger(libroId) || libroId <= 0) {
+    if (!esIdValido(req.params.id)) {
         return res.status(400).json({
             error: 'El identificador del libro no es válido'
         });
     }
 
+    const libroId = Number(req.params.id);
+
     try {
-        const [rows] = await pool.query(`
+
+        const [rows] = await pool.execute(`
+
             SELECT
                 l.id,
                 l.titulo,
@@ -456,16 +1144,27 @@ router.get('/:id', async (req, res) => {
                 l.precio,
                 l.stock,
                 l.portada,
-                l.fecha_publicacion,
-                l.activo,
+                DATE_FORMAT(
+                    l.fecha_publicacion,
+                    '%Y-%m-%d'
+                ) AS fecha_publicacion,
                 l.autor_id,
-                l.categoria_id,
                 CONCAT(a.nombre, ' ', a.apellidos) AS autor,
                 c.nombre AS categoria
+
             FROM libros l
-            JOIN autores a ON a.id = l.autor_id
-            JOIN categorias c ON c.id = l.categoria_id
-            WHERE l.id = ? AND l.activo = 1
+
+            JOIN autores a
+                ON a.id = l.autor_id
+
+            JOIN categorias c
+                ON c.id = l.categoria_id
+
+            WHERE l.id = ?
+              AND l.activo = 1
+
+            LIMIT 1
+
         `, [libroId]);
 
         if (rows.length === 0) {
@@ -474,308 +1173,921 @@ router.get('/:id', async (req, res) => {
             });
         }
 
-        res.json(rows[0]);
+        return res.json(rows[0]);
 
     } catch (error) {
-        console.error('Error al obtener el libro:', error);
 
-        res.status(500).json({
-            error: 'No se ha podido obtener el libro'
-        });
+        console.error(
+            'Error al obtener el libro:',
+            error
+        );
+
+        return responderErrorDB(res, error, 'No se ha podido obtener el libro');
+
     }
+
 });
 
-// Actualizar un libro desde administración
-router.put('/:id', verificarToken, verificarAdmin, subirPortada, async (req, res) => {
+// ==========================================================================
+// EDITAR UN LIBRO
+// ==========================================================================
 
-    const libroId = Number(req.params.id);
+router.put(
+    '/:id',
+    impedirCache,
+    verificarToken,
+    verificarAdmin,
+    (req, res, next) => {
 
-    // Elimina la nueva portada si la actualización falla
-    const eliminarPortadaSubida = async () => {
-        if (req.file?.path) {
-            try {
-                await fs.unlink(req.file.path);
-            } catch (error) {
-                if (error.code !== 'ENOENT') {
-                    console.error('No se pudo eliminar la nueva portada:', error);
+        res.set('Cache-Control', 'no-store');
+
+        if (!esIdValido(req.params.id)) {
+            return res.status(400).json({
+                error: 'El identificador del libro no es válido'
+            });
+        }
+
+        next();
+
+    },
+    subirPortada,
+    async (req, res) => {
+
+        const libroId = Number(req.params.id);
+
+        let conexion = null;
+        let transaccionIniciada = false;
+        let commitIntentado = false;
+        let actualizacionConfirmada = false;
+        let descartarConexion = false;
+
+        let portadaAnterior = null;
+        let portadaFinal = null;
+
+        let estadoRespuesta = 200;
+
+        let cuerpoRespuesta = {
+            mensaje: 'Libro actualizado correctamente'
+        };
+
+        const crearErrorControlado = (estado, mensaje) => {
+
+            const error = new Error(mensaje);
+            error.estadoHttp = estado;
+
+            return error;
+
+        };
+
+        try {
+
+            const validacion = validarDatosLibro(
+                req.body,
+                req.file,
+                {
+                    portadaObligatoria: false
                 }
-            }
-        }
-    };
-
-    if (!Number.isInteger(libroId) || libroId <= 0) {
-        await eliminarPortadaSubida();
-
-        return res.status(400).json({
-            error: 'El identificador del libro no es válido'
-        });
-    }
-
-    let actualizacionCorrecta = false;
-    let portadaAnterior = null;
-    let portadaFinal = null;
-
-    try {
-        const {
-            titulo,
-            isbn,
-            descripcion,
-            precio,
-            stock,
-            fecha_publicacion,
-            autor_id,
-            categoria_id
-        } = req.body;
-
-        const precioNumero = Number(precio);
-        const stockNumero = Number(stock);
-
-        if (
-            typeof titulo !== 'string' ||
-            !titulo.trim() ||
-            titulo.trim().length > 200 ||
-            typeof isbn !== 'string' ||
-            !isbn.trim() ||
-            typeof descripcion !== 'string' ||
-            precio === undefined ||
-            typeof precio !== 'string' ||
-            precio.trim() === '' ||
-            !Number.isFinite(precioNumero) ||
-            precioNumero < 0 ||
-            stock === undefined ||
-            typeof stock !== 'string' ||
-            stock.trim() === '' ||
-            !Number.isInteger(stockNumero) ||
-            stockNumero < 0 ||
-            !Number.isInteger(Number(autor_id)) ||
-            Number(autor_id) <= 0 ||
-            !Number.isInteger(Number(categoria_id)) ||
-            Number(categoria_id) <= 0 ||
-            (fecha_publicacion !== undefined &&
-                fecha_publicacion !== null &&
-                fecha_publicacion !== '' &&
-                (typeof fecha_publicacion !== 'string' ||
-                    !/^\d{4}-\d{2}-\d{2}$/.test(fecha_publicacion)))
-        ) {
-            await eliminarPortadaSubida();
-
-            return res.status(400).json({
-                error: 'Los datos del libro no son válidos'
-            });
-        }
-
-        const isbnNormalizado = isbn.trim().replace(/[-\s]/g, '');
-
-        if (!/^(?:\d{10}|\d{13})$/.test(isbnNormalizado)) {
-            await eliminarPortadaSubida();
-
-            return res.status(400).json({
-                error: 'El ISBN debe tener 10 o 13 dígitos'
-            });
-        }
-
-        const [librosActuales] = await pool.query(
-            'SELECT portada FROM libros WHERE id = ?',
-            [libroId]
-        );
-
-        if (librosActuales.length === 0) {
-            await eliminarPortadaSubida();
-
-            return res.status(404).json({
-                error: 'Libro no encontrado'
-            });
-        }
-
-        portadaAnterior = librosActuales[0].portada;
-
-        const [autores] = await pool.query(
-            'SELECT id FROM autores WHERE id = ? AND activo = 1',
-            [Number(autor_id)]
-        );
-
-        const [categorias] = await pool.query(
-            'SELECT id FROM categorias WHERE id = ? AND activo = 1',
-            [Number(categoria_id)]
-        );
-
-        if (autores.length === 0 || categorias.length === 0) {
-            await eliminarPortadaSubida();
-
-            return res.status(400).json({
-                error: 'El autor o la categoría no existen o están inactivos'
-            });
-        }
-
-        const [librosExistentes] = await pool.query(
-            'SELECT id FROM libros WHERE isbn = ? AND id != ?',
-            [isbnNormalizado, libroId]
-        );
-
-        if (librosExistentes.length > 0) {
-            await eliminarPortadaSubida();
-
-            return res.status(409).json({
-                error: 'Ya existe otro libro con ese ISBN'
-            });
-        }
-
-        portadaFinal = req.file
-            ? `/uploads/portadas/${req.file.filename}`
-            : portadaAnterior;
-
-        const [result] = await pool.query(`
-            UPDATE libros
-            SET
-                titulo = ?,
-                isbn = ?,
-                descripcion = ?,
-                precio = ?,
-                stock = ?,
-                portada = ?,
-                fecha_publicacion = ?,
-                autor_id = ?,
-                categoria_id = ?
-            WHERE id = ?
-        `, [
-            titulo.trim(),
-            isbnNormalizado,
-            descripcion.trim(),
-            precioNumero,
-            stockNumero,
-            portadaFinal,
-            fecha_publicacion || null,
-            Number(autor_id),
-            Number(categoria_id),
-            libroId
-        ]);
-
-        if (result.affectedRows === 0) {
-            await eliminarPortadaSubida();
-
-            return res.status(404).json({
-                error: 'Libro no encontrado'
-            });
-        }
-
-        actualizacionCorrecta = true;
-
-        // Eliminar la portada anterior si ya no la utiliza ningún otro libro
-        if (
-            req.file &&
-            portadaAnterior &&
-            portadaAnterior !== portadaFinal &&
-            portadaAnterior.startsWith('/uploads/portadas/')
-        ) {
-            const [otrosLibros] = await pool.query(
-                'SELECT id FROM libros WHERE portada = ? AND id != ?',
-                [portadaAnterior, libroId]
             );
 
-            if (otrosLibros.length === 0) {
-                const nombreArchivo = path.basename(portadaAnterior);
+            if (!validacion.valido) {
+                throw crearErrorControlado(
+                    400,
+                    validacion.error
+                );
+            }
 
-                const rutaArchivo = path.join(
-                    __dirname,
-                    '../uploads/portadas',
-                    nombreArchivo
+            const {
+                titulo,
+                isbn,
+                descripcion,
+                precio,
+                stock,
+                fecha_publicacion,
+                autor_id,
+                categoria_id
+            } = validacion.datos;
+
+            conexion = await pool.getConnection();
+
+            try {
+
+                await conexion.beginTransaction();
+
+                transaccionIniciada = true;
+
+            } catch (error) {
+
+                descartarConexion = true;
+                throw error;
+
+            }
+
+            // Obtener y bloquear el libro.
+
+            const [librosActuales] = await conexion.execute(
+
+                `SELECT id, portada
+                 FROM libros
+                 WHERE id = ?
+                 FOR UPDATE`,
+
+                [libroId]
+
+            );
+
+            if (librosActuales.length === 0) {
+                throw crearErrorControlado(
+                    404,
+                    'Libro no encontrado'
+                );
+            }
+
+            portadaAnterior = librosActuales[0].portada;
+
+            // Comprobar autor y categoría.
+
+            const [relaciones] = await conexion.execute(`
+
+                SELECT
+                    EXISTS (
+                        SELECT 1
+                        FROM autores
+                        WHERE id = ?
+                          AND activo = 1
+                    ) AS autorValido,
+
+                    EXISTS (
+                        SELECT 1
+                        FROM categorias
+                        WHERE id = ?
+                          AND activo = 1
+                    ) AS categoriaValida
+
+            `, [
+                autor_id,
+                categoria_id
+            ]);
+
+            if (
+                Number(relaciones[0]?.autorValido) !== 1 ||
+                Number(relaciones[0]?.categoriaValida) !== 1
+            ) {
+
+                throw crearErrorControlado(
+                    400,
+                    'El autor o la categoría no existen o están inactivos'
                 );
 
-                try {
-                    await fs.unlink(rutaArchivo);
-                } catch (error) {
-                    if (error.code !== 'ENOENT') {
-                        console.error('No se pudo eliminar la portada antigua:', error);
-                    }
-                }
             }
+
+            // Determinar la portada definitiva.
+
+            portadaFinal = req.file
+                ? `/uploads/portadas/${req.file.filename}`
+                : portadaAnterior;
+
+            // NUEVO: eliminar la consulta independiente de ISBN.
+            // MariaDB rechazará los duplicados mediante UNIQUE.
+
+            await conexion.execute(`
+
+                UPDATE libros
+
+                SET
+                    titulo = ?,
+                    isbn = ?,
+                    descripcion = ?,
+                    precio = ?,
+                    stock = ?,
+                    portada = ?,
+                    fecha_publicacion = ?,
+                    autor_id = ?,
+                    categoria_id = ?
+
+                WHERE id = ?
+
+            `, [
+                titulo,
+                isbn,
+                descripcion,
+                precio,
+                stock,
+                portadaFinal,
+                fecha_publicacion,
+                autor_id,
+                categoria_id,
+                libroId
+            ]);
+
+            // Confirmar la actualización.
+
+            commitIntentado = true;
+
+            await conexion.commit();
+
+            actualizacionConfirmada = true;
+            transaccionIniciada = false;
+
+        } catch (error) {
+
+            // Revertir la transacción.
+
+            if (
+                conexion &&
+                transaccionIniciada &&
+                !actualizacionConfirmada
+            ) {
+
+                try {
+
+                    await conexion.rollback();
+
+                    transaccionIniciada = false;
+
+                } catch (errorRollback) {
+
+                    descartarConexion = true;
+
+                    console.error(
+                        'Error al revertir la edición del libro:',
+                        errorRollback.code || errorRollback.message
+                    );
+
+                }
+
+            }
+
+            // Gestionar un COMMIT de resultado incierto.
+
+            if (
+                commitIntentado &&
+                !actualizacionConfirmada
+            ) {
+
+                descartarConexion = true;
+
+                estadoRespuesta = 500;
+
+                cuerpoRespuesta = {
+                    error: 'No se ha podido confirmar la actualización del libro. Recarga el catálogo antes de volver a intentarlo.'
+                };
+
+                console.error(
+                    'Resultado incierto al confirmar la edición:',
+                    {
+                        libroId,
+                        portadaFinal,
+                        error: error.code || error.message
+                    }
+                );
+
+            } else if (error.estadoHttp) {
+
+                estadoRespuesta = error.estadoHttp;
+
+                cuerpoRespuesta = {
+                    error: error.message
+                };
+
+            } else if (error.code === 'ER_DUP_ENTRY') {
+
+                estadoRespuesta = 409;
+
+                cuerpoRespuesta = {
+                    error: 'Ya existe otro libro con ese ISBN'
+                };
+
+            } else if (
+                error.code === 'ER_NO_REFERENCED_ROW_2'
+            ) {
+
+                estadoRespuesta = 400;
+
+                cuerpoRespuesta = {
+                    error: 'El autor o la categoría no existen o están inactivos'
+                };
+
+            } else if (esErrorDisponibilidad(error)) {
+
+                estadoRespuesta = 503;
+
+                cuerpoRespuesta = {
+                    error: clasificarErrorDB(error).mensaje
+                };
+
+            } else if (esErrorConcurrencia(error)) {
+
+                estadoRespuesta = 409;
+
+                cuerpoRespuesta = {
+                    error: 'No se ha podido completar la edición por un conflicto concurrente. Recarga el libro y vuelve a intentarlo.'
+                };
+
+            } else {
+
+                estadoRespuesta = 500;
+
+                cuerpoRespuesta = {
+                    error: 'No se ha podido actualizar el libro'
+                };
+
+                console.error(
+                    'Error al actualizar el libro:',
+                    error.code || error.message
+                );
+
+            }
+
+            if (error.fatal) {
+                descartarConexion = true;
+            }
+
+        } finally {
+
+            // Liberar o descartar la conexión.
+
+            if (conexion) {
+
+                try {
+
+                    if (descartarConexion) {
+                        conexion.destroy();
+                    } else {
+                        conexion.release();
+                    }
+
+                } catch (errorConexion) {
+
+                    console.error(
+                        'Error al cerrar la conexión de edición:',
+                        errorConexion.code || errorConexion.message
+                    );
+
+                    try {
+
+                        conexion.destroy();
+
+                    } catch (errorDestruccion) {
+
+                        console.error(
+                            'Error al descartar la conexión:',
+                            errorDestruccion.code ||
+                            errorDestruccion.message
+                        );
+
+                    }
+
+                }
+
+            }
+
         }
 
-        return res.json({
+        // Limpiar la portada nueva si la edición ha fallado.
+
+        if (!actualizacionConfirmada) {
+
+            if (!commitIntentado) {
+
+                await eliminarPortadaSubida(req.file);
+
+            } else if (req.file?.path) {
+
+                console.warn(
+                    'Portada conservada por actualización incierta:',
+                    req.file.filename
+                );
+
+            }
+
+            return res
+                .status(estadoRespuesta)
+                .json(cuerpoRespuesta);
+
+        }
+
+        // Limpiar la portada anterior después del COMMIT.
+
+        if (
+            req.file &&
+            typeof portadaAnterior === 'string' &&
+            portadaAnterior !== portadaFinal
+        ) {
+
+            try {
+
+                if (obtenerRutaPortada(portadaAnterior)) {
+
+                    const [otrosLibros] = await pool.execute(
+
+                        `SELECT id
+                         FROM libros
+                         WHERE portada = ?
+                         LIMIT 1`,
+
+                        [portadaAnterior]
+
+                    );
+
+                    if (otrosLibros.length === 0) {
+                        await eliminarPortada(portadaAnterior);
+                    }
+
+                } else {
+
+                    console.warn(
+                        'No se ha eliminado una portada anterior con ruta no admitida:',
+                        {
+                            libroId,
+                            portadaAnterior
+                        }
+                    );
+
+                }
+
+            } catch (errorLimpieza) {
+
+                console.error(
+                    'Error en la limpieza posterior a la edición:',
+                    errorLimpieza.code || errorLimpieza.message
+                );
+
+            }
+
+        }
+
+        return res.status(200).json({
             mensaje: 'Libro actualizado correctamente'
         });
 
-    } catch (error) {
-        console.error('Error al actualizar el libro:', error);
-
-        if (!actualizacionCorrecta) {
-            await eliminarPortadaSubida();
-        }
-
-        return res.status(500).json({
-            error: 'No se ha podido actualizar el libro'
-        });
     }
-});
+);
 
-router.delete('/:id',verificarToken,verificarAdmin,async (req, res) => {
+// ==========================================================================
+// CAMBIAR EL ESTADO DE UN LIBRO
+// ==========================================================================
 
-    const libroId = Number(req.params.id);
+const cambiarEstadoLibro = (nuevoEstado) => {
 
-    if (!Number.isInteger(libroId) || libroId <= 0) {
-        return res.status(400).json({
-            error: 'El identificador del libro no es válido'
-        });
-    }
+    return async (req, res) => {
 
-    try {
-        const [result] = await pool.query(
-            'UPDATE libros SET activo = 0 WHERE id = ? AND activo = 1',
-            [libroId]
-        );
+        res.set('Cache-Control', 'no-store');
 
-        if (result.affectedRows === 0) {
-            return res.status(404).json({
-                error: 'Libro no encontrado o ya eliminado'
+        if (!esIdValido(req.params.id)) {
+            return res.status(400).json({
+                error: 'El identificador del libro no es válido'
             });
         }
 
-        res.json({
-            mensaje: 'Libro eliminado correctamente'
-        });
+        const libroId = Number(req.params.id);
 
-    } catch (error) {
-        console.error('Error al eliminar el libro:', error);
+        let conexion = null;
+        let transaccionIniciada = false;
+        let commitIntentado = false;
+        let commitConfirmado = false;
+        let descartarConexion = false;
 
-        res.status(500).json({
-            error: 'No se ha podido eliminar el libro'
-        });
-    }
-});
+        let estadoRespuesta = 200;
+        let cuerpoRespuesta = null;
 
-router.patch('/:id/reactivar',verificarToken,verificarAdmin,async (req, res) => {
+        const crearErrorControlado = (estado, mensaje) => {
 
-    const libroId = Number(req.params.id);
+            const error = new Error(mensaje);
+            error.estadoHttp = estado;
 
-    if (!Number.isInteger(libroId) || libroId <= 0) {
-        return res.status(400).json({
-            error: 'El identificador del libro no es válido'
-        });
-    }
+            return error;
 
-    try {
-        const [result] = await pool.query(
-            'UPDATE libros SET activo = 1 WHERE id = ? AND activo = 0',
-            [libroId]
-        );
+        };
 
-        if (result.affectedRows === 0) {
-            return res.status(404).json({
-                error: 'Libro no encontrado o ya activo'
-            });
+        try {
+
+            conexion = await pool.getConnection();
+
+            try {
+
+                await conexion.beginTransaction();
+
+                transaccionIniciada = true;
+
+            } catch (error) {
+
+                descartarConexion = true;
+                throw error;
+
+            }
+
+            // Obtener y bloquear el libro.
+
+            const [libros] = await conexion.execute(
+
+                `SELECT
+                    id,
+                    activo,
+                    portada,
+                    autor_id,
+                    categoria_id
+                 FROM libros
+                 WHERE id = ?
+                 FOR UPDATE`,
+
+                [libroId]
+
+            );
+
+            if (libros.length === 0) {
+
+                throw crearErrorControlado(
+                    404,
+                    'Libro no encontrado'
+                );
+
+            }
+
+            const libro = libros[0];
+
+            const estadoActual = Number(libro.activo);
+
+            if (
+                estadoActual !== 0 &&
+                estadoActual !== 1
+            ) {
+
+                throw crearErrorControlado(
+                    409,
+                    'El estado actual del libro no es válido'
+                );
+
+            }
+
+            // Operación idempotente.
+
+            if (estadoActual === nuevoEstado) {
+
+                cuerpoRespuesta = {
+
+                    mensaje: nuevoEstado === 1
+                        ? 'El libro ya está activo'
+                        : 'El libro ya está dado de baja',
+
+                    libroId,
+                    activo: nuevoEstado,
+                    modificado: false
+
+                };
+
+            } else {
+
+                // Validaciones adicionales para reactivar.
+
+                if (nuevoEstado === 1) {
+
+                    if (
+                        !esIdValido(libro.autor_id) ||
+                        !esIdValido(libro.categoria_id)
+                    ) {
+
+                        throw crearErrorControlado(
+                            409,
+                            'El libro no tiene un autor o una categoría válidos'
+                        );
+
+                    }
+
+                    // Comprobar y bloquear el autor.
+
+                    const [autores] = await conexion.execute(
+
+                        `SELECT id, activo
+                         FROM autores
+                         WHERE id = ?
+                         LOCK IN SHARE MODE`,
+
+                        [libro.autor_id]
+
+                    );
+
+                    if (
+                        autores.length === 0 ||
+                        Number(autores[0].activo) !== 1
+                    ) {
+
+                        throw crearErrorControlado(
+                            409,
+                            'No se puede reactivar el libro porque su autor no existe o está inactivo'
+                        );
+
+                    }
+
+                    // Comprobar y bloquear la categoría.
+
+                    const [categorias] = await conexion.execute(
+
+                        `SELECT id, activo
+                         FROM categorias
+                         WHERE id = ?
+                         LOCK IN SHARE MODE`,
+
+                        [libro.categoria_id]
+
+                    );
+
+                    if (
+                        categorias.length === 0 ||
+                        Number(categorias[0].activo) !== 1
+                    ) {
+
+                        throw crearErrorControlado(
+                            409,
+                            'No se puede reactivar el libro porque su categoría no existe o está inactiva'
+                        );
+
+                    }
+
+                    // Validar la ruta de la portada.
+
+                    const rutaPortada = obtenerRutaPortada(
+                        libro.portada
+                    );
+
+                    if (!rutaPortada) {
+
+                        throw crearErrorControlado(
+                            409,
+                            'No se puede reactivar el libro porque su portada no es válida'
+                        );
+
+                    }
+
+                    // Comprobar la existencia física de la portada.
+
+                    let informacionPortada;
+
+                    try {
+
+                        informacionPortada = await fs.lstat(
+                            rutaPortada
+                        );
+
+                    } catch (errorPortada) {
+
+                        if (
+                            errorPortada.code === 'ENOENT' ||
+                            errorPortada.code === 'ENOTDIR'
+                        ) {
+
+                            throw crearErrorControlado(
+                                409,
+                                'No se puede reactivar el libro porque su portada no existe'
+                            );
+
+                        }
+
+                        throw errorPortada;
+
+                    }
+
+                    if (
+                        !informacionPortada.isFile() ||
+                        informacionPortada.size <= 0
+                    ) {
+
+                        throw crearErrorControlado(
+                            409,
+                            'No se puede reactivar el libro porque su portada no es válida'
+                        );
+
+                    }
+
+                }
+
+                // Actualizar exclusivamente el estado.
+
+                const [resultado] = await conexion.execute(
+
+                    `UPDATE libros
+                     SET activo = ?
+                     WHERE id = ?
+                       AND activo = ?`,
+
+                    [
+                        nuevoEstado,
+                        libroId,
+                        estadoActual
+                    ]
+
+                );
+
+                if (resultado.affectedRows !== 1) {
+
+                    throw crearErrorControlado(
+                        409,
+                        'No se ha podido cambiar el estado del libro. Recarga el catálogo y vuelve a intentarlo.'
+                    );
+
+                }
+
+                cuerpoRespuesta = {
+
+                    mensaje: nuevoEstado === 1
+                        ? 'Libro reactivado correctamente'
+                        : 'Libro dado de baja correctamente',
+
+                    libroId,
+                    activo: nuevoEstado,
+                    modificado: true
+
+                };
+
+            }
+
+            // Confirmar la transacción.
+
+            commitIntentado = true;
+
+            await conexion.commit();
+
+            commitConfirmado = true;
+            transaccionIniciada = false;
+
+        } catch (error) {
+
+            // Revertir la transacción.
+
+            if (
+                conexion &&
+                transaccionIniciada &&
+                !commitConfirmado
+            ) {
+
+                try {
+
+                    await conexion.rollback();
+
+                    transaccionIniciada = false;
+
+                } catch (errorRollback) {
+
+                    descartarConexion = true;
+
+                    console.error(
+                        'Error al revertir el cambio de estado:',
+                        errorRollback.code ||
+                        errorRollback.message
+                    );
+
+                }
+
+            }
+
+            // Gestionar un COMMIT de resultado incierto.
+
+            if (
+                commitIntentado &&
+                !commitConfirmado
+            ) {
+
+                descartarConexion = true;
+
+                estadoRespuesta = 500;
+
+                cuerpoRespuesta = {
+                    error: 'No se ha podido confirmar el cambio de estado. Recarga el catálogo antes de volver a intentarlo.'
+                };
+
+                console.error(
+                    'Resultado incierto al confirmar el estado del libro:',
+                    {
+                        libroId,
+                        nuevoEstado,
+                        error: error.code || error.message
+                    }
+                );
+
+            } else if (error.estadoHttp) {
+
+                estadoRespuesta = error.estadoHttp;
+
+                cuerpoRespuesta = {
+                    error: error.message
+                };
+
+            } else if (esErrorDisponibilidad(error)) {
+
+                estadoRespuesta = 503;
+
+                cuerpoRespuesta = {
+                    error: clasificarErrorDB(error).mensaje
+                };
+
+            } else if (esErrorConcurrencia(error)) {
+
+                estadoRespuesta = 409;
+
+                cuerpoRespuesta = {
+                    error: 'No se ha podido cambiar el estado por un conflicto concurrente. Recarga el catálogo y vuelve a intentarlo.'
+                };
+
+            } else {
+
+                estadoRespuesta = 500;
+
+                cuerpoRespuesta = {
+                    error: nuevoEstado === 1
+                        ? 'No se ha podido reactivar el libro'
+                        : 'No se ha podido dar de baja el libro'
+                };
+
+                console.error(
+                    'Error al cambiar el estado del libro:',
+                    {
+                        libroId,
+                        nuevoEstado,
+                        error: error.code || error.message
+                    }
+                );
+
+            }
+
+            if (error.fatal) {
+                descartarConexion = true;
+            }
+
+        } finally {
+
+            // Liberar o descartar la conexión.
+
+            if (conexion) {
+
+                try {
+
+                    if (descartarConexion) {
+                        conexion.destroy();
+                    } else {
+                        conexion.release();
+                    }
+
+                } catch (errorConexion) {
+
+                    console.error(
+                        'Error al cerrar la conexión del cambio de estado:',
+                        errorConexion.code ||
+                        errorConexion.message
+                    );
+
+                    try {
+
+                        conexion.destroy();
+
+                    } catch (errorDestruccion) {
+
+                        console.error(
+                            'Error al descartar la conexión:',
+                            errorDestruccion.code ||
+                            errorDestruccion.message
+                        );
+
+                    }
+
+                }
+
+            }
+
         }
 
-        res.json({
-            mensaje: 'Libro reactivado correctamente'
-        });
+        return res
+            .status(estadoRespuesta)
+            .json(cuerpoRespuesta);
 
-    } catch (error) {
-        console.error('Error al reactivar el libro:', error);
+    };
 
-        res.status(500).json({
-            error: 'No se ha podido reactivar el libro'
-        });
-    }
-});
+};
+
+// ==========================================================================
+// DAR DE BAJA UN LIBRO
+// ==========================================================================
+
+router.delete(
+    '/:id',
+    impedirCache,
+    verificarToken,
+    verificarAdmin,
+    cambiarEstadoLibro(0)
+);
+
+// ==========================================================================
+// REACTIVAR UN LIBRO
+// ==========================================================================
+
+router.patch(
+    '/:id/reactivar',
+    impedirCache,
+    verificarToken,
+    verificarAdmin,
+    cambiarEstadoLibro(1)
+);
+
+// ==========================================================================
+// EXPORTAR ROUTER
+// ==========================================================================
 
 module.exports = router;

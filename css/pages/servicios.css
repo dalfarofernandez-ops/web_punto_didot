@@ -1,20 +1,96 @@
 /* ==========================================================================
-   SERVICIOS
-   Página: servicios.html
+   SERVICIOS · servicios.html
+   01 · PORTADA PRINCIPAL
    ========================================================================== */
 
+.servicios-main .page-hero {
+    padding: 120px 5% 56px;
+}
+
+.servicios-main .page-hero .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    max-width: var(--container-wide);
+    gap: clamp(32px, 5vw, 72px);
+    margin-inline: auto;
+}
+
+.servicios-main .page-hero .page-hero-content {
+    width: 100%;
+    max-width: 640px;
+    min-width: 0;
+}
+
+.servicios-main .page-hero .hero-title {
+    margin-bottom: var(--space-lg);
+    font-size: clamp(2.8rem, 4vw, 4rem);
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+.servicios-main .page-hero .hero-subtitle {
+    max-width: 600px;
+    margin-bottom: var(--space-xl);
+    color: rgba(245, 240, 232, .85);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.servicios-main .page-hero .breadcrumb,
+.servicios-main .page-hero .breadcrumb a {
+    color: rgba(245, 240, 232, .8);
+}
+
+.servicios-main .page-hero .hero-grid > .hero-anim-logo {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    align-self: center;
+}
+
+.servicios-main .hero-actions a {
+    text-align: center;
+}
 
 /* ==========================================================
-   SERVICIOS DETALLADOS
+   02 · SERVICIOS DETALLADOS
    ========================================================== */
 
-.services-section{
+.servicios-main .servicios-services-section {
   background:var(--crema);
 }
 
-.service-row{
+/* Encabezado centrado, en consonancia con Publica. */
+.servicios-main .servicios-services-section > .section-eyebrow {
+  justify-content: center;
+  width: 100%;
+}
+
+.servicios-main .servicios-services-section > .section-title {
+  text-align: center;
+}
+
+.servicios-main .servicios-services-section > .section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: 24px auto 0;
+  background: var(--dorado);
+}
+
+.servicios-main .servicios-services-section > .section-subtitle {
+  max-width: 800px;
+  margin: 24px auto 0;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.servicios-main .servicios-service-row {
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   align-items:center;
 
   gap:var(--space-5xl);
@@ -23,19 +99,19 @@
   border-bottom:1px solid rgba(15,27,45,.08);
 }
 
-.service-row:last-child{
+.servicios-main .servicios-service-row:last-child {
   border-bottom:none;
 }
 
 @media (min-width:1025px){
 
-  .service-row.reverse .service-visual{
+  .servicios-main .servicios-service-row.reverse .servicios-service-visual {
     order:-1;
   }
 
 }
 
-.service-row h3{
+.servicios-main .servicios-service-row h3 {
   margin-bottom:var(--space-md);
 
   font-family:"Playfair Display",serif;
@@ -44,7 +120,7 @@
   line-height:1.25;
 }
 
-.service-row > div > .service-desc{
+.servicios-main .servicios-service-row > div > .servicios-service-desc {
   margin-bottom:var(--space-lg);
 
   color:var(--gris);
@@ -53,7 +129,7 @@
   line-height:1.75;
 }
 
-.service-list{
+.servicios-main .servicios-service-list {
   display:flex;
   flex-direction:column;
 
@@ -62,7 +138,7 @@
   list-style:none;
 }
 
-.service-list li{
+.servicios-main .servicios-service-list li {
   display:flex;
   align-items:flex-start;
 
@@ -73,7 +149,7 @@
   font-size:.92rem;
 }
 
-.service-list li svg{
+.servicios-main .servicios-service-list li svg {
   width:18px;
   height:18px;
   flex-shrink:0;
@@ -87,7 +163,7 @@
    IMÁGENES DE SERVICIOS
    ========================================================== */
 
-.service-visual{
+.servicios-main .servicios-service-visual {
   position:relative;
 
   width:100%;
@@ -100,13 +176,13 @@
 
   background:var(--noche);
 
-  border:2px solid var(--dorado);
+  border:1px solid var(--dorado);
   border-radius:var(--radius-lg);
 
-  box-shadow:0 8px 24px rgba(15,27,45,.12);
+  box-shadow:var(--shadow-md);
 }
 
-.service-visual img{
+.servicios-main .servicios-service-visual img {
   display:block;
 
   width:100%;
@@ -121,24 +197,24 @@
    SERVICIOS ADICIONALES
    ========================================================== */
 
-.extras-section{
+.servicios-main .servicios-extras-section {
   background:var(--blanco);
 
   text-align:center;
 }
 
-.extras-section .section-eyebrow{
+.servicios-main .servicios-extras-section .section-eyebrow {
   justify-content:center;
 }
 
-.extras-section .section-subtitle{
+.servicios-main .servicios-extras-section .section-subtitle {
   max-width:800px;
 
   margin-left:auto;
   margin-right:auto;
 }
 
-.extras-grid{
+.servicios-main .servicios-extras-grid {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
 
@@ -146,24 +222,24 @@
   margin-top:var(--space-4xl);
 }
 
-.extras-section .extra-card{
+.servicios-main .servicios-extras-section .servicios-extra-card {
   display:flex;
   flex-direction:column;
   align-items:center;
 
-  padding:30px 24px;
+  padding:var(--space-xl) var(--space-lg);
 
   text-align:center;
 
   background:var(--blanco);
 
-  border:1px solid var(--dorado);
+  border:1px solid var(--perla);
   border-radius:var(--radius-lg);
 
-  box-shadow:0 4px 16px rgba(15,27,45,.06);
+  box-shadow:var(--shadow-sm);
 }
 
-.extras-section .extra-image{
+.servicios-main .servicios-extras-section .servicios-extra-image {
   display:block;
 
   width:140px;
@@ -174,11 +250,10 @@
 
   object-fit:contain;
 
-  border:1px solid var(--dorado);
   border-radius:var(--radius);
 }
 
-.extras-section .extra-card h4{
+.servicios-main .servicios-extras-section .servicios-extra-card h3 {
   margin-bottom:12px;
 
   color:var(--noche);
@@ -188,7 +263,7 @@
   font-weight:700;
 }
 
-.extras-section .extra-card p{
+.servicios-main .servicios-extras-section .servicios-extra-card p {
   margin:0;
 
   color:var(--gris);
@@ -204,15 +279,15 @@
 
 @media (max-width:1024px){
 
-  .extras-section .extras-grid{
+  .servicios-main .servicios-extras-section .servicios-extras-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
 }
 
-@media (max-width:600px){
+@media (max-width:640px){
 
-  .extras-section .extras-grid{
+  .servicios-main .servicios-extras-section .servicios-extras-grid {
     grid-template-columns:1fr;
   }
 
@@ -223,7 +298,7 @@
    FORMATOS EDITORIALES
    ========================================================== */
 
-.formats-section{
+.servicios-main .servicios-formats-section {
   position:relative;
 
   overflow:hidden;
@@ -233,7 +308,7 @@
   text-align:center;
 }
 
-.formats-section::before{
+.servicios-main .servicios-formats-section::before {
   content:"";
 
   position:absolute;
@@ -249,7 +324,7 @@
     );
 }
 
-.formats-section .section-eyebrow{
+.servicios-main .servicios-formats-section .section-eyebrow {
   position:relative;
   z-index:1;
 
@@ -258,14 +333,14 @@
   color:var(--dorado);
 }
 
-.formats-section .section-title{
+.servicios-main .servicios-formats-section .section-title {
   position:relative;
   z-index:1;
 
   color:var(--crema);
 }
 
-.formats-section .section-subtitle{
+.servicios-main .servicios-formats-section .section-subtitle {
   position:relative;
   z-index:1;
 
@@ -274,10 +349,10 @@
   margin-left:auto;
   margin-right:auto;
 
-  color:rgba(245,240,232,.75);
+  color:rgba(245,240,232,.85);
 }
 
-.formats-grid{
+.servicios-main .servicios-formats-grid {
   position:relative;
   z-index:1;
 
@@ -288,12 +363,12 @@
   margin-top:var(--space-4xl);
 }
 
-.format-card{
+.servicios-main .servicios-format-card {
   display:flex;
   flex-direction:column;
   align-items:center;
 
-  padding:30px 28px;
+  padding:var(--space-xl) var(--space-lg);
 
   background:rgba(245,240,232,.04);
 
@@ -303,7 +378,7 @@
   box-shadow:0 8px 24px rgba(0,0,0,.12);
 }
 
-.format-image{
+.servicios-main .servicios-format-image {
   display:block;
 
   width:180px;
@@ -317,7 +392,7 @@
   object-fit:contain;
 }
 
-.format-card h3{
+.servicios-main .servicios-format-card h3 {
   margin-bottom:16px;
 
   color:var(--crema);
@@ -329,10 +404,10 @@
   text-align:center;
 }
 
-.format-card p{
+.servicios-main .servicios-format-card p {
   margin-bottom:24px;
 
-  color:rgba(245,240,232,.75);
+  color:rgba(245,240,232,.85);
 
   font-size:.95rem;
   line-height:1.75;
@@ -340,7 +415,7 @@
   text-align:center;
 }
 
-.format-list{
+.servicios-main .servicios-format-list {
   display:flex;
   flex-direction:column;
 
@@ -354,7 +429,7 @@
   text-align:left;
 }
 
-.format-list li{
+.servicios-main .servicios-format-list li {
   display:flex;
   align-items:flex-start;
 
@@ -365,7 +440,7 @@
   font-size:.9rem;
 }
 
-.format-list li::before{
+.servicios-main .servicios-format-list li::before {
   content:"—";
 
   flex-shrink:0;
@@ -378,9 +453,9 @@
    RESPONSIVE FORMATOS EDITORIALES
    ========================================================== */
 
-@media (max-width:768px){
+@media (max-width:1024px){
 
-  .formats-section .formats-grid{
+  .servicios-main .servicios-formats-section .servicios-formats-grid {
     grid-template-columns:1fr;
 
     max-width:500px;
@@ -389,4 +464,64 @@
     margin-right:auto;
   }
 
+}
+
+/* 05 · Ajustes de composición y accesibilidad */
+.servicios-main .servicios-service-row,
+.servicios-main .servicios-extras-grid,
+.servicios-main .servicios-formats-grid {
+    max-width: var(--container-wide);
+    margin-inline: auto;
+}
+.servicios-main .servicios-service-row > div { min-width: 0; }
+.servicios-main .servicios-service-row .service-tag { color: #806522; }
+.servicios-main .servicios-service-list,
+.servicios-main .servicios-format-list { padding: 0; }
+.servicios-main .servicios-extra-card { min-width: 0; }
+.servicios-main .servicios-format-card { min-width: 0; }
+@media (max-width: 1024px) {
+    .servicios-main .servicios-service-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xl);
+        max-width: 760px;
+    }
+    .servicios-main .servicios-service-visual { max-width: 500px; }
+}
+@media (max-width: 640px) {
+    .servicios-main .servicios-services-section,
+    .servicios-main .servicios-extras-section,
+    .servicios-main .servicios-formats-section { padding-block: var(--space-4xl); }
+    .servicios-main .servicios-service-row { padding-block: var(--space-xl); }
+}
+
+@media (max-width: 1024px) {
+    .servicios-main .page-hero { padding: 110px 5% 56px; }
+    .servicios-main .page-hero .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 760px;
+        gap: var(--space-2xl);
+    }
+    .servicios-main .page-hero .page-hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+    .servicios-main .page-hero .breadcrumb,
+    .servicios-main .page-hero .hero-eyebrow,
+    .servicios-main .page-hero .hero-actions { justify-content: center; }
+    .servicios-main .page-hero .hero-subtitle { margin-inline: auto; }
+    .servicios-main .page-hero .hero-grid > .hero-anim-logo { max-width: 360px; order: -1; }
+}
+
+@media (max-width: 640px) {
+    .servicios-main .page-hero { padding: 100px 5% 40px; }
+    .servicios-main .page-hero .hero-grid { gap: var(--space-xl); }
+    .servicios-main .page-hero .hero-grid > .hero-anim-logo { max-width: 260px; }
+    .servicios-main .page-hero .hero-title { font-size: clamp(2.2rem, 8vw, 3rem); }
+    .servicios-main .page-hero .hero-title br { display: none; }
+    .servicios-main .page-hero .hero-eyebrow::before { display: none; }
+    .servicios-main .hero-actions { flex-direction: column; align-items: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .servicios-main .reveal { opacity: 1; transform: none; transition: none; }
 }

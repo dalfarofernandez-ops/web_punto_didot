@@ -1,100 +1,257 @@
+
+/* ==========================================================================
+   PUNTO DIDOT · INICIO DE SESIÓN
+   Autenticación y gestión de sesión del usuario
+   ========================================================================== */
+
+const LOGIN_API = 'http://localhost:3000/api/usuarios/login';
+
 document.addEventListener('DOMContentLoaded', () => {
+
+    /* 01 · ELEMENTOS DEL DOM */
 
     const form = document.getElementById('loginForm');
     const message = document.getElementById('loginMessage');
 
-    if (!form || !message) {
-        console.error('No se ha encontrado el formulario de inicio de sesión.');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const submitButton = document.getElementById('loginSubmitButton');
+
+    if (
+        !form ||
+        !message ||
+        !emailInput ||
+        !passwordInput ||
+        !submitButton
+    ) {
+        console.error(
+            'No se han encontrado los elementos del formulario de inicio de sesión.'
+        );
+
         return;
     }
+
+    const originalButtonText = submitButton.textContent.trim();
+
+    let procesando = false;
+
+    /* 02 · MENSAJES DEL FORMULARIO */
+
+    function mostrarMensaje(texto, esError = true) {
+
+        message.textContent = texto;
+        message.hidden = false;
+
+        message.classList.toggle('error', esError);
+        message.classList.toggle('success', !esError);
+    }
+
+    function ocultarMensaje() {
+
+        message.textContent = '';
+        message.hidden = true;
+
+        message.classList.remove('error', 'success');
+    }
+
+    /* 03 · ESTADO DE CARGA */
+
+    function cambiarEstado(cargando) {
+
+        procesando = cargando;
+
+        submitButton.disabled = cargando;
+        emailInput.disabled = cargando;
+        passwordInput.disabled = cargando;
+
+        submitButton.textContent = cargando
+            ? 'Iniciando sesión...'
+            : originalButtonText;
+
+        if (cargando) {
+            form.setAttribute('aria-busy', 'true');
+        } else {
+            form.removeAttribute('aria-busy');
+        }
+    }
+
+    /* 04 · VALIDACIÓN DE LA RESPUESTA */
+
+    function respuestaValida(data) {
+
+        if (!data || typeof data !== 'object') {
+            return false;
+        }
+
+        const { token, usuario } = data;
+
+        return (
+            typeof token === 'string' &&
+            token.trim().length > 0 &&
+            usuario &&
+            Number.isSafeInteger(usuario.id) &&
+            usuario.id > 0 &&
+            typeof usuario.nombre === 'string' &&
+            typeof usuario.apellidos === 'string' &&
+            typeof usuario.email === 'string' &&
+            ['admin', 'editor', 'cliente'].includes(usuario.rol)
+        );
+    }
+
+    /* 05 · ALMACENAMIENTO DE LA SESIÓN */
+
+    function guardarSesion(token, usuario) {
+
+        try {
+
+            localStorage.setItem(
+                'puntoDidotUser',
+                JSON.stringify(usuario)
+            );
+
+            localStorage.setItem(
+                'puntoDidotToken',
+                token
+            );
+
+        } catch {
+
+            try {
+                localStorage.removeItem('puntoDidotUser');
+                localStorage.removeItem('puntoDidotToken');
+            } catch {
+                // El almacenamiento puede no estar disponible.
+            }
+
+            throw new Error(
+                'No se ha podido guardar la sesión en el navegador.'
+            );
+        }
+    }
+
+    /* 06 · INICIO DE SESIÓN */
 
     form.addEventListener('submit', async event => {
 
         event.preventDefault();
 
-        message.hidden = true;
-        message.textContent = '';
+        if (procesando) return;
 
-        const submitButton = form.querySelector('button[type="submit"]');
+        ocultarMensaje();
 
-        if (submitButton) {
-            submitButton.disabled = true;
-            submitButton.textContent = 'Iniciando sesión...';
+        /* Obtener y normalizar las credenciales */
+
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+
+        /* Validar los campos */
+
+        if (!email || !password) {
+
+            mostrarMensaje(
+                'Introduce tu correo electrónico y contraseña.'
+            );
+
+            return;
         }
 
-        const formData = new FormData(form);
+        if (email.length > 150) {
 
-        const email = formData.get('email');
-        const password = formData.get('password');
+            mostrarMensaje(
+                'El correo electrónico no puede superar los 150 caracteres.'
+            );
+
+            return;
+        }
+
+        if (!form.reportValidity()) return;
+
+        cambiarEstado(true);
+
+        let sesionIniciada = false;
 
         try {
 
-            const response = await fetch(
-                'http://localhost:3000/api/usuarios/login',
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        email,
-                        password
-                    })
-                }
-            );
+            /* Enviar credenciales al backend */
 
-            let data;
+            const response = await fetch(LOGIN_API, {
 
-            try {
-                data = await response.json();
-            } catch {
-                throw new Error('Respuesta no válida del servidor.');
-            }
+                method: 'POST',
 
-            if (!response.ok) {
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+                    email,
+                    password
+                })
+
+            });
+
+            /* Procesar la respuesta */
+
+            const data = await response.json().catch(() => null);
+
+            if (response.status === 429) {
+
                 throw new Error(
-                    data.error || 'No se ha podido iniciar sesión.'
+                    typeof data?.error === 'string'
+                        ? data.error
+                        : 'Demasiados intentos. Inténtalo más tarde.'
                 );
             }
 
-            // Comprobar que la respuesta contiene los datos necesarios
-            if (!data.token || !data.usuario) {
-                throw new Error('La respuesta de autenticación no es válida.');
+            if (!response.ok) {
+
+                throw new Error(
+                    typeof data?.error === 'string'
+                        ? data.error
+                        : 'No se ha podido iniciar sesión.'
+                );
             }
 
-            // Guardar sesión
-            localStorage.setItem(
-                'puntoDidotUser',
-                JSON.stringify(data.usuario)
+            if (!respuestaValida(data)) {
+
+                throw new Error(
+                    'La respuesta de autenticación no es válida.'
+                );
+            }
+
+            /* Guardar la sesión */
+
+            guardarSesion(data.token, data.usuario);
+
+            /* Limpiar la contraseña */
+
+            passwordInput.value = '';
+
+            /* Confirmar el inicio de sesión */
+
+            mostrarMensaje(
+                'Inicio de sesión correcto.',
+                false
             );
 
-            localStorage.setItem(
-                'puntoDidotToken',
-                data.token
-            );
+            /* Redirigir a la librería */
 
-            alert('Inicio de sesión correcto.');
+            window.location.replace('libreria.html');
 
-            window.location.href = 'libreria.html';
+            sesionIniciada = true;
 
         } catch (error) {
 
-            console.error('Error al iniciar sesión:', error);
+            const texto = error instanceof TypeError
+                ? 'No se ha podido conectar con el servidor. Inténtalo de nuevo.'
+                : error.message || 'Se ha producido un error inesperado.';
 
-            // Mensaje amigable para el usuario
-            message.textContent =
-                error.message === 'Failed to fetch'
-                    ? 'No se ha podido conectar con el servidor. Inténtalo de nuevo.'
-                    : error.message;
+            mostrarMensaje(texto);
 
-            message.hidden = false;
+        } finally {
 
-            // Permitir reintentar
-            if (submitButton) {
-                submitButton.disabled = false;
-                submitButton.textContent = 'Iniciar sesión';
+            if (!sesionIniciada) {
+                cambiarEstado(false);
             }
-
         }
 
     });

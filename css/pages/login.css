@@ -1,4 +1,13 @@
-.login-section {
+
+/* ==========================================================================
+   PUNTO DIDOT · ÁREA DE USUARIO
+   Inicio de sesión, registro y perfil
+   ========================================================================== */
+
+/* 01 · CONTENEDORES */
+
+.login-section,
+.register-section {
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -6,12 +15,16 @@
     padding: 120px 40px;
 }
 
-.login-container {
+.login-container,
+.register-container {
     width: 100%;
     max-width: 480px;
 }
 
-.login-container h1 {
+/* 02 · ENCABEZADOS */
+
+.login-container h1,
+.register-container h1 {
     margin: 12px 0 15px;
     color: var(--azul-navy);
     font-family: "Playfair Display", serif;
@@ -19,27 +32,34 @@
     line-height: 1.1;
 }
 
-.login-intro {
+.login-intro,
+.register-intro {
     margin-bottom: 40px;
     color: var(--texto);
     line-height: 1.7;
 }
 
-.login-field {
+/* 03 · CAMPOS DEL FORMULARIO */
+
+.login-field,
+.register-field {
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin-bottom: 22px;
 }
 
-.login-field label {
+.login-field label,
+.register-field label {
     color: var(--azul-navy);
     font-size: .85rem;
     font-weight: 600;
 }
 
-.login-field input {
+.login-field input,
+.register-field input {
     width: 100%;
+    box-sizing: border-box;
     padding: 14px 16px;
     border: 1px solid rgba(15, 27, 45, .2);
     border-radius: var(--radius-sm);
@@ -50,13 +70,23 @@
     transition: border-color .2s ease, box-shadow .2s ease;
 }
 
-.login-field input:focus {
+.login-field input:focus,
+.register-field input:focus {
     outline: none;
     border-color: var(--dorado);
     box-shadow: 0 0 0 3px rgba(194, 157, 78, .12);
 }
 
-.login-submit {
+.login-field input:disabled,
+.register-field input:disabled {
+    background: #f5f5f5;
+    cursor: not-allowed;
+}
+
+/* 04 · BOTONES PRINCIPALES */
+
+.login-submit,
+.register-submit {
     width: 100%;
     margin-top: 10px;
     padding: 15px 28px;
@@ -75,32 +105,130 @@
         transform .2s ease;
 }
 
-.login-submit:hover {
+.login-submit:not(:disabled):hover,
+.register-submit:not(:disabled):hover {
     background: transparent;
-    color: var(--dorado);
+    color: var(--azul-navy);
     transform: translateY(-2px);
 }
 
-.login-message {
+.login-submit:focus-visible,
+.register-submit:focus-visible {
+    outline: 2px solid var(--azul-navy);
+    outline-offset: 4px;
+}
+
+.login-submit:disabled,
+.register-submit:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 05 · MENSAJES DEL FORMULARIO */
+
+.login-message,
+.register-message {
     margin: 10px 0 15px;
     color: #9b3d3d;
     font-size: .85rem;
     line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-.login-register {
+.login-message.error,
+.register-message.error {
+    color: #9b3d3d;
+}
+
+.login-message.success,
+.register-message.success,
+#profileMessage:not(.error) {
+    color: #276749;
+}
+
+/* 06 · ENLACES SECUNDARIOS */
+
+.login-register,
+.register-login {
     margin-top: 30px;
     color: var(--texto);
     font-size: .9rem;
     text-align: center;
 }
 
-.login-register a {
+.login-register a,
+.register-login a {
     color: var(--dorado);
     font-weight: 600;
     text-decoration: none;
 }
 
-.login-register a:hover {
+.login-register a:hover,
+.register-login a:hover {
     text-decoration: underline;
+}
+
+.login-register a:focus-visible,
+.register-login a:focus-visible {
+    outline: 2px solid var(--azul-navy);
+    outline-offset: 4px;
+}
+
+/* 07 · BOTÓN DE REGRESO DEL PERFIL */
+
+.login-register > .profile-back-button {
+    display: block;
+    box-sizing: border-box;
+    margin: 0;
+    background: transparent;
+    color: var(--azul-navy);
+    font-size: .85rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.login-register > .profile-back-button:hover {
+    background: var(--azul-navy);
+    color: var(--crema);
+    text-decoration: none;
+    transform: none;
+}
+
+/* 08 · RESPONSIVE */
+
+@media (max-width: 640px) {
+
+    .login-section,
+    .register-section {
+        padding: 80px 24px;
+    }
+
+    .login-intro,
+    .register-intro {
+        margin-bottom: 30px;
+    }
+
+    .login-field input,
+    .register-field input {
+        font-size: 1rem;
+    }
+}
+
+/* 09 · ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-field input,
+    .register-field input,
+    .login-submit,
+    .register-submit {
+        transition: none;
+    }
+
+    .login-submit:not(:disabled):hover,
+    .register-submit:not(:disabled):hover {
+        transform: none;
+    }
 }

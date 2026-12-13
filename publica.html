@@ -1,29 +1,39 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <!-- Metadatos -->
+  <!-- ==========================================================
+       METADATOS
+       ========================================================== -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0F1B2D">
 
-  <!-- SEO -->
-  <title>PuntoDidot Editorial | Publica tu libro con acompañamiento profesional</title>
+  <!-- ==========================================================
+       SEO
+       ========================================================== -->
+  <title>Publica tu libro | PuntoDidot Editorial</title>
 
   <meta name="description" content="Publica tu libro con PuntoDidot Editorial. Conserva el 100% de tus derechos de autor y recibe acompañamiento profesional en corrección, diseño, maquetación, ISBN, distribución y lanzamiento editorial." />
   <meta name="author" content="PuntoDidot Editorial" />
   <meta name="robots" content="index, follow" />
 
-  <!-- Google Fonts -->
+  <!-- ==========================================================
+       GOOGLE FONTS
+       ========================================================== -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Favicon -->
+  <!-- ==========================================================
+       FAVICON
+       ========================================================== -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-  <!-- Open Graph -->
+  <!-- ==========================================================
+       OPEN GRAPH
+       ========================================================== -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PuntoDidot Editorial">
   <meta property="og:title" content="Publica con nosotros | PuntoDidot Editorial">
@@ -31,16 +41,22 @@
   <meta property="og:image" content="https://www.puntodidot.com/assets/img/og-image.jpg">
   <meta property="og:url" content="https://www.puntodidot.com/publica.html">
 
-  <!-- Canonical -->
+  <!-- ==========================================================
+       CANONICAL
+       ========================================================== -->
   <link rel="canonical" href="https://www.puntodidot.com/publica.html">
 
-  <!-- Twitter -->
+  <!-- ==========================================================
+       TWITTER
+       ========================================================== -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Publica con nosotros | PuntoDidot Editorial">
   <meta name="twitter:description" content="Descubre cómo publicar tu libro con PuntoDidot. Conserva el 100% de tus derechos y recibe acompañamiento editorial profesional durante todo el proceso.">
   <meta name="twitter:image" content="https://www.puntodidot.com/assets/img/og-image.jpg">
 
-  <!-- CSS -->
+  <!-- ==========================================================
+       CSS
+       ========================================================== -->
   <link rel="stylesheet" href="css/styles.css">
     
   <script type="application/ld+json">
@@ -72,32 +88,68 @@
 
 <body>
 
-  <!-- NAVBAR -->
-  <nav id="navbar" role="navigation" aria-label="Navegación principal">
-    <a href="index.html" class="nav-logo" aria-label="PuntoDidot - Inicio">
-      <img src="assets/img/logos/logo_didot_navy_crema.webp" alt="PuntoDidot logo">
-    </a>
-    <ul class="nav-links" role="list">
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="publica.html" class="cta-nav active">Publica con nosotros</a></li>
-      <li><a href="servicios.html">Servicios</a></li>
-      <li><a href="funcionamiento.html">Funcionamiento</a></li>
-      <li><a href="tarifas.html">Tarifas</a></li>
-      <li><a href="libreria.html">Librería</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      <li><a href="faq.html">FAQ</a></li>
-      <li><a href="contacto.html">Contacto</a></li>
-      <li id="userNav"></li>
-    </ul>
-    <button class="hamburger" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
+  <!-- ==========================================================
+       NAVBAR
+       ========================================================== -->
+  <header role="banner">
 
-  <!-- MOBILE MENU -->
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+<nav
+    id="navbar"
+    role="navigation"
+    aria-label="Navegación principal">
+
+    <a
+        href="index.html"
+        class="nav-logo"
+        aria-label="PuntoDidot Editorial - Página de inicio">
+
+        <img
+            src="assets/img/logos/logo_didot_navy_crema.webp"
+            alt="Logotipo de PuntoDidot Editorial"
+            width="220"
+            height="70">
+
+    </a>
+
+    <ul
+        class="nav-links"
+        role="list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a class="cta-nav active" href="publica.html" aria-current="page">Publica con nosotros</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="funcionamiento.html">Funcionamiento</a></li>
+        <li><a href="tarifas.html">Tarifas</a></li>
+        <li><a href="libreria.html">Librería</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li id="userNav"></li>
+
+    </ul>
+
+    <button
+        id="menuBtn"
+        class="hamburger"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        type="button">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</nav>
+
+<!-- MOBILE MENU -->
+<nav
+    id="mobileMenu"
+    class="mobile-menu"
+    aria-label="Menú móvil">
     <a href="index.html" onclick="closeMobile()">Inicio</a>
-    <a href="publica.html" class="active" onclick="closeMobile()">Publica con nosotros</a>
+    <a href="publica.html" class="active" aria-current="page" onclick="closeMobile()">Publica con nosotros</a>
     <a href="servicios.html" onclick="closeMobile()">Servicios</a>
     <a href="funcionamiento.html" onclick="closeMobile()">Funcionamiento</a>
     <a href="tarifas.html" onclick="closeMobile()">Tarifas</a>
@@ -105,25 +157,28 @@
     <a href="blog.html" onclick="closeMobile()">Blog</a>
     <a href="faq.html" onclick="closeMobile()">FAQ</a>
     <a href="contacto.html" onclick="closeMobile()">Contacto</a>
-    <div id="mobileUserNav"></div>
-  </nav>
+        <div id="mobileUserNav"></div>
+</nav>
+</header>
 
-  <main>
+  <main id="contenido-principal" class="publica-main">
 
-<!-- HERO DE PÁGINA -->
+<!-- ==========================================================
+       HERO DE PÁGINA
+       ========================================================== -->
 <section class="page-hero" aria-labelledby="publica-title">
 
-  <div class="hero-bg"></div>
-  <div class="hero-lines"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-lines" aria-hidden="true"></div>
 
-  <div class="hero-grid hero-grid-tight">
+  <div class="hero-grid">
 
     <div class="page-hero-content reveal">
 
       <div class="breadcrumb">
         <a href="index.html">Inicio</a>
-        <span>/</span>
-        <span>Publica con nosotros</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Publica con nosotros</span>
       </div>
 
       <p class="hero-eyebrow">Publica con nosotros</p>
@@ -179,41 +234,45 @@
 
 </section>
 
-  <!-- PROCESO -->
-  <section class="process-section" aria-label="Cómo publicar tu libro">
+  <!-- ==========================================================
+       PROCESO
+       ========================================================== -->
+  <section class="publica-process-section" aria-labelledby="proceso-title">
     <p class="section-eyebrow">El proceso</p>
-    <h2 class="section-title">Cómo trabajaremos juntos</h2>
+    <h2 id="proceso-title" class="section-title">Cómo trabajaremos juntos</h2>
     <p class="section-subtitle">Un acompañamiento claro y transparente, desde que nos envías tu manuscrito hasta que tu libro está disponible para tus lectores.</p>
-    <div class="process-grid">
-      <div class="process-card reveal">
-        <div class="process-num">01</div>
+    <div class="publica-process-grid">
+      <div class="publica-process-card reveal">
+        <div class="publica-process-num">01</div>
         <h3>Envía tu manuscrito</h3>
         <p>Nos cuentas tu proyecto y nos envías el texto. Lo leemos y te damos una valoración honesta y un plan de trabajo a medida.</p>
       </div>
-      <div class="process-card reveal">
-        <div class="process-num">02</div>
+      <div class="publica-process-card reveal">
+        <div class="publica-process-num">02</div>
         <h3>Edición y diseño</h3>
         <p>Corrección profesional, maquetación interior y diseño de portada. Revisas y apruebas cada etapa, sin sorpresas.</p>
       </div>
-      <div class="process-card reveal">
-        <div class="process-num">03</div>
-        <h3>ISBN y registro</h3>
-        <p>Gestionamos el ISBN, el depósito legal y todos los trámites necesarios para que tu libro sea oficial y esté protegido.</p>
+      <div class="publica-process-card reveal">
+        <div class="publica-process-num">03</div>
+        <h3>ISBN y depósito legal</h3>
+        <p>Gestionamos el ISBN, el depósito legal y los trámites editoriales que correspondan para la correcta identificación y publicación de tu libro.</p>
       </div>
-      <div class="process-card reveal">
-        <div class="process-num">04</div>
+      <div class="publica-process-card reveal">
+        <div class="publica-process-num">04</div>
         <h3>Publicación y distribución</h3>
         <p>Tu libro sale a la venta en formato digital y/o impreso, en las principales librerías online y bajo demanda.</p>
       </div>
     </div>
   </section>
 
-<!-- QUÉ INCLUYE -->
-<section class="includes-section" aria-label="Qué incluye el servicio">
+<!-- ==========================================================
+       QUÉ INCLUYE
+       ========================================================== -->
+<section class="includes-section" aria-labelledby="servicios-title">
 
   <p class="section-eyebrow">Qué incluye</p>
 
-  <h2 class="section-title">Servicios editoriales incluidos</h2>
+  <h2 id="servicios-title" class="section-title">Servicios editoriales incluidos</h2>
 
   <p class="section-subtitle">
     Cada plan de publicación incluye un conjunto de servicios
@@ -353,10 +412,12 @@
 
 </section>
 
-  <!-- COMPROMISOS -->
-  <section class="commit-section" aria-label="Nuestros compromisos contigo">
+  <!-- ==========================================================
+       COMPROMISOS
+       ========================================================== -->
+  <section class="commit-section" aria-labelledby="compromisos-title">
     <p class="section-eyebrow">Nuestro compromiso</p>
-    <h2 class="section-title">Publicar con nosotros significa</h2>
+    <h2 id="compromisos-title" class="section-title">Publicar con nosotros significa</h2>
     <p class="section-subtitle">Tres principios que no negociamos, sea cual sea tu proyecto.</p>
     <div class="commit-grid">
       <div class="commit-card reveal">
@@ -377,42 +438,82 @@
     </div>
   </section>
 
-  <!-- GÉNEROS -->
-  <section class="genres-section" aria-label="Géneros que publicamos">
-    <p class="section-eyebrow">Géneros</p>
-    <h2 class="section-title">
-        Publicamos todo tipo de obras
+  <!-- ==========================================================
+       GÉNEROS
+       ========================================================== -->
+  <section class="genres-section" aria-labelledby="generos-title">
+    <p class="section-eyebrow">Géneros literarios</p>
+    <h2 id="generos-title" class="section-title">
+      Cada historia merece convertirse en un libro
     </h2>
-
     <p class="section-subtitle">
-        Trabajamos con autores de muy distintos perfiles y géneros literarios.
-        Cada proyecto recibe un tratamiento editorial adaptado a sus necesidades.
-        Novela, poesía, ensayo, infantil y mucho más. Sea cual sea tu género,
-        tenemos un equipo preparado para acompañarte.
+      Sea cual sea tu género literario, adaptamos nuestro proceso editorial
+      a las necesidades de tu obra.
     </p>
-    <div class="genres-wrap">
-      <span class="genre-pill">Académico y técnico</span>
-      <span class="genre-pill">Autoayuda</span>
-      <span class="genre-pill">Aventuras</span>
-      <span class="genre-pill">Biografía y memorias</span>
-      <span class="genre-pill">Ciencia</span>
-      <span class="genre-pill">Ciencia ficción y fantasía</span>
-      <span class="genre-pill">Documental</span>
-      <span class="genre-pill">Ensayo</span>
-      <span class="genre-pill">Infantil y juvenil</span>
-      <span class="genre-pill">Narrativa</span>
-      <span class="genre-pill">Novela</span>
-      <span class="genre-pill">Poesía</span>
-      <span class="genre-pill">Relatos</span>
-      <span class="genre-pill">Romance</span>
-    </div>
-    </section>
 
-  <!-- CTA FINAL -->
-  <section class="cta-final" aria-label="Empieza tu publicación">
+    <div class="publica-genres-grid">
+      <div class="publica-genre-group">
+        <div class="publica-genre-heading" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 7c-3-3-7-3-10-2v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-3-1-7-1-10 2v14"/></svg>
+          <span>01</span>
+        </div>
+        <h3>Narrativa y ficción</h3>
+        <ul role="list">
+          <li>Novela</li>
+          <li>Narrativa</li>
+          <li>Relatos</li>
+          <li>Aventuras</li>
+          <li>Romance</li>
+          <li>Ciencia ficción y fantasía</li>
+        </ul>
+      </div>
+      <div class="publica-genre-group">
+        <div class="publica-genre-heading" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 3C10 2 5 8 6 16l-3 5M6 16l10-10M6 16c8 2 15-3 14-13M10 12h6"/></svg>
+          <span>02</span>
+        </div>
+        <h3>Poesía y expresión personal</h3>
+        <ul role="list">
+          <li>Poesía</li>
+          <li>Biografía y memorias</li>
+        </ul>
+      </div>
+      <div class="publica-genre-group">
+        <div class="publica-genre-heading" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m2 9 10-5 10 5-10 5-10-5Zm4 2v6c4 3 8 3 12 0v-6m4-2v8"/></svg>
+          <span>03</span>
+        </div>
+        <h3>Conocimiento y divulgación</h3>
+        <ul role="list">
+          <li>Ensayo</li>
+          <li>Ciencia</li>
+          <li>Académico y técnico</li>
+          <li>Documental</li>
+          <li>Autoayuda</li>
+        </ul>
+      </div>
+      <div class="publica-genre-group">
+        <div class="publica-genre-heading" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 7C9 4 5 4 2 5v14c4-1 7 0 10 2 3-2 6-3 10-2V5c-3-1-7-1-10 2v14"/><path d="M5 10c0-2 3-2 3 0 0-2 3-2 3 0 0 2-3 4-3 4s-3-2-3-4Z"/></svg>
+          <span>04</span>
+        </div>
+        <h3>Infantil y juvenil</h3>
+        <ul role="list">
+          <li>Literatura infantil</li>
+          <li>Literatura juvenil</li>
+        </ul>
+      </div>
+    </div>
+    <p class="publica-genres-note">Tu historia es única. Nuestra forma de editarla también.</p>
+  </section>
+
+  <!-- ==========================================================
+       CTA FINAL
+       ========================================================== -->
+  <section class="cta-final" aria-labelledby="cta-publica-title">
     <div class="cta-final-content reveal">
       <p class="section-eyebrow">¿Listo para dar el paso?</p>
-      <h2>Cuéntanos tu proyecto editorial</h2>
+      <h2 id="cta-publica-title">Cuéntanos tu proyecto editorial</h2>
       <p>Escríbenos y cuéntanos sobre tu manuscrito. Te respondemos con una valoración personalizada, sin compromiso y sin coste.</p>
       <div class="hero-actions">
         <a href="contacto.html" class="btn-primary">Empieza a publicar</a>
@@ -423,7 +524,9 @@
 
   </main>
 
-  <!-- FOOTER -->
+  <!-- ==========================================================
+       FOOTER
+       ========================================================== -->
 
   <footer role="contentinfo">
       <div class="footer-grid">
