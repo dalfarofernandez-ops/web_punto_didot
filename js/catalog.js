@@ -4,6 +4,8 @@
    ========================================================================== */
 
 
+const LIBROS_POR_PAGINA = 12;
+
 export async function initCatalog() {
 
     const catalogGrid = document.getElementById('catalogGrid');
@@ -285,6 +287,18 @@ function renderBooks(libros) {
     const resetFiltersButton =
         document.getElementById('resetCatalogFilters');
 
+    const pagination =
+        document.getElementById('catalogPagination');
+
+    const previousPageButton =
+        document.getElementById('previousCatalogPage');
+
+    const nextPageButton =
+        document.getElementById('nextCatalogPage');
+
+    const pageInfo =
+        document.getElementById('catalogPageInfo');
+
 
     const activePill = document.querySelector(
         '.filters-section .filter-pill.active'
@@ -292,6 +306,9 @@ function renderBooks(libros) {
 
     let selectedCategory =
         activePill?.textContent.trim() ?? 'Todos';
+
+    let paginaActual = 1;
+    let totalLibrosFiltrados = 0;
 
 
     /* ======================================================
@@ -328,7 +345,7 @@ function renderBooks(libros) {
             '.book-card'
         );
 
-        let visibleBooks = 0;
+        const librosCoincidentes = [];
 
 
         bookCards.forEach(card => {
@@ -369,13 +386,33 @@ function renderBooks(libros) {
             const shouldShow =
                 matchesCategory && matchesSearch;
 
-            card.hidden = !shouldShow;
-
-
             if (shouldShow) {
-                visibleBooks++;
+                librosCoincidentes.push(card);
             }
 
+        });
+
+        const totalLibros = librosCoincidentes.length;
+        totalLibrosFiltrados = totalLibros;
+        const totalPaginas = Math.max(
+            1,
+            Math.ceil(totalLibros / LIBROS_POR_PAGINA)
+        );
+
+        paginaActual = Math.min(paginaActual, totalPaginas);
+
+        const inicio =
+            (paginaActual - 1) * LIBROS_POR_PAGINA;
+
+        const librosVisibles = new Set(
+            librosCoincidentes.slice(
+                inicio,
+                inicio + LIBROS_POR_PAGINA
+            )
+        );
+
+        bookCards.forEach(card => {
+            card.hidden = !librosVisibles.has(card);
         });
 
 
@@ -385,10 +422,12 @@ function renderBooks(libros) {
 
         if (resultsCounter) {
 
-            resultsCounter.textContent =
-                visibleBooks === 1
-                    ? '1 libro encontrado'
-                    : `${visibleBooks} libros encontrados`;
+            resultsCounter.textContent = totalLibros === 0
+                ? '0 libros encontrados'
+                : `Mostrando ${inicio + 1}–${Math.min(
+                    inicio + LIBROS_POR_PAGINA,
+                    totalLibros
+                )} de ${totalLibros} libros`;
 
         }
 
@@ -399,7 +438,7 @@ function renderBooks(libros) {
 
         if (emptyMessage) {
 
-            emptyMessage.hidden = visibleBooks !== 0;
+            emptyMessage.hidden = totalLibros !== 0;
 
         }
 
@@ -413,6 +452,13 @@ function renderBooks(libros) {
             clearSearchButton.hidden =
                 !(searchInput?.value ?? '').length;
 
+        }
+
+        if (pagination && pageInfo && previousPageButton && nextPageButton) {
+            pagination.hidden = totalLibros <= LIBROS_POR_PAGINA;
+            pageInfo.textContent = `Página ${paginaActual} de ${totalPaginas}`;
+            previousPageButton.disabled = paginaActual <= 1;
+            nextPageButton.disabled = paginaActual >= totalPaginas;
         }
 
     }
@@ -452,6 +498,7 @@ function renderBooks(libros) {
 
 
             selectedCategory = pill.textContent.trim();
+            paginaActual = 1;
 
             actualizarCatalogo();
 
@@ -466,10 +513,10 @@ function renderBooks(libros) {
 
     if (searchInput) {
 
-        searchInput.addEventListener(
-            'input',
-            actualizarCatalogo
-        );
+        searchInput.addEventListener('input', () => {
+            paginaActual = 1;
+            actualizarCatalogo();
+        });
 
     }
 
@@ -483,6 +530,7 @@ function renderBooks(libros) {
         clearSearchButton.addEventListener('click', () => {
 
             searchInput.value = '';
+            paginaActual = 1;
 
             actualizarCatalogo();
 
@@ -506,6 +554,7 @@ function renderBooks(libros) {
             }
 
             selectedCategory = 'Todos';
+            paginaActual = 1;
 
 
             filterPills.forEach(pill => {
@@ -535,6 +584,27 @@ function renderBooks(libros) {
     /* ======================================================
        ESTADO INICIAL DEL CATÁLOGO
        ====================================================== */
+
+    previousPageButton?.addEventListener('click', () => {
+        if (paginaActual > 1) {
+            paginaActual--;
+            actualizarCatalogo();
+            document.getElementById('libreria-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
+    nextPageButton?.addEventListener('click', () => {
+        const totalPaginas = Math.max(
+            1,
+            Math.ceil(totalLibrosFiltrados / LIBROS_POR_PAGINA)
+        );
+
+        if (paginaActual < totalPaginas) {
+            paginaActual++;
+            actualizarCatalogo();
+            document.getElementById('libreria-grid')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
 
     actualizarCatalogo();
 

@@ -3,6 +3,101 @@ const router = express.Router();
 const pool = require('../db');
 const { verificarToken, verificarAdmin } = require('../middleware/auth');
 
+const LIMITES_AUTOR = Object.freeze({
+    NOMBRE: 100,
+    APELLIDOS: 150,
+    BIOGRAFIA: 65535,
+    ID: 2147483647
+});
+
+const esIdValido = valor => {
+    if (
+        typeof valor !== 'string' &&
+        typeof valor !== 'number'
+    ) {
+        return false;
+    }
+
+    if (!/^\d+$/.test(String(valor))) {
+        return false;
+    }
+
+    const numero = Number(valor);
+
+    return Number.isSafeInteger(numero) &&
+        numero > 0 &&
+        numero <= LIMITES_AUTOR.ID;
+};
+
+const validarDatosAutor = datos => {
+    if (!datos || typeof datos !== 'object' || Array.isArray(datos)) {
+        return {
+            valido: false,
+            error: 'Los datos del autor no son válidos'
+        };
+    }
+
+    const { nombre, apellidos, biografia } = datos;
+
+    if (
+        typeof nombre !== 'string' ||
+        !nombre.trim() ||
+        nombre.trim().length > LIMITES_AUTOR.NOMBRE
+    ) {
+        return {
+            valido: false,
+            error: 'El nombre es obligatorio y no puede superar los 100 caracteres'
+        };
+    }
+
+    if (
+        typeof apellidos !== 'string' ||
+        !apellidos.trim() ||
+        apellidos.trim().length > LIMITES_AUTOR.APELLIDOS
+    ) {
+        return {
+            valido: false,
+            error: 'Los apellidos son obligatorios y no pueden superar los 150 caracteres'
+        };
+    }
+
+    if (
+        biografia !== undefined &&
+        biografia !== null &&
+        typeof biografia !== 'string'
+    ) {
+        return {
+            valido: false,
+            error: 'La biografía debe ser un texto'
+        };
+    }
+
+    const biografiaNormalizada =
+        typeof biografia === 'string' && biografia.trim()
+            ? biografia.trim()
+            : null;
+
+    if (
+        biografiaNormalizada &&
+        Buffer.byteLength(biografiaNormalizada, 'utf8') >
+            LIMITES_AUTOR.BIOGRAFIA
+    ) {
+        return {
+            valido: false,
+            error: 'La biografía supera el tamaño máximo permitido'
+        };
+    }
+
+    return {
+        valido: true,
+        datos: {
+            nombre: nombre.trim(),
+            apellidos: apellidos.trim(),
+            biografia: biografiaNormalizada
+        }
+    };
+};
+
 router.get('/', async (req, res) => {
     try {
         const [rows] = await pool.query(`
@@ -54,6 +149,12 @@ router.get('/admin', verificarToken, verificarAdmin, async (req, res) => {
 });
 
 router.get('/:id', async (req, res) => {
+    if (!esIdValido(req.params.id)) {
+        return res.status(400).json({
+            error: 'El identificador del autor no es válido'
+        });
+    }
+
     try {
         const [rows] = await pool.query(`
             SELECT
@@ -65,7 +166,7 @@ router.get('/:id', async (req, res) => {
                 activo
             FROM autores
             WHERE id = ? AND activo = 1
-        `, [req.params.id]);
+        `, [Number(req.params.id)]);
 
         if (rows.length === 0) {
             return res.status(404).json({
@@ -86,11 +187,13 @@ router.get('/:id', async (req, res) => {
 
 router.post('/', verificarToken, verificarAdmin, async (req, res) => {
     try {
-        const {
-            nombre,
-            apellidos,
-            biografia
-        } = req.body;
+        const validacion = validarDatosAutor(req.body);
+
+        if (!validacion.valido) {
+            return res.status(400).json({
+                error: validacion.error
+            });
+        }
 
         const [result] = await pool.query(`
             INSERT INTO autores (
@@ -100,9 +203,9 @@ router.post('/', verificarToken, verificarAdmin, async (req, res) => {
             )
             VALUES (?, ?, ?)
         `, [
-            nombre,
-            apellidos,
-            biografia
+            validacion.datos.nombre,
+            validacion.datos.apellidos,
+            validacion.datos.biografia
         ]);
 
         res.status(201).json({
@@ -121,7 +224,19 @@ router.post('/', verificarToken, verificarAdmin, async (req, res) => {
 
 router.put('/:id', verificarToken, verificarAdmin, async (req, res) => {
     try {
-        const { nombre, apellidos, biografia } = req.body;
+        if (!esIdValido(req.params.id)) {
+            return res.status(400).json({
+                error: 'El identificador del autor no es válido'
+            });
+        }
+
+        const validacion = validarDatosAutor(req.body);
+
+        if (!validacion.valido) {
+            return res.status(400).json({
+                error: validacion.error
+            });
+        }
 
         const [result] = await pool.query(`
             UPDATE autores
@@ -131,10 +246,10 @@ router.put('/:id', verificarToken, verificarAdmin, async (req, res) => {
                 biografia = ?
             WHERE id = ?
         `, [
-            nombre,
-            apellidos,
-            biografia,
-            req.params.id
+            validacion.datos.nombre,
+            validacion.datos.apellidos,
+            validacion.datos.biografia,
+            Number(req.params.id)
         ]);
 
         if (result.affectedRows === 0) {
@@ -158,9 +273,15 @@ router.put('/:id', verificarToken, verificarAdmin, async (req, res) => {
 
 router.delete('/:id', verificarToken, verificarAdmin, async (req, res) => {
     try {
+        if (!esIdValido(req.params.id)) {
+            return res.status(400).json({
+                error: 'El identificador del autor no es válido'
+            });
+        }
+
         const [result] = await pool.query(
             'UPDATE autores SET activo = 0 WHERE id = ? AND activo = 1',
-            [req.params.id]
+            [Number(req.params.id)]
         );
 
         if (result.affectedRows === 0) {
@@ -184,9 +305,15 @@ router.delete('/:id', verificarToken, verificarAdmin, async (req, res) => {
 
 router.patch('/:id/reactivar', verificarToken, verificarAdmin, async (req, res) => {
     try {
+        if (!esIdValido(req.params.id)) {
+            return res.status(400).json({
+                error: 'El identificador del autor no es válido'
+            });
+        }
+
         const [result] = await pool.query(
             'UPDATE autores SET activo = 1 WHERE id = ? AND activo = 0',
-            [req.params.id]
+            [Number(req.params.id)]
         );
 
         if (result.affectedRows === 0) {

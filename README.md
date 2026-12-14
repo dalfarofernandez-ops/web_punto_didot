@@ -539,4 +539,43 @@ Titulación: Desarrollo de Aplicaciones Multiplataforma (DAM).
 
 Tipo: Proyecto final de ciclo.
 
+## 17. Puesta en marcha rápida
+
+1. Instalar y arrancar MariaDB.
+2. Crear la base de datos `puntodidot` e importar `database/schema.sql` en una instalación nueva.
+3. Copiar `backend/.env.example` como `backend/.env` y completar sus valores con credenciales locales.
+4. Instalar y arrancar el backend principal:
+
+```powershell
+cd backend
+npm install
+npm start
+```
+
+5. Abrir la raíz del proyecto con Live Server.
+6. Acceder a `http://127.0.0.1:5500`.
+
+No se deben subir ni compartir los archivos `.env`. Para una instalación reproducible se deben crear los datos iniciales y al menos una cuenta administradora mediante un procedimiento controlado.
+
+## 18. Comprobaciones de cierre
+
+Antes de entregar, comprobar:
+
+- Que el backend arranca sin errores y escucha en el puerto 3000.
+- Que el frontend carga mediante Live Server.
+- Que no se incluyen archivos `.env`, tokens, contraseñas ni exportaciones privadas.
+- Que `database/schema.sql` corresponde a la estructura que se desea entregar.
+- Que los datos de prueba y las copias temporales se conservan fuera de la entrega final.
+- Que las limitaciones indicadas en este documento se explican durante la presentación si procede.
+
+## 19. Resultado de la revisión final de seguridad
+
+- `npm audit --omit=dev` ha devuelto 0 vulnerabilidades en `backend`.
+- `npm audit --omit=dev` ha devuelto 0 vulnerabilidades en `backend-test`.
+- No se han encontrado credenciales ni claves privadas en los archivos versionables.
+- Las cabeceras de seguridad de Helmet están activas en las respuestas del backend.
+- Las rutas administrativas responden 401 sin token y 403 con un usuario sin permisos.
+- La protección frente a XSS e inyección SQL ha sido comprobada.
+- El limitador de inicio de sesión bloquea temporalmente los intentos excesivos con respuesta 429.
+
 Año: 2026.

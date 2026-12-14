@@ -135,7 +135,45 @@
                 </div>
 
 
+                <section class="admin-books-filters" aria-labelledby="ordersFiltersTitle">
+                    <h2 id="ordersFiltersTitle">Buscar y filtrar pedidos</h2>
+                    <form id="ordersFiltersForm" method="get">
+                        <fieldset id="ordersFiltersFields">
+                            <div class="admin-filter-search">
+                                <label for="ordersSearch">Buscar pedidos</label>
+                                <input type="search" id="ordersSearch" placeholder="Buscar por número, cliente, email o estado..." maxlength="200">
+                            </div>
+                            <div class="admin-filters-grid">
+                                <div class="admin-filter-group">
+                                    <label for="ordersLimit">Pedidos por página</label>
+                                    <select id="ordersLimit">
+                                        <option value="10">10 pedidos</option>
+                                        <option value="20">20 pedidos</option>
+                                        <option value="50">50 pedidos</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="admin-filter-actions">
+                                <button type="button" id="clearOrdersFilters" class="admin-filter-clear">Limpiar filtros</button>
+                                <button type="submit" class="admin-filter-submit">Buscar pedidos</button>
+                            </div>
+                        </fieldset>
+                    </form>
+                </section>
+
+                <div id="ordersResultsInfo" class="admin-books-results" role="status" aria-live="polite" aria-atomic="true" hidden>
+                    <p id="ordersResultsCount"></p>
+                    <p id="ordersPageInfo"></p>
+                </div>
+
+
                 <div id="adminOrders"></div>
+
+                <nav id="ordersPagination" class="admin-books-pagination" aria-label="Paginación del listado de pedidos" hidden>
+                    <button type="button" id="previousOrdersPage" class="admin-pagination-button" aria-controls="adminOrders" disabled>‹ Anterior</button>
+                    <span id="ordersCurrentPage" class="admin-pagination-current" aria-current="page">1</span>
+                    <button type="button" id="nextOrdersPage" class="admin-pagination-button" aria-controls="adminOrders" disabled>Siguiente ›</button>
+                </nav>
 
             </section>
 

@@ -3,6 +3,8 @@
    Header fijo y menú móvil
    ========================================================================== */
 
+import { getCart } from "./cart.js";
+
 export function initNavigation() {
 
     const navbar = document.getElementById("navbar");
@@ -99,8 +101,97 @@ export function initNavigation() {
 
     window.closeMobile = closeMobileMenu;
 
+    initCartNavigation();
     initUserNavigation();
 
+}
+
+function obtenerUnidadesCarrito() {
+    try {
+        return getCart().reduce(
+            (total, producto) => total + Math.max(0, Number(producto.quantity) || 0),
+            0
+        );
+    } catch (error) {
+        console.warn("No se ha podido leer el carrito:", error);
+        return 0;
+    }
+}
+
+function crearEnlaceCarrito() {
+    const enlace = document.createElement("a");
+    enlace.href = "carrito.html";
+    enlace.className = "nav-cart-link";
+    enlace.innerHTML = `
+        <span class="nav-cart-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.5h7.1a2 2 0 0 0 1.9-1.4L20 8H6.1"></path>
+                <circle cx="10" cy="20" r="1"></circle>
+                <circle cx="18" cy="20" r="1"></circle>
+            </svg>
+        </span>
+        <span class="nav-cart-label">Carrito</span>
+        <span class="nav-cart-count" aria-hidden="true"></span>
+    `;
+    enlace.setAttribute("aria-label", "Abrir carrito de compra");
+    return enlace;
+}
+
+function actualizarEnlacesCarrito() {
+    const unidades = obtenerUnidadesCarrito();
+
+    document.querySelectorAll(".nav-cart-link").forEach(enlace => {
+        const contador = enlace.querySelector(".nav-cart-count");
+        if (contador) {
+            contador.textContent = unidades > 0 ? String(unidades) : "";
+            contador.hidden = unidades === 0;
+        }
+        enlace.setAttribute(
+            "aria-label",
+            unidades > 0
+                ? `Abrir carrito de compra, ${unidades} unidades`
+                : "Abrir carrito de compra"
+        );
+    });
+}
+
+function actualizarVisibilidadCarrito(visible) {
+    document.querySelectorAll(".nav-cart-link").forEach(enlace => {
+        const contenedor = enlace.closest("li, #mobileCartNav");
+        if (contenedor) {
+            contenedor.hidden = !visible;
+        }
+    });
+}
+
+function initCartNavigation() {
+    const navLinks = document.querySelector(".nav-links");
+    const userNav = document.getElementById("userNav");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileUserNav = document.getElementById("mobileUserNav");
+
+    if (navLinks && userNav && !document.getElementById("cartNav")) {
+        const item = document.createElement("li");
+        item.id = "cartNav";
+        item.appendChild(crearEnlaceCarrito());
+        navLinks.insertBefore(item, userNav);
+    }
+
+    if (mobileMenu && mobileUserNav && !document.getElementById("mobileCartNav")) {
+        const item = document.createElement("div");
+        item.id = "mobileCartNav";
+        item.appendChild(crearEnlaceCarrito());
+        mobileMenu.insertBefore(item, mobileUserNav);
+    }
+
+    actualizarEnlacesCarrito();
+    actualizarVisibilidadCarrito(false);
+    window.addEventListener("cart:updated", actualizarEnlacesCarrito);
+    window.addEventListener("storage", event => {
+        if (event.key === "puntoDidotCart") {
+            actualizarEnlacesCarrito();
+        }
+    });
 }
 
 
@@ -179,6 +270,8 @@ async function initUserNavigation() {
         localStorage.removeItem("puntoDidotUser");
 
     }
+
+    actualizarVisibilidadCarrito(sesionActiva);
 
     /* ----------------------------------------------------------------------
        MENÚ DE ESCRITORIO
@@ -394,6 +487,8 @@ async function initUserNavigation() {
 
         localStorage.removeItem("puntoDidotToken");
         localStorage.removeItem("puntoDidotUser");
+        localStorage.removeItem("puntoDidotCart");
+        window.dispatchEvent(new Event("cart:updated"));
 
         window.location.href = "index.html";
 

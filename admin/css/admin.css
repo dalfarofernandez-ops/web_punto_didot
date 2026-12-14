@@ -1343,7 +1343,10 @@ button {
    ADMINISTRACIÓN DE LIBROS - BOTÓN NUEVO LIBRO
    ========================================================================== */
 
-#newBookButton {
+#newBookButton,
+#newAuthorButton,
+#newCategoryButton,
+#newUserButton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1374,7 +1377,10 @@ button {
 
 /* Símbolo de adición */
 
-#newBookButton::before {
+#newBookButton::before,
+#newAuthorButton::before,
+#newCategoryButton::before,
+#newUserButton::before {
     content: "+";
     font-size: 1.35rem;
     font-weight: 500;
@@ -1383,7 +1389,10 @@ button {
 
 /* Estado hover */
 
-#newBookButton:hover:not(:disabled) {
+#newBookButton:hover:not(:disabled),
+#newAuthorButton:hover:not(:disabled),
+#newCategoryButton:hover:not(:disabled),
+#newUserButton:hover:not(:disabled) {
     background-color: #b8963d;
     border-color: #b8963d;
     box-shadow: 0 4px 12px rgba(15, 27, 45, 0.12);
@@ -1391,14 +1400,20 @@ button {
 
 /* Navegación mediante teclado */
 
-#newBookButton:focus-visible {
+#newBookButton:focus-visible,
+#newAuthorButton:focus-visible,
+#newCategoryButton:focus-visible,
+#newUserButton:focus-visible {
     outline: 2px solid var(--admin-navy);
     outline-offset: 4px;
 }
 
 /* Estado deshabilitado */
 
-#newBookButton:disabled {
+#newBookButton:disabled,
+#newAuthorButton:disabled,
+#newCategoryButton:disabled,
+#newUserButton:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
@@ -1407,13 +1422,19 @@ button {
 
 @media (max-width: 650px) {
 
-    .admin-page-intro:has(#newBookButton) {
+    .admin-page-intro:has(#newBookButton),
+    .admin-page-intro:has(#newAuthorButton),
+    .admin-page-intro:has(#newCategoryButton),
+    .admin-page-intro:has(#newUserButton) {
         flex-direction: column;
         align-items: stretch;
         gap: 20px;
     }
 
-    #newBookButton {
+    #newBookButton,
+    #newAuthorButton,
+    #newCategoryButton,
+    #newUserButton {
         width: 100%;
         min-height: 48px;
     }
@@ -1423,7 +1444,10 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
 
-    #newBookButton {
+    #newBookButton,
+    #newAuthorButton,
+    #newCategoryButton,
+    #newUserButton {
         transition: none;
     }
 }
@@ -1803,11 +1827,19 @@ button {
    FORMULARIO DE FILTROS
 ======================================== */
 
-#booksFiltersForm {
+#booksFiltersForm,
+#authorsFiltersForm,
+#categoriesFiltersForm,
+#usersFiltersForm,
+#ordersFiltersForm {
     margin: 0;
 }
 
-#booksFiltersFields {
+#booksFiltersFields,
+#authorsFiltersFields,
+#categoriesFiltersFields,
+#usersFiltersFields,
+#ordersFiltersFields {
     display: flex;
     flex-direction: column;
     gap: 22px;
@@ -1841,7 +1873,11 @@ button {
     letter-spacing: .04em;
 }
 
-#booksSearch {
+#booksSearch,
+#authorsSearch,
+#categoriesSearch,
+#usersSearch,
+#ordersSearch {
     width: 100%;
     min-width: 0;
     min-height: 46px;
@@ -1862,7 +1898,11 @@ button {
         box-shadow .2s ease;
 }
 
-#booksSearch::placeholder {
+#booksSearch::placeholder,
+#authorsSearch::placeholder,
+#categoriesSearch::placeholder,
+#usersSearch::placeholder,
+#ordersSearch::placeholder {
     color: #657286;
     opacity: 1;
 }
@@ -1915,11 +1955,19 @@ button {
 ======================================== */
 
 #booksSearch:hover:not(:disabled),
+#authorsSearch:hover:not(:disabled),
+#categoriesSearch:hover:not(:disabled),
+#usersSearch:hover:not(:disabled),
+#ordersSearch:hover:not(:disabled),
 .admin-books-filters select:hover:not(:disabled) {
     border-color: var(--admin-gold);
 }
 
 #booksSearch:focus,
+#authorsSearch:focus,
+#categoriesSearch:focus,
+#usersSearch:focus,
+#ordersSearch:focus,
 .admin-books-filters select:focus {
     border-color: var(--admin-gold);
 
@@ -2182,7 +2230,11 @@ button {
         font-size: 1.35rem;
     }
 
-    #booksFiltersFields {
+    #booksFiltersFields,
+    #authorsFiltersFields,
+    #categoriesFiltersFields,
+    #usersFiltersFields,
+    #ordersFiltersFields {
         gap: 18px;
     }
 
@@ -2192,6 +2244,10 @@ button {
     }
 
     #booksSearch,
+    #authorsSearch,
+    #categoriesSearch,
+    #usersSearch,
+    #ordersSearch,
     .admin-books-filters .admin-filter-group select {
         font-size: 1rem;
     }

@@ -1,4 +1,7 @@
-import { addToCart } from './cart.js';
+import {
+    addToCart,
+    usuarioClienteAutenticado
+} from './cart.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -60,13 +63,31 @@ async function cargarLibro(id) {
         
         const addButton = document.getElementById('addToCart');
 
+        if (!usuarioClienteAutenticado()) {
+            addButton.textContent = 'Iniciar sesión para comprar';
+            addButton.setAttribute(
+                'aria-label',
+                'Iniciar sesión para comprar este libro'
+            );
+        }
+
         addButton.addEventListener('click', () => {
+
+            if (!usuarioClienteAutenticado()) {
+                window.location.href = 'login.html';
+                return;
+            }
 
             if (libro.stock <= 0) {
                 return;
             }
 
-            addToCart(libro);
+            const añadido = addToCart(libro);
+
+            if (!añadido) {
+                window.location.href = 'login.html';
+                return;
+            }
 
             const goToCart =
                 document.getElementById('goToCart');

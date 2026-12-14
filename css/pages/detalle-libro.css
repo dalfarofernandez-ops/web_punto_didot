@@ -3,19 +3,25 @@
    ========================================================================== */
 
 .book-detail-back {
-    display: block;
-    width: min(1100px, calc(100% - 80px));
-    margin: 80px auto 0;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    max-width: calc(100% - 80px);
+    padding: 11px 18px;
+    margin: 80px 0 0 max(40px, calc((100% - 1100px) / 2));
+    border: 1px solid var(--dorado);
+    border-radius: var(--radius-sm);
     color: var(--dorado);
     font-size: .85rem;
     font-weight: 600;
     letter-spacing: .04em;
     text-decoration: none;
-    transition: opacity .2s ease, transform .2s ease;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
 }
 
 .book-detail-back:hover {
-    opacity: .7;
+    background: var(--dorado);
+    color: var(--azul-navy);
     transform: translateX(-4px);
 }
 

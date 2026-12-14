@@ -1,3 +1,8 @@
+let usuariosCargados = [];
+let usuariosBusqueda = '';
+let usuariosPagina = 1;
+let usuariosLimite = 10;
+
 function escaparHTML(valor) {
     return String(valor).replace(/[&<>"']/g, caracter => {
         const caracteres = {
@@ -16,6 +21,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
     cargarUsuarios();
 
+    document.getElementById('usersFiltersForm').addEventListener('submit', event => {
+        event.preventDefault();
+        usuariosBusqueda = document.getElementById('usersSearch').value.trim().toLocaleLowerCase('es');
+        usuariosPagina = 1;
+        renderizarUsuarios();
+    });
+    document.getElementById('usersLimit').addEventListener('change', event => {
+        usuariosLimite = Number(event.target.value);
+        usuariosPagina = 1;
+        renderizarUsuarios();
+    });
+    document.getElementById('clearUsersFilters').addEventListener('click', () => {
+        document.getElementById('usersSearch').value = '';
+        document.getElementById('usersLimit').value = '10';
+        usuariosBusqueda = '';
+        usuariosLimite = 10;
+        usuariosPagina = 1;
+        renderizarUsuarios();
+    });
+    document.getElementById('previousUsersPage').addEventListener('click', () => {
+        if (usuariosPagina > 1) {
+            usuariosPagina--;
+            renderizarUsuarios();
+        }
+    });
+    document.getElementById('nextUsersPage').addEventListener('click', () => {
+        const total = obtenerUsuariosFiltrados().length;
+        if (usuariosPagina < Math.max(1, Math.ceil(total / usuariosLimite))) {
+            usuariosPagina++;
+            renderizarUsuarios();
+        }
+    });
+
+    document.getElementById('newUserButton').addEventListener('click', () => {
+        document.getElementById('userForm').reset();
+        document.getElementById('userId').value = '';
+        document.getElementById('userFormTitle').textContent = 'Nuevo usuario';
+        document.getElementById('userPassword').required = true;
+        document.getElementById('userPasswordGroup').hidden = false;
+        document.getElementById('userFormContainer').hidden = false;
+        document.getElementById('userName').focus();
+    });
+
     const botonCancelar = document.getElementById('cancelUserButton');
 
     if (botonCancelar) {
@@ -24,6 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('userFormContainer').hidden = true;
             document.getElementById('userForm').reset();
             document.getElementById('userId').value = '';
+            document.getElementById('userPassword').required = false;
+            document.getElementById('userPasswordGroup').hidden = true;
 
         });
     }
@@ -55,7 +105,10 @@ async function cargarUsuarios() {
             );
         }
 
-        const usuarios = await response.json();
+        usuariosCargados = await response.json();
+        usuariosPagina = 1;
+        renderizarUsuarios();
+        return;
 
         if (usuarios.length === 0) {
 
@@ -225,6 +278,64 @@ async function cargarUsuarios() {
 
 }
 
+function obtenerUsuariosFiltrados() {
+    if (!usuariosBusqueda) return usuariosCargados;
+    return usuariosCargados.filter(usuario =>
+        `${usuario.nombre} ${usuario.apellidos} ${usuario.email} ${usuario.rol}`
+            .toLocaleLowerCase('es')
+            .includes(usuariosBusqueda)
+    );
+}
+
+function renderizarUsuarios() {
+    const container = document.getElementById('adminUsers');
+    const filtrados = obtenerUsuariosFiltrados();
+    const total = filtrados.length;
+    const paginas = Math.max(1, Math.ceil(total / usuariosLimite));
+    usuariosPagina = Math.min(usuariosPagina, paginas);
+    const inicio = (usuariosPagina - 1) * usuariosLimite;
+    const actuales = filtrados.slice(inicio, inicio + usuariosLimite);
+
+    container.innerHTML = actuales.length ? '' : '<p class="admin-empty">No se han encontrado usuarios.</p>';
+    actuales.forEach(usuario => {
+        const user = document.createElement('article');
+        const activo = Number(usuario.activo) === 1;
+        user.className = 'admin-author-card';
+        user.innerHTML = `
+            <div class="admin-author-main">
+                <div class="admin-author-heading">
+                    <p class="admin-author-category">Usuario</p>
+                    <p class="admin-book-status ${activo ? 'active' : 'inactive'}">${activo ? 'Activo' : 'Dado de baja'}</p>
+                </div>
+                <h2 class="admin-author-name">${escaparHTML(usuario.nombre)} ${escaparHTML(usuario.apellidos)}</h2>
+                <p class="admin-author-biography">${escaparHTML(usuario.email)}</p>
+                <div class="admin-author-data"><span>ID: ${escaparHTML(usuario.id)}</span><span>Rol: ${escaparHTML(usuario.rol)}</span><span>Registrado: ${escaparHTML(new Date(usuario.fecha_registro).toLocaleDateString('es-ES'))}</span></div>
+            </div>
+            <div class="admin-author-actions">
+                <button type="button" class="admin-edit-button" data-id="${usuario.id}">Editar</button>
+                <button type="button" class="admin-delete-button" data-id="${usuario.id}">${activo ? 'Dar de baja' : 'Reactivar'}</button>
+            </div>`;
+        container.appendChild(user);
+    });
+
+    container.querySelectorAll('.admin-edit-button').forEach(button =>
+        button.addEventListener('click', () => cargarUsuarioParaEditar(button.dataset.id))
+    );
+    container.querySelectorAll('.admin-delete-button').forEach(button =>
+        button.addEventListener('click', () => gestionarEstadoUsuario(button.dataset.id))
+    );
+
+    document.getElementById('usersResultsCount').textContent = total
+        ? `Mostrando ${inicio + 1}–${Math.min(inicio + usuariosLimite, total)} de ${total} usuarios`
+        : 'No se han encontrado usuarios.';
+    document.getElementById('usersPageInfo').textContent = `Página ${usuariosPagina} de ${paginas}`;
+    document.getElementById('usersCurrentPage').textContent = String(usuariosPagina);
+    document.getElementById('usersResultsInfo').hidden = false;
+    document.getElementById('usersPagination').hidden = total === 0;
+    document.getElementById('previousUsersPage').disabled = usuariosPagina <= 1;
+    document.getElementById('nextUsersPage').disabled = usuariosPagina >= paginas;
+}
+
 
 async function cargarUsuarioParaEditar(id) {
 
@@ -277,6 +388,10 @@ async function cargarUsuarioParaEditar(id) {
         document.getElementById(
             'userRole'
         ).value = usuario.rol;
+
+        document.getElementById('userPassword').value = '';
+        document.getElementById('userPassword').required = false;
+        document.getElementById('userPasswordGroup').hidden = true;
 
         document.getElementById(
             'userFormContainer'
@@ -351,32 +466,40 @@ async function guardarUsuario(event) {
             'userRole'
         ).value;
 
+    const password = document.getElementById('userPassword').value;
+    const creando = !id;
+
     try {
 
         const usuarioId = Number(id);
 
-        if (!Number.isSafeInteger(usuarioId) || usuarioId <= 0) {
+        if (creando && password.length < 8) {
+            throw new Error('La contraseña debe tener al menos 8 caracteres');
+        }
+
+        if (!creando && (!Number.isSafeInteger(usuarioId) || usuarioId <= 0)) {
             throw new Error('ID de usuario no válido');
         }
 
         const token = localStorage.getItem('puntoDidotToken');
 
         const response = await fetch(
-            `http://localhost:3000/api/usuarios/${usuarioId}`,
+            creando
+                ? 'http://localhost:3000/api/usuarios/admin'
+                : `http://localhost:3000/api/usuarios/${usuarioId}`,
             {
-                method: 'PUT',
+                method: creando ? 'POST' : 'PUT',
 
                 headers: {
                     'Content-Type': 'application/json',
                     Authorization: `Bearer ${token}`
                 },
 
-                body: JSON.stringify({
-                    nombre,
-                    apellidos,
-                    email,
-                    rol
-                })
+                body: JSON.stringify(
+                    creando
+                        ? { nombre, apellidos, email, password, rol }
+                        : { nombre, apellidos, email, rol }
+                )
             }
         );
 
@@ -399,6 +522,10 @@ async function guardarUsuario(event) {
         document.getElementById(
             'userId'
         ).value = '';
+
+        document.getElementById('userPassword').value = '';
+        document.getElementById('userPassword').required = false;
+        document.getElementById('userPasswordGroup').hidden = true;
 
         document.getElementById(
             'userFormContainer'

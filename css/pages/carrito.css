@@ -11,6 +11,30 @@
     font-size: clamp(2.5rem, 5vw, 4rem);
 }
 
+.cart-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    padding: 12px 20px;
+    border: 1px solid var(--dorado);
+    border-radius: var(--radius-sm);
+    color: var(--azul-navy);
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease;
+}
+
+.cart-back-link:hover {
+    background: var(--dorado);
+    color: var(--azul-navy);
+    transform: translateY(-2px);
+}
+
 .cart-item {
     display: grid;
     grid-template-columns: 120px 1fr;

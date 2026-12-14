@@ -1,5 +1,23 @@
 const CART_KEY = 'puntoDidotCart';
 
+export function usuarioClienteAutenticado() {
+    const token = localStorage.getItem('puntoDidotToken');
+
+    if (!token) {
+        return false;
+    }
+
+    try {
+        const usuario = JSON.parse(
+            localStorage.getItem('puntoDidotUser') || 'null'
+        );
+
+        return usuario?.rol === 'cliente';
+    } catch {
+        return false;
+    }
+}
+
 
 export function getCart() {
 
@@ -14,6 +32,10 @@ export function getCart() {
 
 
 export function addToCart(libro) {
+
+    if (!usuarioClienteAutenticado()) {
+        return false;
+    }
 
     const cart = getCart();
 
@@ -42,4 +64,8 @@ export function addToCart(libro) {
         CART_KEY,
         JSON.stringify(cart)
     );
+
+    window.dispatchEvent(new Event("cart:updated"));
+
+    return true;
 }

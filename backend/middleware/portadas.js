@@ -34,7 +34,9 @@ const LIMITES_PORTADA = Object.freeze({
 
     COMPRESION_PNG: 9,
 
-    CAMPOS_MAXIMOS: 8,
+    // Los formularios de edición incluyen también la instantánea
+    // original necesaria para detectar conflictos de concurrencia.
+    CAMPOS_MAXIMOS: 9,
 
     TAMANO_CAMPO_MAXIMO: 65535,
 

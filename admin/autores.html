@@ -121,10 +121,94 @@
                         type="button"
                         id="newAuthorButton"
                         class="admin-save-button"
+                        aria-controls="authorFormContainer"
                     >
                         Nuevo autor
                     </button>
 
+                </div>
+
+                <section
+                    class="admin-books-filters"
+                    aria-labelledby="authorsFiltersTitle"
+                >
+
+                    <h2 id="authorsFiltersTitle">
+                        Buscar y filtrar autores
+                    </h2>
+
+                    <form id="authorsFiltersForm" method="get">
+
+                        <fieldset id="authorsFiltersFields">
+
+                            <div class="admin-filter-search">
+
+                                <label for="authorsSearch">
+                                    Buscar autores
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="authorsSearch"
+                                    placeholder="Buscar por nombre, apellidos o biografía..."
+                                    maxlength="200"
+                                >
+
+                            </div>
+
+                            <div class="admin-filters-grid">
+
+                                <div class="admin-filter-group">
+
+                                    <label for="authorsLimit">
+                                        Autores por página
+                                    </label>
+
+                                    <select id="authorsLimit">
+                                        <option value="10">10 autores</option>
+                                        <option value="20">20 autores</option>
+                                        <option value="50">50 autores</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="admin-filter-actions">
+
+                                <button
+                                    type="button"
+                                    id="clearAuthorsFilters"
+                                    class="admin-filter-clear"
+                                >
+                                    Limpiar filtros
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    class="admin-filter-submit"
+                                >
+                                    Buscar autores
+                                </button>
+
+                            </div>
+
+                        </fieldset>
+
+                    </form>
+
+                </section>
+
+                <div
+                    id="authorsResultsInfo"
+                    class="admin-books-results"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                    hidden
+                >
+                    <p id="authorsResultsCount"></p>
+                    <p id="authorsPageInfo"></p>
                 </div>
 
 
@@ -221,6 +305,45 @@
                     <!-- Los autores se cargarán desde JavaScript -->
 
                 </div>
+
+                <nav
+                    id="authorsPagination"
+                    class="admin-books-pagination"
+                    aria-label="Paginación del listado de autores"
+                    hidden
+                >
+
+                    <button
+                        type="button"
+                        id="previousAuthorsPage"
+                        class="admin-pagination-button"
+                        aria-controls="adminAuthors"
+                        disabled
+                    >
+                        <span aria-hidden="true">‹</span>
+                        Anterior
+                    </button>
+
+                    <span
+                        id="authorsCurrentPage"
+                        class="admin-pagination-current"
+                        aria-current="page"
+                    >
+                        1
+                    </span>
+
+                    <button
+                        type="button"
+                        id="nextAuthorsPage"
+                        class="admin-pagination-button"
+                        aria-controls="adminAuthors"
+                        disabled
+                    >
+                        Siguiente
+                        <span aria-hidden="true">›</span>
+                    </button>
+
+                </nav>
 
             </section>
 

@@ -1,4 +1,45 @@
 const ordersContainer = document.getElementById("adminOrders");
+let pedidosCargados = [];
+let pedidosBusqueda = "";
+let pedidosPagina = 1;
+let pedidosLimite = 10;
+
+document.getElementById("ordersFiltersForm").addEventListener("submit", event => {
+    event.preventDefault();
+    pedidosBusqueda = document.getElementById("ordersSearch").value.trim().toLocaleLowerCase("es");
+    pedidosPagina = 1;
+    renderizarPedidos();
+});
+
+document.getElementById("ordersLimit").addEventListener("change", event => {
+    pedidosLimite = Number(event.target.value);
+    pedidosPagina = 1;
+    renderizarPedidos();
+});
+
+document.getElementById("clearOrdersFilters").addEventListener("click", () => {
+    document.getElementById("ordersSearch").value = "";
+    document.getElementById("ordersLimit").value = "10";
+    pedidosBusqueda = "";
+    pedidosLimite = 10;
+    pedidosPagina = 1;
+    renderizarPedidos();
+});
+
+document.getElementById("previousOrdersPage").addEventListener("click", () => {
+    if (pedidosPagina > 1) {
+        pedidosPagina--;
+        renderizarPedidos();
+    }
+});
+
+document.getElementById("nextOrdersPage").addEventListener("click", () => {
+    const total = obtenerPedidosFiltrados().length;
+    if (pedidosPagina < Math.max(1, Math.ceil(total / pedidosLimite))) {
+        pedidosPagina++;
+        renderizarPedidos();
+    }
+});
 
 async function cargarPedidos() {
     try {
@@ -12,9 +53,9 @@ async function cargarPedidos() {
             throw new Error("No se han podido cargar los pedidos");
         }
 
-        const pedidos = await response.json();
-
-        renderizarPedidos(pedidos);
+        pedidosCargados = await response.json();
+        pedidosPagina = 1;
+        renderizarPedidos();
     } catch (error) {
         console.error("Error al cargar los pedidos:", error);
 
@@ -30,17 +71,39 @@ function obtenerClaseEstado(estado) {
     return `order-status-${estado}`;
 }
 
-function renderizarPedidos(pedidos) {
-    if (pedidos.length === 0) {
+function obtenerPedidosFiltrados() {
+    if (!pedidosBusqueda) return pedidosCargados;
+
+    return pedidosCargados.filter(pedido =>
+        `${pedido.id} ${pedido.usuario} ${pedido.email} ${pedido.estado}`
+            .toLocaleLowerCase("es")
+            .includes(pedidosBusqueda)
+    );
+}
+
+function renderizarPedidos() {
+    const pedidos = obtenerPedidosFiltrados();
+    const total = pedidos.length;
+    const paginas = Math.max(1, Math.ceil(total / pedidosLimite));
+    pedidosPagina = Math.min(pedidosPagina, paginas);
+    const inicio = (pedidosPagina - 1) * pedidosLimite;
+    const pedidosVisibles = pedidos.slice(inicio, inicio + pedidosLimite);
+
+    if (pedidosVisibles.length === 0) {
         ordersContainer.innerHTML = `
             <p class="admin-empty">
                 No hay pedidos realizados todavía.
             </p>
         `;
+        document.getElementById("ordersResultsCount").textContent = "No se han encontrado pedidos.";
+        document.getElementById("ordersPageInfo").textContent = `Página ${pedidosPagina} de ${paginas}`;
+        document.getElementById("ordersCurrentPage").textContent = String(pedidosPagina);
+        document.getElementById("ordersResultsInfo").hidden = false;
+        document.getElementById("ordersPagination").hidden = true;
         return;
     }
 
-    ordersContainer.innerHTML = pedidos.map(pedido => `
+    ordersContainer.innerHTML = pedidosVisibles.map(pedido => `
         <article class="admin-author-card">
             <div class="admin-author-main">
                 <div class="admin-author-heading">
@@ -83,6 +146,16 @@ function renderizarPedidos(pedidos) {
             </div>
         </article>
     `).join("");
+
+    document.getElementById("ordersResultsCount").textContent = total
+        ? `Mostrando ${inicio + 1}–${Math.min(inicio + pedidosLimite, total)} de ${total} pedidos`
+        : "No se han encontrado pedidos.";
+    document.getElementById("ordersPageInfo").textContent = `Página ${pedidosPagina} de ${paginas}`;
+    document.getElementById("ordersCurrentPage").textContent = String(pedidosPagina);
+    document.getElementById("ordersResultsInfo").hidden = false;
+    document.getElementById("ordersPagination").hidden = total === 0;
+    document.getElementById("previousOrdersPage").disabled = pedidosPagina <= 1;
+    document.getElementById("nextOrdersPage").disabled = pedidosPagina >= paginas;
 }
 
 function renderizarDetallePedido(pedido) {

@@ -258,6 +258,7 @@
       <span class="filter-pill">Poesía</span>
       <span class="filter-pill">Relatos</span>
       <span class="filter-pill">Romance</span>
+      <span class="filter-pill">Rutas turísticas</span>
     </div>
 
     <!-- CONTADOR DE RESULTADOS -->
@@ -276,6 +277,20 @@
     <div class="catalog-grid" id="catalogGrid">
       <!-- Las tarjetas de los libros se generarán desde JavaScript -->
     </div>
+
+    <nav
+        id="catalogPagination"
+        class="catalog-pagination"
+        aria-label="Paginación del catálogo"
+        hidden>
+        <button type="button" id="previousCatalogPage" class="catalog-pagination-button" disabled>
+            ← Anterior
+        </button>
+        <span id="catalogPageInfo" class="catalog-pagination-info" aria-live="polite">Página 1 de 1</span>
+        <button type="button" id="nextCatalogPage" class="catalog-pagination-button" disabled>
+            Siguiente →
+        </button>
+    </nav>
 
     <!-- MENSAJE SIN RESULTADOS -->
     <div class="catalog-empty" id="catalogEmpty" hidden>

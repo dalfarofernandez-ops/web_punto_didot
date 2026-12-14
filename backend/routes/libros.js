@@ -1267,6 +1267,48 @@ router.put(
                 categoria_id
             } = validacion.datos;
 
+            let instantaneaOriginal;
+
+            try {
+
+                instantaneaOriginal = JSON.parse(
+                    req.body.original_libro
+                );
+
+            } catch (error) {
+
+                throw crearErrorControlado(
+                    400,
+                    'La referencia original del libro no es válida'
+                );
+
+            }
+
+            if (
+                !instantaneaOriginal ||
+                Number(instantaneaOriginal.id) !== libroId ||
+                typeof instantaneaOriginal.titulo !== 'string' ||
+                typeof instantaneaOriginal.isbn !== 'string' ||
+                typeof instantaneaOriginal.descripcion !== 'string' ||
+                !Number.isFinite(Number(instantaneaOriginal.precio)) ||
+                !/^\d+$/.test(String(instantaneaOriginal.stock)) ||
+                typeof instantaneaOriginal.fecha_publicacion !== 'string' ||
+                !esIdValido(instantaneaOriginal.autor_id) ||
+                !esIdValido(instantaneaOriginal.categoria_id) ||
+                ![0, 1].includes(Number(instantaneaOriginal.activo)) ||
+                (
+                    instantaneaOriginal.portada !== null &&
+                    typeof instantaneaOriginal.portada !== 'string'
+                )
+            ) {
+
+                throw crearErrorControlado(
+                    400,
+                    'La referencia original del libro no es válida'
+                );
+
+            }
+
             conexion = await pool.getConnection();
 
             try {
@@ -1286,7 +1328,21 @@ router.put(
 
             const [librosActuales] = await conexion.execute(
 
-                `SELECT id, portada
+                `SELECT
+                    id,
+                    titulo,
+                    isbn,
+                    descripcion,
+                    precio,
+                    stock,
+                    portada,
+                    DATE_FORMAT(
+                        fecha_publicacion,
+                        '%Y-%m-%d'
+                    ) AS fecha_publicacion,
+                    activo,
+                    autor_id,
+                    categoria_id
                  FROM libros
                  WHERE id = ?
                  FOR UPDATE`,
@@ -1303,6 +1359,40 @@ router.put(
             }
 
             portadaAnterior = librosActuales[0].portada;
+
+            const libroActual = librosActuales[0];
+            const fechaActual = libroActual.fecha_publicacion
+                ? new Date(libroActual.fecha_publicacion)
+                    .toISOString()
+                    .slice(0, 10)
+                : '';
+            const precioOriginal = Number(
+                instantaneaOriginal.precio
+            ).toFixed(2);
+            const precioActual = Number(
+                libroActual.precio
+            ).toFixed(2);
+
+            const conflicto =
+                libroActual.titulo !== instantaneaOriginal.titulo ||
+                libroActual.isbn !== instantaneaOriginal.isbn ||
+                libroActual.descripcion !== instantaneaOriginal.descripcion ||
+                precioActual !== precioOriginal ||
+                Number(libroActual.stock) !== Number(instantaneaOriginal.stock) ||
+                fechaActual !== instantaneaOriginal.fecha_publicacion ||
+                Number(libroActual.autor_id) !== Number(instantaneaOriginal.autor_id) ||
+                Number(libroActual.categoria_id) !== Number(instantaneaOriginal.categoria_id) ||
+                Number(libroActual.activo) !== Number(instantaneaOriginal.activo) ||
+                (libroActual.portada ?? null) !== (instantaneaOriginal.portada ?? null);
+
+            if (conflicto) {
+
+                throw crearErrorControlado(
+                    409,
+                    'El libro ha cambiado mientras lo editabas. Recarga sus datos antes de volver a guardarlo.'
+                );
+
+            }
 
             // Comprobar autor y categoría.
 

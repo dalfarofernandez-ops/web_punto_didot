@@ -29,6 +29,7 @@ let sesionVerificada = false;
 let catalogosDisponibles = false;
 let listadoDisponible = false;
 let cargandoListado = false;
+let instantaneaLibroEditado = null;
 
 const FILTROS_INICIALES = Object.freeze({
     buscar: '',
@@ -1700,6 +1701,7 @@ function cerrarFormularioEdicion(
     $('editBookForm').reset();
 
     $('editBookId').value = '';
+    instantaneaLibroEditado = null;
 
     $('adminEditForm').hidden = true;
 
@@ -1792,6 +1794,22 @@ async function cargarLibroParaEditar(id) {
         if (saliendo) return;
 
         $('editBookId').value = libro.id;
+        instantaneaLibroEditado = {
+            id: libro.id,
+            titulo: libro.titulo ?? '',
+            isbn: libro.isbn ?? '',
+            descripcion: libro.descripcion ?? '',
+            precio: libro.precio ?? '',
+            stock: libro.stock ?? '',
+            portada: libro.portada ?? null,
+            fecha_publicacion:
+                typeof libro.fecha_publicacion === 'string'
+                    ? libro.fecha_publicacion.split('T')[0]
+                    : '',
+            activo: Number(libro.activo),
+            autor_id: libro.autor_id ?? '',
+            categoria_id: libro.categoria_id ?? ''
+        };
         $('editTitle').value = libro.titulo ?? '';
         $('editIsbn').value = libro.isbn ?? '';
 
@@ -2149,6 +2167,27 @@ async function guardarLibro(prefijo) {
         );
 
         return;
+
+    }
+
+    if (!creando && !instantaneaLibroEditado) {
+
+        mostrarMensaje(
+            mensajeId,
+            'No se ha podido conservar la referencia original. Recarga el libro antes de guardarlo.',
+            'error'
+        );
+
+        return;
+
+    }
+
+    if (!creando) {
+
+        validacion.datos.append(
+            'original_libro',
+            JSON.stringify(instantaneaLibroEditado)
+        );
 
     }
 

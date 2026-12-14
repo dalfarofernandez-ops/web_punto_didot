@@ -108,12 +108,39 @@
                         type="button"
                         id="newCategoryButton"
                         class="admin-save-button"
+                        aria-controls="categoryFormContainer"
                     >
                         Nueva categoría
                     </button>
 
                 </div>
 
+
+                <section class="admin-books-filters" aria-labelledby="categoriesFiltersTitle">
+                    <h2 id="categoriesFiltersTitle">Buscar y filtrar categorías</h2>
+                    <form id="categoriesFiltersForm" method="get">
+                        <fieldset id="categoriesFiltersFields">
+                            <div class="admin-filter-search">
+                                <label for="categoriesSearch">Buscar categorías</label>
+                                <input type="search" id="categoriesSearch" placeholder="Buscar por nombre o descripción..." maxlength="200">
+                            </div>
+                            <div class="admin-filters-grid">
+                                <div class="admin-filter-group">
+                                    <label for="categoriesLimit">Categorías por página</label>
+                                    <select id="categoriesLimit">
+                                        <option value="10">10 categorías</option>
+                                        <option value="20">20 categorías</option>
+                                        <option value="50">50 categorías</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="admin-filter-actions">
+                                <button type="button" id="clearCategoriesFilters" class="admin-filter-clear">Limpiar filtros</button>
+                                <button type="submit" class="admin-filter-submit">Buscar categorías</button>
+                            </div>
+                        </fieldset>
+                    </form>
+                </section>
 
                 <div
                     id="categoryFormContainer"
@@ -187,9 +214,20 @@
                 </div>
 
 
+                <div id="categoriesResultsInfo" class="admin-books-results" role="status" aria-live="polite" aria-atomic="true" hidden>
+                    <p id="categoriesResultsCount"></p>
+                    <p id="categoriesPageInfo"></p>
+                </div>
+
                 <div id="adminCategories">
                     <!-- Las categorías se cargarán desde JavaScript -->
                 </div>
+
+                <nav id="categoriesPagination" class="admin-books-pagination" aria-label="Paginación del listado de categorías" hidden>
+                    <button type="button" id="previousCategoriesPage" class="admin-pagination-button" aria-controls="adminCategories" disabled>‹ Anterior</button>
+                    <span id="categoriesCurrentPage" class="admin-pagination-current" aria-current="page">1</span>
+                    <button type="button" id="nextCategoriesPage" class="admin-pagination-button" aria-controls="adminCategories" disabled>Siguiente ›</button>
+                </nav>
 
             </section>
 

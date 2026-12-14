@@ -26,6 +26,15 @@
     font-size: 0.8rem;
   }
 
+  .catalog-pagination {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .catalog-pagination-button {
+    width: min(100%, 260px);
+  }
+
 }
 
 
@@ -464,9 +473,11 @@
     }
 
     .book-detail-back {
-        width: calc(100% - 64px);
+        width: fit-content;
 
-        margin-top: 50px;
+        margin: 50px 32px 0;
+        justify-content: center;
+        text-align: center;
     }
 
     .book-detail-info {
@@ -492,6 +503,8 @@
         width: calc(100% - 40px);
 
         margin: 30px auto 0;
+        justify-content: center;
+        text-align: center;
 
         font-size: .85rem;
     }

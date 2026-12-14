@@ -129,6 +129,41 @@
 
                     </div>
 
+                    <button type="button" id="newUserButton" class="admin-save-button" aria-controls="userFormContainer">
+                        Nuevo usuario
+                    </button>
+
+                </div>
+
+                <section class="admin-books-filters" aria-labelledby="usersFiltersTitle">
+                    <h2 id="usersFiltersTitle">Buscar y filtrar usuarios</h2>
+                    <form id="usersFiltersForm" method="get">
+                        <fieldset id="usersFiltersFields">
+                            <div class="admin-filter-search">
+                                <label for="usersSearch">Buscar usuarios</label>
+                                <input type="search" id="usersSearch" placeholder="Buscar por nombre, email o rol..." maxlength="200">
+                            </div>
+                            <div class="admin-filters-grid">
+                                <div class="admin-filter-group">
+                                    <label for="usersLimit">Usuarios por página</label>
+                                    <select id="usersLimit">
+                                        <option value="10">10 usuarios</option>
+                                        <option value="20">20 usuarios</option>
+                                        <option value="50">50 usuarios</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="admin-filter-actions">
+                                <button type="button" id="clearUsersFilters" class="admin-filter-clear">Limpiar filtros</button>
+                                <button type="submit" class="admin-filter-submit">Buscar usuarios</button>
+                            </div>
+                        </fieldset>
+                    </form>
+                </section>
+
+                <div id="usersResultsInfo" class="admin-books-results" role="status" aria-live="polite" aria-atomic="true" hidden>
+                    <p id="usersResultsCount"></p>
+                    <p id="usersPageInfo"></p>
                 </div>
 
 
@@ -180,6 +215,11 @@
 
                             </div>
 
+                        </div>
+
+                        <div class="admin-form-group" id="userPasswordGroup">
+                            <label for="userPassword">Contraseña</label>
+                            <input type="password" id="userPassword" minlength="8" autocomplete="new-password">
                         </div>
 
 
@@ -251,6 +291,12 @@
                 </div>
 
                 <div id="adminUsers"></div>
+
+                <nav id="usersPagination" class="admin-books-pagination" aria-label="Paginación del listado de usuarios" hidden>
+                    <button type="button" id="previousUsersPage" class="admin-pagination-button" aria-controls="adminUsers" disabled>‹ Anterior</button>
+                    <span id="usersCurrentPage" class="admin-pagination-current" aria-current="page">1</span>
+                    <button type="button" id="nextUsersPage" class="admin-pagination-button" aria-controls="adminUsers" disabled>Siguiente ›</button>
+                </nav>
 
             </section>
 

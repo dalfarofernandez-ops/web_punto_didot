@@ -1,6 +1,81 @@
+let autoresCargados = [];
+let autoresBusqueda = '';
+let autoresPagina = 1;
+let autoresLimite = 10;
+
 document.addEventListener('DOMContentLoaded', () => {
+    document
+        .getElementById('authorsFiltersForm')
+        .addEventListener('submit', event => {
+            event.preventDefault();
+            autoresBusqueda = document
+                .getElementById('authorsSearch')
+                .value
+                .trim()
+                .toLocaleLowerCase('es');
+            autoresPagina = 1;
+            renderizarAutores();
+        });
+
+    document
+        .getElementById('authorsLimit')
+        .addEventListener('change', event => {
+            autoresLimite = Number(event.target.value);
+            autoresPagina = 1;
+            renderizarAutores();
+        });
+
+    document
+        .getElementById('clearAuthorsFilters')
+        .addEventListener('click', () => {
+            document.getElementById('authorsSearch').value = '';
+            document.getElementById('authorsLimit').value = '10';
+            autoresBusqueda = '';
+            autoresLimite = 10;
+            autoresPagina = 1;
+            renderizarAutores();
+        });
+
+    document
+        .getElementById('previousAuthorsPage')
+        .addEventListener('click', () => {
+            if (autoresPagina > 1) {
+                autoresPagina -= 1;
+                renderizarAutores();
+            }
+        });
+
+    document
+        .getElementById('nextAuthorsPage')
+        .addEventListener('click', () => {
+            const total = obtenerAutoresFiltrados().length;
+            const totalPaginas = Math.max(
+                1,
+                Math.ceil(total / autoresLimite)
+            );
+
+            if (autoresPagina < totalPaginas) {
+                autoresPagina += 1;
+                renderizarAutores();
+            }
+        });
+
     cargarAutores();
 });
+
+function escaparHTML(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, caracter => {
+        const entidades = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        };
+
+        return entidades[caracter];
+    });
+}
 
 
 async function cargarAutores() {
@@ -22,16 +97,73 @@ async function cargarAutores() {
             throw new Error('No se han podido obtener los autores');
         }
 
-        const autores = await response.json();
+        autoresCargados = await response.json();
+        autoresPagina = 1;
+        renderizarAutores();
 
-        if (autores.length === 0) {
-            container.innerHTML = '<p>No hay autores registrados.</p>';
-            return;
-        }
+    } catch (error) {
 
+        console.error('Error al cargar autores:', error);
+
+        container.innerHTML = `
+            <p>No se han podido cargar los autores.</p>
+        `;
+
+        document.getElementById('authorsResultsInfo').hidden = true;
+        document.getElementById('authorsPagination').hidden = true;
+
+    }
+}
+
+
+function obtenerAutoresFiltrados() {
+    if (!autoresBusqueda) {
+        return autoresCargados;
+    }
+
+    return autoresCargados.filter(autor => {
+        const texto = [
+            autor.nombre,
+            autor.apellidos,
+            autor.biografia
+        ]
+            .filter(Boolean)
+            .join(' ')
+            .toLocaleLowerCase('es');
+
+        return texto.includes(autoresBusqueda);
+    });
+}
+
+
+function renderizarAutores() {
+
+    const container = document.getElementById('adminAuthors');
+    const autoresFiltrados = obtenerAutoresFiltrados();
+    const total = autoresFiltrados.length;
+    const totalPaginas = Math.max(
+        1,
+        Math.ceil(total / autoresLimite)
+    );
+
+    autoresPagina = Math.min(autoresPagina, totalPaginas);
+
+    const inicio = (autoresPagina - 1) * autoresLimite;
+    const autoresPaginaActual = autoresFiltrados.slice(
+        inicio,
+        inicio + autoresLimite
+    );
+
+    if (autoresPaginaActual.length === 0) {
+        container.innerHTML = `
+            <p class="admin-empty">
+                No se han encontrado autores.
+            </p>
+        `;
+    } else {
         container.innerHTML = '';
 
-        autores.forEach(autor => {
+        autoresPaginaActual.forEach(autor => {
 
             const author = document.createElement('article');
 
@@ -53,11 +185,11 @@ async function cargarAutores() {
                     </div>
 
                     <h2 class="admin-author-name">
-                        ${autor.nombre} ${autor.apellidos}
+                        ${escaparHTML(autor.nombre)} ${escaparHTML(autor.apellidos)}
                     </h2>
 
                     <p class="admin-author-biography">
-                        ${autor.biografia || 'Sin biografía disponible.'}
+                        ${escaparHTML(autor.biografia || 'Sin biografía disponible.')}
                     </p>
 
                     <div class="admin-author-data">
@@ -98,8 +230,24 @@ async function cargarAutores() {
 
             container.appendChild(author);
         });
+    }
 
-        const editButtons = document.querySelectorAll('.admin-edit-button');
+    document.getElementById('authorsResultsCount').textContent = total === 0
+        ? 'No se han encontrado autores.'
+        : `Mostrando ${inicio + 1}–${Math.min(inicio + autoresLimite, total)} de ${total} autores`;
+
+    document.getElementById('authorsPageInfo').textContent =
+        `Página ${autoresPagina} de ${totalPaginas}`;
+
+    document.getElementById('authorsCurrentPage').textContent =
+        String(autoresPagina);
+
+    document.getElementById('authorsResultsInfo').hidden = false;
+    document.getElementById('authorsPagination').hidden = total === 0;
+    document.getElementById('previousAuthorsPage').disabled = autoresPagina <= 1;
+    document.getElementById('nextAuthorsPage').disabled = autoresPagina >= totalPaginas;
+
+    const editButtons = container.querySelectorAll('.admin-edit-button');
 
         editButtons.forEach(button => {
 
@@ -113,7 +261,7 @@ async function cargarAutores() {
 
         });
 
-        const deleteButtons = document.querySelectorAll('.admin-delete-button');
+    const deleteButtons = container.querySelectorAll('.admin-delete-button');
 
         deleteButtons.forEach(button => {
 
@@ -127,14 +275,6 @@ async function cargarAutores() {
 
         });
 
-    } catch (error) {
-
-        console.error('Error al cargar autores:', error);
-
-        container.innerHTML = `
-            <p>No se han podido cargar los autores.</p>
-        `;
-    }
 }
 
 
@@ -143,7 +283,7 @@ async function cargarAutorParaEditar(id) {
     try {
 
         const response = await fetch(
-            `http://localhost:3000/api/autores/${id}`,
+            'http://localhost:3000/api/autores/admin',
             {
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('puntoDidotToken')}`
@@ -155,7 +295,14 @@ async function cargarAutorParaEditar(id) {
             throw new Error('No se ha podido obtener el autor');
         }
 
-        const autor = await response.json();
+        const autores = await response.json();
+        const autor = autores.find(
+            elemento => Number(elemento.id) === Number(id)
+        );
+
+        if (!autor) {
+            throw new Error('Autor no encontrado');
+        }
 
         document.getElementById('authorId').value = autor.id;
         document.getElementById('authorName').value = autor.nombre;

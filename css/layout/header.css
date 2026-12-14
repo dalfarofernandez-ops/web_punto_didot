@@ -8,7 +8,7 @@
    BARRA DE NAVEGACIÓN
    ========================================================================== */
 
-nav{
+#navbar{
   position:fixed;
   inset:0 0 auto;
 
@@ -33,7 +33,7 @@ nav{
     box-shadow .3s ease;
 }
 
-nav.scrolled{
+#navbar.scrolled{
   background:rgba(15,27,45,.97);
   box-shadow:var(--shadow-lg);
 }
@@ -252,6 +252,62 @@ nav.scrolled{
     display: flex;
     align-items: center;
     gap: 4px;
+}
+
+.nav-cart-link {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.nav-cart-icon {
+    display: inline-flex;
+    width: 23px;
+    height: 23px;
+}
+
+.nav-cart-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.nav-cart-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.nav-cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--dorado);
+    color: var(--noche);
+    font-size: .65rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.nav-cart-count[hidden] {
+    display: none;
+}
+
+#mobileCartNav {
+    display: block;
 }
 
 /* ==========================================================================

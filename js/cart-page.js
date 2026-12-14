@@ -31,6 +31,12 @@ function renderCart() {
             </div>
         `;
 
+        const emptyCartBackButton = cartContainer.querySelector(
+            '.cart-empty .book-detail-button'
+        );
+
+        emptyCartBackButton?.remove();
+
         return;
     }
 

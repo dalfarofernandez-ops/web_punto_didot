@@ -155,6 +155,58 @@ router.get('/:id', verificarToken, verificarAdmin, async (req, res) => {
     }
 });
 
+router.post('/admin', verificarToken, verificarAdmin, async (req, res) => {
+    try {
+        const { nombre, apellidos, email, password, rol } = req.body ?? {};
+        const rolesPermitidos = ['cliente', 'editor', 'admin'];
+
+        if ([nombre, apellidos, email, password, rol].some(valor => typeof valor !== 'string')) {
+            return res.status(400).json({ error: 'Todos los campos son obligatorios y deben ser válidos' });
+        }
+
+        const nombreNormalizado = nombre.trim();
+        const apellidosNormalizados = apellidos.trim();
+        const emailNormalizado = email.trim().toLowerCase();
+
+        if (!nombreNormalizado || !apellidosNormalizados || !emailNormalizado || !password || !rolesPermitidos.includes(rol)) {
+            return res.status(400).json({ error: 'Todos los campos son obligatorios y deben ser válidos' });
+        }
+
+        if (nombreNormalizado.length > 100 || apellidosNormalizados.length > 150 || emailNormalizado.length > 150) {
+            return res.status(400).json({ error: 'Los datos superan la longitud permitida' });
+        }
+
+        if (!/^\S+@\S+\.\S+$/.test(emailNormalizado)) {
+            return res.status(400).json({ error: 'El formato del email no es válido' });
+        }
+
+        if (password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
+            return res.status(400).json({ error: 'La contraseña debe tener entre 8 y 72 bytes' });
+        }
+
+        const [existentes] = await pool.query(
+            'SELECT id FROM usuarios WHERE email = ? LIMIT 1',
+            [emailNormalizado]
+        );
+
+        if (existentes.length > 0) {
+            return res.status(409).json({ error: 'Ese email ya está registrado' });
+        }
+
+        const passwordHash = await bcrypt.hash(password, 10);
+        const [resultado] = await pool.query(
+            `INSERT INTO usuarios (nombre, apellidos, email, password, rol, activo)
+             VALUES (?, ?, ?, ?, ?, 1)`,
+            [nombreNormalizado, apellidosNormalizados, emailNormalizado, passwordHash, rol]
+        );
+
+        res.status(201).json({ mensaje: 'Usuario creado correctamente', usuarioId: resultado.insertId });
+    } catch (error) {
+        console.error('Error al crear usuario desde administración:', error);
+        res.status(500).json({ error: 'No se ha podido crear el usuario' });
+    }
+});
+
 router.put('/:id',verificarToken,verificarAdmin, async (req, res) => {
 
     try {
@@ -164,6 +216,22 @@ router.put('/:id',verificarToken,verificarAdmin, async (req, res) => {
         if (!Number.isSafeInteger(id) || id <= 0) {
             return res.status(400).json({
                 error: 'ID de usuario no válido'
+            });
+        }
+
+        const [usuariosObjetivo] = await pool.query(
+            `
+            SELECT rol, activo
+            FROM usuarios
+            WHERE id = ?
+            LIMIT 1
+            `,
+            [id]
+        );
+
+        if (usuariosObjetivo.length === 0) {
+            return res.status(404).json({
+                error: 'Usuario no encontrado'
             });
         }
 
@@ -224,6 +292,27 @@ router.put('/:id',verificarToken,verificarAdmin, async (req, res) => {
             return res.status(400).json({
                 error: 'El rol indicado no es válido'
             });
+        }
+
+        if (
+            Number(usuariosObjetivo[0].activo) === 1 &&
+            usuariosObjetivo[0].rol === 'admin' &&
+            rol !== 'admin'
+        ) {
+            const [administradores] = await pool.query(
+                `
+                SELECT COUNT(*) AS total
+                FROM usuarios
+                WHERE rol = 'admin'
+                  AND activo = 1
+                `
+            );
+
+            if (Number(administradores[0].total) <= 1) {
+                return res.status(409).json({
+                    error: 'No se puede retirar el rol del último administrador activo'
+                });
+            }
         }
 
         const [usuarios] = await pool.query(
@@ -302,6 +391,42 @@ router.delete('/:id', verificarToken, verificarAdmin, async (req, res) => {
             return res.status(403).json({
                 error: 'No puedes dar de baja tu propio usuario'
             });
+        }
+
+        const [usuariosObjetivo] = await pool.query(
+            `
+            SELECT rol, activo
+            FROM usuarios
+            WHERE id = ?
+            LIMIT 1
+            `,
+            [id]
+        );
+
+        if (usuariosObjetivo.length === 0) {
+            return res.status(404).json({
+                error: 'Usuario no encontrado'
+            });
+        }
+
+        if (
+            Number(usuariosObjetivo[0].activo) === 1 &&
+            usuariosObjetivo[0].rol === 'admin'
+        ) {
+            const [administradores] = await pool.query(
+                `
+                SELECT COUNT(*) AS total
+                FROM usuarios
+                WHERE rol = 'admin'
+                  AND activo = 1
+                `
+            );
+
+            if (Number(administradores[0].total) <= 1) {
+                return res.status(409).json({
+                    error: 'No se puede dar de baja al último administrador activo'
+                });
+            }
         }
 
         const [resultado] = await pool.query(

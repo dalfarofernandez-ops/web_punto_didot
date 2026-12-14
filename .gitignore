@@ -13,4 +13,5 @@ node_modules/
 # Copias de seguridad
 backup/
 backend/backups/
+*.bak
 backend-test/backups/

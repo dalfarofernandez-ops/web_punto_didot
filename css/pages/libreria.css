@@ -235,6 +235,50 @@
   text-align:center;
 }
 
+.catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 36px auto 0;
+}
+
+.catalog-pagination-button {
+  padding: 12px 20px;
+  border: 1px solid var(--dorado);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--azul-navy);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.catalog-pagination-button:hover:not(:disabled),
+.catalog-pagination-button:focus-visible {
+  background: var(--dorado);
+  color: var(--azul-navy);
+}
+
+.catalog-pagination-button:focus-visible {
+  outline: 2px solid var(--azul-navy);
+  outline-offset: 3px;
+}
+
+.catalog-pagination-button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.catalog-pagination-info {
+  min-width: 105px;
+  color: var(--gris);
+  font-size: .85rem;
+  text-align: center;
+}
+
 
 
 /* ==========================================================
