@@ -326,7 +326,7 @@ Repetir el procedimiento con una base de datos vacía llamada puntodidot_test si
 
 La tabla `consultas_contacto` almacena las consultas, el consentimiento de privacidad, el estado y las fechas de creación y actualización. Incluye índices de estado y fecha y una restricción de aceptación de privacidad.
 
-La importación completa del esquema actualizado en una base vacía está pendiente de verificar.
+El esquema actualizado incluye las tablas, relaciones, índices y campos añadidos durante el desarrollo. Antes de instalar el proyecto en otro equipo se recomienda probar la importación en una base de datos vacía.
 
 El archivo SQL contiene únicamente la estructura, sin registros de usuarios, libros, pedidos ni otros datos privados.
 
@@ -519,9 +519,9 @@ Directorios de copias de seguridad.
 
 ## 14. Copias de seguridad
 
-Se mantienen copias de seguridad del código y exportaciones SQL de ambas bases de datos.
+Se mantienen copias de seguridad del código y exportaciones SQL de las bases de datos fuera del repositorio Git.
 
-Las exportaciones de MySQL se almacenan fuera del repositorio Git para proteger la información privada. La copia del 29 de noviembre de 2026 es anterior al desarrollo del sistema de contacto y correo. Está pendiente actualizar las copias con los cambios recientes. Las copias completas y las credenciales deben mantenerse con acceso restringido.
+Las exportaciones de MySQL pueden contener usuarios, pedidos, consultas y otros datos de prueba, por lo que deben conservarse con acceso restringido y no publicarse en GitHub. Después de cambios relevantes en la aplicación o en los datos, se recomienda generar una nueva exportación.
 
 ## 15. Estado del proyecto
 
@@ -529,7 +529,7 @@ La aplicación dispone de un frontend funcional, un backend principal, un entorn
 
 El proyecto se encuentra en la fase final de documentación y preparación para su entrega. El formulario y la gestión administrativa de consultas funcionan en el backend principal. Las notificaciones utilizan Ethereal, no el buzón oficial.
 
-Limitaciones actuales: no existe una cola persistente ni reintentos automáticos de correo; marcar una consulta como respondida no envía una respuesta al visitante. La importación completa del esquema actualizado y la revisión general de dependencias están pendientes. Las pruebas realizadas no constituyen una auditoría exhaustiva de seguridad.
+Limitaciones actuales: no existe una cola persistente ni reintentos automáticos de correo; marcar una consulta como respondida no envía una respuesta al visitante. La importación en una instalación externa debe comprobarse antes de entregar el proyecto a terceros. La revisión de dependencias de producción se ha realizado mediante `npm audit --omit=dev`, con cero vulnerabilidades en los dos backends. Las pruebas realizadas no constituyen una auditoría exhaustiva de seguridad.
 
 ## 16. Contexto académico
 
