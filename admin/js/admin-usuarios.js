@@ -1,3 +1,7 @@
+import { inicializarLogoutAdmin } from './admin-auth.js';
+
+inicializarLogoutAdmin();
+
 let usuariosCargados = [];
 let usuariosBusqueda = '';
 let usuariosPagina = 1;

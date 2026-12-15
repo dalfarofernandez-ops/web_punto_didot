@@ -28,6 +28,7 @@ const {
 const LIMITES_LIBRO = Object.freeze({
     TITULO: 200,
     DESCRIPCION: 65535,
+    PAGINAS: 100000,
     PRECIO: 99999999.99,
     STOCK: 2147483647,
     ID: 2147483647
@@ -188,6 +189,8 @@ const validarDatosLibro = (
     const {
         titulo,
         isbn,
+        isbn_ebook,
+        paginas,
         descripcion,
         precio,
         stock,
@@ -238,6 +241,56 @@ const validarDatosLibro = (
             valido: false,
             error: 'El ISBN debe tener 10 o 13 dígitos'
         };
+    }
+
+    // ISBN del libro electrónico (opcional).
+
+    const isbnEbookNormalizado =
+        typeof isbn_ebook === 'string'
+            ? isbn_ebook.trim().replace(/[-\s]/g, '')
+            : '';
+
+    if (
+        isbnEbookNormalizado &&
+        !/^(?:\d{10}|\d{13})$/.test(isbnEbookNormalizado)
+    ) {
+        return {
+            valido: false,
+            error: 'El ISBN e-book debe tener 10 o 13 dígitos'
+        };
+    }
+
+    // Número de páginas (opcional para conservar libros existentes).
+
+    const paginasTexto =
+        typeof paginas === 'string'
+            ? paginas.trim()
+            : '';
+
+    let paginasNumero = null;
+
+    if (paginasTexto) {
+
+        if (!/^\d+$/.test(paginasTexto)) {
+            return {
+                valido: false,
+                error: 'El número de páginas debe ser un entero positivo'
+            };
+        }
+
+        paginasNumero = Number(paginasTexto);
+
+        if (
+            !Number.isSafeInteger(paginasNumero) ||
+            paginasNumero < 1 ||
+            paginasNumero > LIMITES_LIBRO.PAGINAS
+        ) {
+            return {
+                valido: false,
+                error: 'El número de páginas está fuera del rango permitido'
+            };
+        }
+
     }
 
     // Descripción.
@@ -355,6 +408,8 @@ const validarDatosLibro = (
         datos: {
             titulo: tituloNormalizado,
             isbn: isbnNormalizado,
+            isbn_ebook: isbnEbookNormalizado || null,
+            paginas: paginasNumero,
             descripcion: descripcionNormalizada,
             precio: precioNumero,
             stock: stockNumero,
@@ -380,6 +435,8 @@ router.get('/', async (req, res) => {
                 l.id,
                 l.titulo,
                 l.isbn,
+                l.isbn_ebook,
+                l.paginas,
                 l.descripcion,
                 l.precio,
                 l.stock,
@@ -437,6 +494,8 @@ router.get(
                     l.id,
                     l.titulo,
                     l.isbn,
+                    l.isbn_ebook,
+                    l.paginas,
                     l.descripcion,
                     l.precio,
                     l.stock,
@@ -601,6 +660,7 @@ router.get(
                     (
                         l.titulo LIKE ? ESCAPE '!'
                         OR l.isbn LIKE ? ESCAPE '!'
+                        OR l.isbn_ebook LIKE ? ESCAPE '!'
                         OR CONCAT(
                             a.nombre,
                             ' ',
@@ -609,7 +669,7 @@ router.get(
                     )
                 `);
 
-                valores.push(patron, patron, patron);
+                valores.push(patron, patron, patron, patron);
 
             }
 
@@ -757,6 +817,8 @@ router.get(
                     l.id,
                     l.titulo,
                     l.isbn,
+                    l.isbn_ebook,
+                    l.paginas,
                     LEFT(l.descripcion, 600) AS descripcion,
                     l.precio,
                     l.stock,
@@ -885,6 +947,8 @@ router.post(
             const {
                 titulo,
                 isbn,
+                isbn_ebook,
+                paginas,
                 descripcion,
                 precio,
                 stock,
@@ -943,6 +1007,8 @@ router.post(
                 INSERT INTO libros (
                     titulo,
                     isbn,
+                    isbn_ebook,
+                    paginas,
                     descripcion,
                     precio,
                     stock,
@@ -953,11 +1019,13 @@ router.post(
                     activo
                 )
 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
 
             `, [
                 titulo,
                 isbn,
+                isbn_ebook,
+                paginas,
                 descripcion,
                 precio,
                 stock,
@@ -1015,7 +1083,7 @@ router.post(
 
             if (error.code === 'ER_DUP_ENTRY') {
                 return res.status(409).json({
-                    error: 'Ya existe un libro con ese ISBN'
+                    error: 'Ya existe un libro con ese ISBN o ISBN e-book'
                 });
             }
 
@@ -1068,6 +1136,8 @@ router.get(
                     l.id,
                     l.titulo,
                     l.isbn,
+                    l.isbn_ebook,
+                    l.paginas,
                     l.descripcion,
                     l.precio,
                     l.stock,
@@ -1140,6 +1210,8 @@ router.get('/:id', async (req, res) => {
                 l.id,
                 l.titulo,
                 l.isbn,
+                l.isbn_ebook,
+                l.paginas,
                 l.descripcion,
                 l.precio,
                 l.stock,
@@ -1259,6 +1331,8 @@ router.put(
             const {
                 titulo,
                 isbn,
+                isbn_ebook,
+                paginas,
                 descripcion,
                 precio,
                 stock,
@@ -1289,6 +1363,14 @@ router.put(
                 Number(instantaneaOriginal.id) !== libroId ||
                 typeof instantaneaOriginal.titulo !== 'string' ||
                 typeof instantaneaOriginal.isbn !== 'string' ||
+                (
+                    instantaneaOriginal.isbn_ebook !== null &&
+                    typeof instantaneaOriginal.isbn_ebook !== 'string'
+                ) ||
+                (
+                    instantaneaOriginal.paginas !== null &&
+                    !Number.isSafeInteger(Number(instantaneaOriginal.paginas))
+                ) ||
                 typeof instantaneaOriginal.descripcion !== 'string' ||
                 !Number.isFinite(Number(instantaneaOriginal.precio)) ||
                 !/^\d+$/.test(String(instantaneaOriginal.stock)) ||
@@ -1332,6 +1414,8 @@ router.put(
                     id,
                     titulo,
                     isbn,
+                    isbn_ebook,
+                    paginas,
                     descripcion,
                     precio,
                     stock,
@@ -1376,6 +1460,8 @@ router.put(
             const conflicto =
                 libroActual.titulo !== instantaneaOriginal.titulo ||
                 libroActual.isbn !== instantaneaOriginal.isbn ||
+                (libroActual.isbn_ebook ?? null) !== (instantaneaOriginal.isbn_ebook ?? null) ||
+                Number(libroActual.paginas ?? 0) !== Number(instantaneaOriginal.paginas ?? 0) ||
                 libroActual.descripcion !== instantaneaOriginal.descripcion ||
                 precioActual !== precioOriginal ||
                 Number(libroActual.stock) !== Number(instantaneaOriginal.stock) ||
@@ -1446,6 +1532,8 @@ router.put(
                 SET
                     titulo = ?,
                     isbn = ?,
+                    isbn_ebook = ?,
+                    paginas = ?,
                     descripcion = ?,
                     precio = ?,
                     stock = ?,
@@ -1459,6 +1547,8 @@ router.put(
             `, [
                 titulo,
                 isbn,
+                isbn_ebook,
+                paginas,
                 descripcion,
                 precio,
                 stock,

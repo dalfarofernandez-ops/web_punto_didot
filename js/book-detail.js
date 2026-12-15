@@ -53,6 +53,16 @@ async function cargarLibro(id) {
         document.getElementById('bookIsbn').textContent =
             `ISBN: ${libro.isbn}`;
 
+        document.getElementById('bookIsbnEbook').textContent =
+            libro.isbn_ebook
+                ? `ISBN e-book: ${libro.isbn_ebook}`
+                : 'ISBN e-book: No disponible';
+
+        document.getElementById('bookPages').textContent =
+            Number.isSafeInteger(Number(libro.paginas)) && Number(libro.paginas) > 0
+                ? `Páginas: ${libro.paginas}`
+                : 'Páginas: No disponibles';
+
         document.getElementById('bookPrice').textContent =
             `${libro.precio} €`;
 

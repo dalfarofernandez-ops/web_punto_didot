@@ -1,3 +1,7 @@
+import { inicializarLogoutAdmin } from './admin-auth.js';
+
+inicializarLogoutAdmin();
+
 let categoriasCargadas = [];
 let categoriasBusqueda = '';
 let categoriasPagina = 1;

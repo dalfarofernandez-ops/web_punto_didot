@@ -34,13 +34,13 @@ const LIMITES_PORTADA = Object.freeze({
 
     COMPRESION_PNG: 9,
 
-    // Los formularios de edición incluyen también la instantánea
-    // original necesaria para detectar conflictos de concurrencia.
-    CAMPOS_MAXIMOS: 9,
+    // Los formularios incluyen ISBN e-book y páginas; la edición añade
+    // también la instantánea original para detectar conflictos.
+    CAMPOS_MAXIMOS: 11,
 
     TAMANO_CAMPO_MAXIMO: 65535,
 
-    PARTES_MAXIMAS: 10
+    PARTES_MAXIMAS: 12
 
 });
 

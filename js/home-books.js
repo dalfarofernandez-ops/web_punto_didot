@@ -162,6 +162,31 @@
             libro.autor || 'Autor no indicado'
         );
 
+        const metadata = crearElemento(
+            'div',
+            'home-book-metadata'
+        );
+
+        if (libro.isbn_ebook) {
+            metadata.appendChild(
+                crearElemento(
+                    'span',
+                    '',
+                    `ISBN e-book: ${libro.isbn_ebook}`
+                )
+            );
+        }
+
+        if (Number.isSafeInteger(Number(libro.paginas)) && Number(libro.paginas) > 0) {
+            metadata.appendChild(
+                crearElemento(
+                    'span',
+                    '',
+                    `Páginas: ${libro.paginas}`
+                )
+            );
+        }
+
 
         /* PRECIO Y ENLACE */
 
@@ -216,6 +241,7 @@
             categoria,
             titulo,
             autor,
+            metadata,
             parteInferior
         );
 

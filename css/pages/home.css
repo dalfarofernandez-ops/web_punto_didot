@@ -1196,6 +1196,22 @@
 }
 
 
+.home-book-metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: -4px 0 12px;
+  color: var(--gris);
+  font-size: .72rem;
+  line-height: 1.4;
+}
+
+
+.home-book-metadata:empty {
+  display: none;
+}
+
+
 /* ==========================================================================
    PRECIO Y BOTÓN INDIVIDUAL
    ========================================================================== */

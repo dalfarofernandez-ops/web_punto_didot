@@ -26,8 +26,8 @@ async function enviarCorreoPrueba() {
     const info = await transporter.sendMail({
         from: process.env.MAIL_FROM,
         to: process.env.MAIL_TO,
-        subject: 'Punto Didot - Prueba de correo',
-        text: 'El servicio de correo de Punto Didot funciona correctamente.',
+        subject: 'PuntoDidot Editorial - Prueba de correo',
+        text: 'El servicio de correo de PuntoDidot Editorial funciona correctamente.',
         html: `
             <div style="font-family: Arial, sans-serif;
                         max-width: 600px;
@@ -38,7 +38,7 @@ async function enviarCorreoPrueba() {
                             color: #c9a84c;
                             padding: 30px;
                             text-align: center;">
-                    <h1>Punto Didot</h1>
+                    <h1>PuntoDidot Editorial</h1>
                     <p>Servicio de correo electrónico</p>
                 </div>
 
@@ -46,7 +46,7 @@ async function enviarCorreoPrueba() {
                             color: #263244;">
                     <h2>Correo de prueba</h2>
 
-                    <p>El servicio de correo de Punto Didot
+                    <p>El servicio de correo de PuntoDidot Editorial
                     funciona correctamente.</p>
 
                     <p>Este mensaje ha sido enviado
@@ -57,7 +57,7 @@ async function enviarCorreoPrueba() {
                             padding: 20px;
                             text-align: center;
                             color: #263244;">
-                    Punto Didot · Notificación automática
+                    PuntoDidot Editorial · Notificación automática
                 </div>
             </div>
         `
@@ -86,10 +86,10 @@ async function notificarNuevaConsulta(consultaId) {
         from: process.env.MAIL_FROM,
         to: process.env.MAIL_TO,
 
-        subject: `Punto Didot - Nueva consulta #${consultaId}`,
+        subject: `PuntoDidot Editorial - Nueva consulta #${consultaId}`,
 
         text: `
-Se ha recibido una nueva consulta en Punto Didot.
+Se ha recibido una nueva consulta en PuntoDidot Editorial.
 
 Referencia: #${consultaId}
 Fecha: ${fecha}
@@ -98,7 +98,7 @@ Estado inicial: Pendiente
 Accede al panel de administración para consultar
 los datos del remitente y leer el mensaje completo.
 
-Punto Didot - Notificación automática.
+PuntoDidot Editorial - Notificación automática.
         `.trim(),
 
         html: `
@@ -112,7 +112,7 @@ Punto Didot - Notificación automática.
                             padding: 30px;
                             text-align: center;">
 
-                    <h1>Punto Didot</h1>
+                    <h1>PuntoDidot Editorial</h1>
                     <p>Notificación de contacto</p>
 
                 </div>
@@ -124,7 +124,7 @@ Punto Didot - Notificación automática.
 
                     <p>Se ha recibido una nueva consulta
                     a través del formulario de contacto
-                    de Punto Didot.</p>
+                    de PuntoDidot Editorial.</p>
 
                     <div style="background: #f5f0e8;
                                 padding: 20px;
@@ -172,7 +172,7 @@ Punto Didot - Notificación automática.
                             text-align: center;
                             color: #263244;">
 
-                    Punto Didot · Notificación automática
+                    PuntoDidot Editorial · Notificación automática
 
                 </div>
 

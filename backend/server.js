@@ -93,7 +93,7 @@ app.use('/api/admin', adminRouter);
 
 app.get('/', (req, res) => {
 
-    res.send('Punto Didot Backend funcionando correctamente');
+    res.send('PuntoDidot Editorial Backend funcionando correctamente');
 
 });
 

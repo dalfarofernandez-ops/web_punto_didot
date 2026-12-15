@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
 
-    <title>Libros | Panel de administración | Punto Didot</title>
+    <title>Libros | Panel de administración | PuntoDidot Editorial</title>
 
     <link rel="stylesheet" href="css/admin.css">
 
@@ -22,7 +22,7 @@
 
             <div class="admin-brand">
 
-                <p>Punto Didot</p>
+                <p>PuntoDidot Editorial</p>
 
                 <span>Administración</span>
 
@@ -121,7 +121,7 @@
 
                         <p>
                             Consulta los libros registrados actualmente
-                            en la base de datos de Punto Didot.
+                            en la base de datos de PuntoDidot Editorial.
                         </p>
 
                     </div>
@@ -199,6 +199,44 @@
                                 spellcheck="false"
                                 required
                             >
+
+                        </div>
+
+                        <div class="admin-form-row">
+
+                            <div class="admin-form-group">
+
+                                <label for="newIsbnEbook">
+                                    ISBN e-book
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="newIsbnEbook"
+                                    name="isbn_ebook"
+                                    maxlength="20"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                >
+
+                            </div>
+
+                            <div class="admin-form-group">
+
+                                <label for="newPages">
+                                    Páginas
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="newPages"
+                                    name="paginas"
+                                    min="1"
+                                    max="100000"
+                                    step="1"
+                                >
+
+                            </div>
 
                         </div>
 
@@ -427,6 +465,44 @@
                                 spellcheck="false"
                                 required
                             >
+
+                        </div>
+
+                        <div class="admin-form-row">
+
+                            <div class="admin-form-group">
+
+                                <label for="editIsbnEbook">
+                                    ISBN e-book
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="editIsbnEbook"
+                                    name="isbn_ebook"
+                                    maxlength="20"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                >
+
+                            </div>
+
+                            <div class="admin-form-group">
+
+                                <label for="editPages">
+                                    Páginas
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="editPages"
+                                    name="paginas"
+                                    min="1"
+                                    max="100000"
+                                    step="1"
+                                >
+
+                            </div>
 
                         </div>
 

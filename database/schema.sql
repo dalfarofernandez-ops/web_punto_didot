@@ -59,6 +59,8 @@ CREATE TABLE `libros` (
   `id` int(11) NOT NULL,
   `titulo` varchar(200) NOT NULL,
   `isbn` varchar(20) DEFAULT NULL,
+  `isbn_ebook` varchar(20) DEFAULT NULL,
+  `paginas` int(11) DEFAULT NULL,
   `descripcion` text DEFAULT NULL,
   `precio` decimal(10,2) NOT NULL,
   `stock` int(11) NOT NULL DEFAULT 0,
@@ -201,7 +203,8 @@ ALTER TABLE `categorias`
 --
 ALTER TABLE `libros`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `isbn` (`isbn`);
+  ADD UNIQUE KEY `isbn` (`isbn`),
+  ADD UNIQUE KEY `isbn_ebook` (`isbn_ebook`);
 
 --
 -- Indices de la tabla `libro_autor`

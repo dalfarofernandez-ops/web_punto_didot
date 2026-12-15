@@ -1,3 +1,7 @@
+import { inicializarLogoutAdmin } from './admin-auth.js';
+
+inicializarLogoutAdmin();
+
 const ordersContainer = document.getElementById("adminOrders");
 let pedidosCargados = [];
 let pedidosBusqueda = "";

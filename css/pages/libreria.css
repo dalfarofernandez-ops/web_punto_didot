@@ -552,6 +552,23 @@
 }
 
 
+.catalog-grid .book-metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  margin: -6px 0 16px;
+  color: var(--gris);
+  font-size: .75rem;
+  line-height: 1.4;
+}
+
+
+.catalog-grid .book-metadata:empty {
+  display: none;
+}
+
+
 
 /* ==========================================================
    PRECIO Y DISPONIBILIDAD

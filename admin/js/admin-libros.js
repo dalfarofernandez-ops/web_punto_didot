@@ -12,6 +12,7 @@ const USER_KEY = 'puntoDidotUser';
 const MAX_COVER_SIZE = 5 * 1024 * 1024;
 const MAX_PRICE = 99999999.99;
 const MAX_STOCK = 2147483647;
+const MAX_PAGES = 100000;
 
 const COVER_TYPES = [
     'image/jpeg',
@@ -1375,6 +1376,18 @@ function crearTarjetaLibro(libro) {
         crearElemento(
             'span',
             '',
+            `ISBN e-book: ${libro.isbn_ebook || 'No disponible'}`
+        ),
+
+        crearElemento(
+            'span',
+            '',
+            `Páginas: ${libro.paginas ?? 'No disponibles'}`
+        ),
+
+        crearElemento(
+            'span',
+            '',
             Number.isFinite(precio)
                 ? `${precio.toFixed(2)} €`
                 : 'Precio no disponible'
@@ -1489,7 +1502,15 @@ function rellenarSelect(
 
     fragmento.appendChild(inicial);
 
-    elementos.forEach(elemento => {
+    const elementosOrdenados = [...elementos].sort((a, b) =>
+        obtenerEtiqueta(a).localeCompare(
+            obtenerEtiqueta(b),
+            'es',
+            { sensitivity: 'base' }
+        )
+    );
+
+    elementosOrdenados.forEach(elemento => {
 
         const opcion = document.createElement('option');
 
@@ -1798,6 +1819,8 @@ async function cargarLibroParaEditar(id) {
             id: libro.id,
             titulo: libro.titulo ?? '',
             isbn: libro.isbn ?? '',
+            isbn_ebook: libro.isbn_ebook ?? null,
+            paginas: libro.paginas ?? null,
             descripcion: libro.descripcion ?? '',
             precio: libro.precio ?? '',
             stock: libro.stock ?? '',
@@ -1812,6 +1835,8 @@ async function cargarLibroParaEditar(id) {
         };
         $('editTitle').value = libro.titulo ?? '';
         $('editIsbn').value = libro.isbn ?? '';
+        $('editIsbnEbook').value = libro.isbn_ebook ?? '';
+        $('editPages').value = libro.paginas ?? '';
 
         $('editDescription').value =
             libro.descripcion ?? '';
@@ -1920,6 +1945,13 @@ function validarFormulario(prefijo) {
         .trim()
         .replace(/[-\s]/g, '');
 
+    const isbnEbook = $(`${prefijo}IsbnEbook`)
+        .value
+        .trim()
+        .replace(/[-\s]/g, '');
+
+    const paginas = $(`${prefijo}Pages`).value.trim();
+
     const descripcion =
         $(`${prefijo}Description`).value.trim();
 
@@ -1950,6 +1982,33 @@ function validarFormulario(prefijo) {
 
         return {
             error: 'El ISBN debe tener 10 o 13 dígitos.'
+        };
+
+    }
+
+    if (
+        isbnEbook &&
+        !/^(?:\d{10}|\d{13})$/.test(isbnEbook)
+    ) {
+
+        return {
+            error: 'El ISBN e-book debe tener 10 o 13 dígitos.'
+        };
+
+    }
+
+    if (
+        paginas &&
+        (
+            !/^\d+$/.test(paginas) ||
+            !Number.isSafeInteger(Number(paginas)) ||
+            Number(paginas) < 1 ||
+            Number(paginas) > MAX_PAGES
+        )
+    ) {
+
+        return {
+            error: 'Las páginas deben ser un número entero entre 1 y 100000.'
         };
 
     }
@@ -2061,6 +2120,8 @@ function validarFormulario(prefijo) {
 
     datos.append('titulo', titulo);
     datos.append('isbn', isbn);
+    datos.append('isbn_ebook', isbnEbook);
+    datos.append('paginas', paginas);
     datos.append('descripcion', descripcion);
     datos.append('precio', precio);
     datos.append('stock', stock);
