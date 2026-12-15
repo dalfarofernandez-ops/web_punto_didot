@@ -574,6 +574,18 @@ Antes de entregar, comprobar:
 - `npm audit --omit=dev` ha devuelto 0 vulnerabilidades en `backend-test`.
 - No se han encontrado credenciales ni claves privadas en los archivos versionables.
 - Las cabeceras de seguridad de Helmet están activas en las respuestas del backend.
+
+## 20. Publicación visual en GitHub Pages
+
+El repositorio puede publicarse como sitio estático mediante GitHub Pages. Para activarlo, acceder a `Settings > Pages` en GitHub, seleccionar `Deploy from a branch`, elegir la rama `main` y la carpeta raíz (`/`).
+
+La dirección prevista del sitio será:
+
+`https://dalfarofernandez-ops.github.io/web_punto_didot/`
+
+GitHub Pages permite mostrar las páginas HTML, estilos, imágenes, animaciones y contenidos informativos del proyecto. No ejecuta el backend Node.js ni la base de datos MariaDB. Por ello, las funciones de catálogo dinámico, inicio de sesión, carrito, pedidos, contacto y administración deben probarse en local siguiendo la puesta en marcha descrita en este documento.
+
+Antes de publicar se debe comprobar que no se incluyen archivos `.env`, exportaciones privadas de bases de datos, tokens ni credenciales.
 - Las rutas administrativas responden 401 sin token y 403 con un usuario sin permisos.
 - La protección frente a XSS e inyección SQL ha sido comprobada.
 - El limitador de inicio de sesión bloquea temporalmente los intentos excesivos con respuesta 429.
