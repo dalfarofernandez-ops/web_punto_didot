@@ -541,8 +541,27 @@ Tipo: Proyecto final de ciclo.
 
 ## 17. Puesta en marcha rápida
 
+### Base de datos final para la entrega
+
+La carpeta de entrega incluye la exportación completa de la base de datos con los datos ficticios actuales:
+
+`../puntodidot_2026-12-16.sql`
+
+Este archivo debe utilizarse cuando se quiera reproducir el proyecto con el catálogo, autores, usuarios y demás datos de prueba ya preparados. El archivo `database/schema.sql` contiene únicamente la estructura y debe utilizarse para crear un entorno vacío desde cero.
+
+Para instalar la base de datos final:
+
+1. Iniciar MariaDB o MySQL.
+2. Crear una base de datos vacía llamada `puntodidot`.
+3. Seleccionar la base de datos en phpMyAdmin.
+4. Entrar en la pestaña **Importar**.
+5. Seleccionar `puntodidot_2026-12-16.sql` desde la carpeta de entrega.
+6. Ejecutar la importación y comprobar que aparecen las tablas y los datos.
+
+La exportación contiene datos de prueba y debe mantenerse dentro de la entrega privada. No debe subirse a GitHub ni a GitHub Pages.
+
 1. Instalar y arrancar MariaDB.
-2. Crear la base de datos `puntodidot` e importar `database/schema.sql` en una instalación nueva.
+2. Crear la base de datos `puntodidot` e importar `puntodidot_2026-12-16.sql` para disponer de los datos de entrega.
 3. Copiar `backend/.env.example` como `backend/.env` y completar sus valores con credenciales locales.
 4. Instalar y arrancar el backend principal:
 
