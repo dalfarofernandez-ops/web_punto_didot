@@ -1108,9 +1108,8 @@
     align-items: center;
     justify-content: center;
 
-    aspect-ratio: 4 / 5;
-
-    padding: var(--space-xl);
+    /* Proporción vertical de una portada para evitar recortes. */
+    aspect-ratio: 2 / 3;
 
     overflow: hidden;
 
@@ -1125,7 +1124,7 @@
     width: 100%;
     height: 100%;
 
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
 
     filter: drop-shadow(4px 6px 8px rgba(0, 0, 0, .35));
@@ -1374,10 +1373,6 @@
         max-width: 340px;
 
         gap: var(--space-xl);
-    }
-
-    .home-book-cover {
-        padding: var(--space-lg);
     }
 
     .home-book-content {
